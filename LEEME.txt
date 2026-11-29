@@ -1,7 +1,7 @@
-EL LIBRERO DE ALVARO - cómo ponerlo en internet
+BIBLIOTECA DE ALVARO - cómo ponerlo en internet
 
 1. Entra a un hosting gratuito de páginas estáticas (por ejemplo Netlify Drop, Cloudflare Pages o GitHub Pages).
-2. Sube o arrastra la carpeta "librero" completa (la que contiene index.html y la carpeta filosofia).
+2. Sube o arrastra la carpeta completa del sitio (la que contiene index.html y la carpeta filosofia).
 3. Te dará un enlace. Guárdalo como favorito o agrégalo a la pantalla de inicio del celular.
 
 Estructura:
