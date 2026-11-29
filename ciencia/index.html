@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de la historia de las ideas científicas · Biblioteca de Alvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo papel neutro y tinta azul-gris de las otras guías. Siete colores, uno por parte del libro. Línea de tiempo arriba, tarjetas por idea debajo, repaso al final. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc;
+  --ok:#1f7a45; --bad:#b0302a;
+  --p1:#8a5a00; --p2:#2f6b3a; --p3:#8e2f5c; --p4:#1f5f9c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619;
+    --ok:#5fcf8e; --bad:#f0837c;
+    --p1:#e0b24a; --p2:#79c488; --p3:#e48ab4; --p4:#7fb2e5; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.quick a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.quick a:hover{border-color:var(--accent)}
+
+/* Línea de tiempo */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;display:block;margin-top:2px}
+.tl .pg{font-size:.78rem;opacity:.8;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Parte */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tags{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.card .cap{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .hint{display:block}
+.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ink)}
+.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Hilo y tabla */
+.band{margin:10px 0 40px;scroll-margin-top:12px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Tarjetas de memoria */
+.fc{max-width:580px;margin:14px auto 0}
+.flip{width:100%;min-height:230px;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:22px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.flip .big{font-family:var(--disp);font-size:1.35rem;line-height:1.3}
+.flip .small{font-size:.85rem;color:var(--muted)}
+.flip.back{border-color:var(--c)}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{border-color:var(--accent)}
+.count{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Quiz */
+.quiz{max-width:680px;margin:14px auto 0}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.qbox h3{font-size:1.4rem;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.fb{margin:10px 0 0;font-size:1rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tips{counter-reset:t;display:grid;gap:10px;padding:0;list-style:none;max-width:70ch}
+.tips li{counter-increment:t;display:flex;gap:12px}
+.tips li::before{content:counter(t);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;display:grid;place-items:center;font-size:14px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s}.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../index.html" style="font-weight:600;text-decoration:none;color:var(--accent)">← Biblioteca de Alvaro</a>
+    <h1>Guía de la historia de las ideas científicas</h1>
+    <p class="lede">Las siete partes de <i>Historia de las ideas científicas: de Tales de Mileto a la Máquina de Dios</i> (Leonardo Moledo y Nicolás Olszevicki, Planeta, 2014), con una idea por tema, un ejemplo cotidiano, tarjetas de memoria y un quiz.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una parte en la línea de tiempo.</span>
+      <span><b>2.</b> Lee la idea y el ejemplo de cada tema.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Cierra con las tarjetas y el quiz.</span>
+    </div>
+    <nav class="quick" aria-label="Secciones"><a href="#hilo">El hilo</a><a href="#comparar">Lado a lado</a><a href="#tarjetas">Tarjetas</a><a href="#quiz">Quiz</a><a href="#metodo">Cómo estudiarlo</a></nav>
+  </header>
+
+  <nav class="timeline" id="timeline" aria-label="Partes del libro"></nav>
+  <p class="tlnote">Los capítulos indicados son los del libro (40 en total, más un Finale). Cada parte hereda los problemas de la anterior.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o idea (por ejemplo: Galileo, átomo, inducción)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: qué problema deja cada parte a la siguiente</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Las siete partes lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de memoria</h2>
+    <p class="lede">Lee la idea, piensa a qué tema o autor corresponde y toca la tarjeta para comprobarlo.</p>
+    <div class="fc">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="row">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <p class="lede">Las preguntas salen al azar de un banco más grande. Puedes repetirlo cuantas veces quieras.</p>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <section class="band" id="metodo">
+    <h2>Cómo estudiarlo</h2>
+    <ol class="tips">
+      <li><span>Empieza por <b>El hilo</b> y la tabla: así sabes qué pregunta responde cada parte antes de entrar en detalle.</span></li>
+      <li><span>Estudia una parte por día. Lee la idea, tapa el ejemplo (Modo repaso) e inventa el tuyo.</span></li>
+      <li><span>Usa la búsqueda para seguir un tema a través del libro: «movimiento», «átomo», «inducción» o «fraude».</span></li>
+      <li><span>Repasa con las tarjetas a diario y haz el quiz al terminar cada parte.</span></li>
+    </ol>
+  </section>
+
+  <p class="foot">Guía basada en <i>Historia de las ideas científicas</i> (Moledo y Olszevicki, 2014). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas relacionados con la prueba, el proceso, el poder y las normas, el fraude, los derechos o la responsabilidad.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Un largo amanecer",s:"Nace la explicación racional",pg:"Caps. 1–7",c:"var(--p1)",
+  q:"¿Se puede explicar el mundo sin dioses, y cómo saber que la explicación es verdadera?",
+  r:"Egipto y Mesopotamia acumularon técnica y observación, pero la ciencia como tal aparece en Grecia hacia el siglo V a.C., cuando se combinan observación, razonamiento y discusión pública. Termina con el sistema de Tolomeo, que no se toca durante trece siglos.",
+  f:[["Pregunta","¿De qué está hecho el mundo y cómo lo conocemos?"],["Método","Razonamiento, observación y discusión en la polis."],["Para recordar","Los sentidos engañan: ese dilema empuja a toda la filosofía griega."]]},
+ {id:2,t:"Luces y sombras",s:"Edad Media y Renacimiento",pg:"Caps. 8–12",c:"var(--p2)",
+  q:"¿Qué pasó con el saber griego y cómo se prepara la revolución?",
+  r:"La Alta Edad Media es casi estéril; desde el siglo XI hay universidades, ciencia árabe y debate. Ockham separa razón y fe, y el Renacimiento mezcla magia, técnica y humanismo mientras el problema del movimiento sigue abierto.",
+  f:[["Pregunta","¿Qué lugar tiene la razón frente a la fe? ¿Qué es el movimiento?"],["Método","Escolástica, empiria de Oxford, técnica renacentista."],["Para recordar","Ockham corta el vínculo entre razón y fe."]]},
+ {id:3,t:"La Revolución Científica",s:"Se mueve la Tierra",pg:"Caps. 13–18",c:"var(--p3)",
+  q:"¿Cómo se pasa de una Tierra quieta a un universo con leyes matemáticas, y cómo se garantiza la verdad?",
+  r:"Entre Copérnico (1543) y Newton (1687) caen los círculos y nace un método que combina matemática y experiencia. El camino incluye el choque entre Galileo y la Iglesia.",
+  f:[["Pregunta","¿Cómo se mueven los cuerpos y cómo sabemos que la teoría es cierta?"],["Método","Matemática, experimento e inducción."],["Para recordar","Copérnico, Kepler, Galileo, Newton: cada uno resuelve un tramo."]]},
+ {id:4,t:"La ciencia ilustrada",s:"El triunfo de las disciplinas",pg:"Caps. 19–24",c:"var(--p4)",
+  q:"¿Cómo se reparten el trabajo las nuevas disciplinas y qué descubren?",
+  r:"Con el método newtoniano como modelo, la ciencia se especializa: vacío, sangre, fuego, edad de la Tierra, luz, calor, electricidad y forma del cielo. La Ilustración quiere reformar la sociedad con la razón y desemboca en la Revolución Francesa.",
+  f:[["Pregunta","¿Cómo funcionan el fuego, la sangre, la luz y la electricidad?"],["Método","Experimento, clasificación y medición."],["Para recordar","Mucho detalle nuevo, pero todavía sin una gran teoría unificadora."]]},
+ {id:5,t:"En busca de la unidad",s:"Tres grandes síntesis",pg:"Caps. 25–27",c:"var(--p5)",
+  q:"¿Qué teorías unifican la vida y la materia?",
+  r:"El siglo XIX busca teorías abarcadoras: la evolución por selección natural, la teoría celular con la infección microbiana, y el atomismo con la tabla periódica.",
+  f:[["Pregunta","¿Qué tienen en común todos los seres vivos y toda la materia?"],["Método","Teorías generales apoyadas en observación y laboratorio."],["Para recordar","Evolución, células y átomos."]]},
+ {id:6,t:"De los rayos X a la doble hélice",s:"El siglo XX comienza",pg:"Caps. 28–34",c:"var(--p6)",
+  q:"¿Qué abre el siglo XX: radiaciones, energía, espacio-tiempo y genes?",
+  r:"Rayos X y radiactividad, conservación de la energía, geometrías no euclidianas, relatividad, deriva continental, genética y medicina científica. Las certezas del siglo XIX se corrigen una por una.",
+  f:[["Pregunta","¿Qué es la energía, qué son el espacio y el tiempo y cómo se hereda la vida?"],["Método","Modelos matemáticos y laboratorios cada vez más potentes."],["Para recordar","Se cae el éter; nacen la relatividad, la tectónica y el ADN."]]},
+ {id:7,t:"Persiguiendo el origen",s:"Del cuanto a la Máquina de Dios",pg:"Caps. 35–40",c:"var(--p7)",
+  q:"¿De qué está hecho todo y cómo empezó?",
+  r:"Mecánica cuántica, fisión nuclear y bomba atómica, modelo estándar, el origen del ser humano y la estructura del universo con el Big Bang. Cierra con el acelerador de partículas y el bosón de Higgs.",
+  f:[["Pregunta","¿Cuáles son las piezas últimas de la materia y el origen del universo?"],["Método","Big Science: aceleradores, telescopios y teoría matemática."],["Para recordar","La ciencia vuelve a las preguntas de Tales, con más medios."]]}
+];
+
+// [parte, tema, idea, ejemplo, derecho(0/1), capítulo]
+var E=[
+ [1,"Antes de Grecia","Egipto, Mesopotamia y la prehistoria acumularon técnicas y observaciones, pero no una explicación general de la naturaleza sin dioses.","Medir un terreno tras la crecida del Nilo sirve, pero no explica por qué el método funciona.",0,"Cap. 1"],
+ [1,"La polis y la discusión pública","Palabras como «refutar», «demostrar» y «probar» pasan del vocabulario político-jurídico de la polis a la ciencia: las ideas se someten a debate público y no a la mera autoridad.","En un juicio, un hecho se «prueba» con argumentos que cualquiera puede examinar.",1,"Cap. 1"],
+ [1,"Tales de Mileto","Predijo el eclipse del 28 de mayo de 585 a.C. y explicó la naturaleza sin dioses: todo vendría del agua.","Buscar la causa de una gotera en la tubería y no en un castigo.",0,"Cap. 2"],
+ [1,"Anaximandro y Anaxímenes","Discípulos de Tales: Anaximandro propone lo ilimitado (ápeiron) como principio y Anaxímenes el aire. Queda planteado el dilema: si los sentidos engañan, ¿cómo elegir de manera racional?","Tres vecinos dan tres causas distintas para una misma sequía: ¿cómo decidir sin experimentos?",0,"Cap. 2"],
+ [1,"Parménides y Zenón","Con pura lógica niegan el cambio y desconfían de los sentidos. La paradoja de Aquiles y la tortuga lleva el razonamiento a un callejón sin salida.","Un palo recto parece doblarse en el agua: los ojos mienten.",0,"Cap. 3"],
+ [1,"Leucipo y Demócrito","Para esquivar a Parménides rompen el Ser en infinitos átomos que se mueven en el vacío. Aristóteles los denostó, pero el atomismo vuelve a triunfar en el siglo XIX.","Una playa parece continua, pero son granos de arena.",0,"Cap. 3"],
+ [1,"Pitágoras y los pitagóricos","El mundo se organiza con números, pero la raíz de 2 (irracional) derrumba esa cosmovisión. La tradición cuenta que a quien reveló el secreto le erigieron una tumba aunque estaba vivo.","La diagonal de un cuadrado de lado 1 no se puede escribir como fracción.",0,"Cap. 3"],
+ [1,"Platón","Propone dos mundos: el de las Formas perfectas y el sensible, que solo es copia. Su sistema tiene fundamento moral y político: el orden del cosmos es el orden de la polis.","Ningún círculo dibujado es perfecto, pero tienes la idea de uno perfecto.",0,"Cap. 4"],
+ [1,"Aristóteles","Arma un sistema completo: física, cosmos y teoría del movimiento, con observación del mundo biológico y disecciones. Dominará el pensamiento durante siglos.","Un botánico que clasifica plantas observándolas.",0,"Cap. 4"],
+ [1,"Alejandro y la escuela de Alejandría","La monarquía universal de Alejandro debilita la polis, y en Alejandría nacen las ciencias particulares, con la Biblioteca y el Museo como gran experimento colectivo.","Pasar de un maestro que sabe de todo a especialistas por materia.",0,"Cap. 5"],
+ [1,"Eratóstenes","Mide el mundo con varillas y camellos: muestra que la Tierra es esférica y calcula su tamaño.","Dos sombras medidas al mismo tiempo en dos ciudades revelan cuán curva es la superficie.",0,"Cap. 5"],
+ [1,"Euclides","Axiomatiza la geometría en los Elementos: de pocos axiomas se deduce todo lo demás. El quinto postulado quedará como una espina hasta el siglo XIX.","Una ley de pocos artículos de la que se derivan muchas consecuencias.",1,"Cap. 5"],
+ [1,"Arquímedes","Llega al límite: calcula áreas y volúmenes acercándose a ellos por aproximaciones sucesivas, y anticipa el cálculo.","Medir un círculo con polígonos de más y más lados.",0,"Cap. 5"],
+ [1,"Hipócrates y Galeno","La medicina antigua se apoya en los cuatro humores y en la experiencia acumulada. En la práctica, casi todos los médicos usaban remedios populares aunque tuvieran teoría.","Un médico con una teoría elegante que igual receta lo que la tradición dice que funciona.",0,"Cap. 6"],
+ [1,"Tolomeo","Resuelve el rompecabezas del cielo con epiciclos, sobre la base de Eudoxo y Apolonio. Su sistema se mantiene intacto durante trece siglos.","Un mapa muy útil para navegar puede no ser fiel al terreno.",0,"Cap. 7"],
+
+ [2,"La Alta Edad Media","Período de ignorancia, violencia y escasa contribución científica, cubierto por un imaginario maravilloso: bestiarios y lugares que nunca existieron, como Gog y Magog o el reino del preste Juan.","Un mapa donde el borde del mundo está habitado por monstruos.",0,"Cap. 8"],
+ [2,"La ciencia árabe","El Islam unifica pueblos bajo una fe y una lengua, y su cultura conserva y desarrolla el saber griego, que luego vuelve a Europa.","Una biblioteca que guarda libros que otra ciudad dejó perder.",0,"Cap. 9"],
+ [2,"La revolución del siglo XI y las universidades","Renace el pensamiento: nacen las universidades (el derecho en Bolonia, la medicina en Salerno) y la escolástica, injustamente mal vista, discute con rigor.","Un aula donde se debate con reglas en lugar de repetir al maestro.",1,"Cap. 9"],
+ [2,"Bernardo de Chartres","Dijo que vemos más lejos porque estamos subidos en hombros de gigantes: el progreso intelectual es dialógico. Newton popularizaría la frase.","Un estudiante que mejora el apunte de otro en lugar de empezar de cero.",0,"Cap. 9"],
+ [2,"Realistas y nominalistas","Los realistas creen que los universales existen antes que los individuos; los nominalistas, que son solo nombres. Los nominalistas empujan a estudiar lo individual con la experiencia.","¿Existe «la rosa» o solo estas rosas concretas?",0,"Cap. 9"],
+ [2,"Guillermo de Ockham","Razón y fe no se articulan: cada una tiene su camino. Defendió separar el poder temporal del espiritual y la libertad de pensamiento fuera de la teología. Su «navaja» elimina entes superfluos.","Entre dos explicaciones igual de buenas, elige la más simple.",1,"Cap. 9"],
+ [2,"Roger Bacon y la escuela de Oxford","Oxford revive la observación y la teoría del movimiento. Roger Bacon imaginaba máquinas voladoras y submarinos antes que Leonardo.","Un inventor que dibuja el submarino antes de que existan los materiales.",0,"Cap. 9"],
+ [2,"Nicolás de Cusa","Imagina un universo indeterminado, sin centro fijo. Según Koyré, su mundo ya no era el cosmos medieval, pero tampoco el universo infinito de los modernos.","Un plano de ciudad sin ningún punto marcado como «centro».",0,"Cap. 9"],
+ [2,"Paracelso y la magia renacentista","Medicina, alquimia y excentricidad conviven en el Renacimiento con la técnica y el humanismo, en una mezcolanza sin hilo conductor aparente.","Un recetario que mezcla remedios útiles y conjuros.",0,"Cap. 10"],
+ [2,"La caza de brujas","Los procesos de brujas siguieron durante los siglos XVI, XVII y hasta el XVIII. Muestran el costado oscuro de la época.","Una acusación imposible de refutar: nadie puede demostrar que no es bruja.",1,"Cap. 10"],
+ [2,"Leonardo y los ingenieros","La técnica renacentista (máquinas, pólvora, arquitectura) avanza y hasta el arte se vuelve geométrico. Cielo y tierra quedan sometidos a una misma geometría.","Un dibujo en perspectiva ordena todo según un punto de fuga.",0,"Cap. 11"],
+ [2,"El problema del movimiento","Aristóteles explicaba el movimiento violento (la piedra y la flecha) con el aire que empuja. Buridan propone el ímpetu y Benedetti llega «a un paso» de Galileo.","Una piedra lanzada sigue su camino aunque ya no la toques.",0,"Cap. 12"],
+
+ [3,"Copérnico","Su libro <i>De Revolutionibus</i> (1543) pone al Sol en el centro y mueve la Tierra. Necesitó ciento cincuenta años para concretarse. Estudió medicina en Padua, pero se graduó en derecho en Ferrara.","Cambiar el punto desde el cual se mide todo altera cada cuenta.",1,"Cap. 13"],
+ [3,"Osiander y el prólogo fraguado","Sin que Copérnico lo supiera, se coló un prólogo que presentaba el sistema como puro cálculo, sin pretensión de describir la realidad. Kepler denunció el fraude, aunque Osiander probablemente obró de buena fe.","Un contrato al que alguien agrega una cláusula que el firmante nunca vio.",1,"Cap. 13"],
+ [3,"Tycho Brahe","Observa supernovas y mide el cielo con una precisión inédita. Sus datos serán la materia prima de Kepler.","Un buen registro vale más que una buena intuición.",0,"Cap. 14"],
+ [3,"Kepler","Hereda el cielo de Tycho y, con la órbita de Marte, derrota el círculo: tres leyes con órbitas elípticas y el Sol en uno de los focos.","Si los datos no calzan con tu figura perfecta, cambia la figura.",0,"Cap. 14"],
+ [3,"Galileo, el científico","Con planos inclinados establece la ley de caída de los cuerpos. Separa la teología del estudio de la naturaleza y sostiene que el libro de la naturaleza está escrito en caracteres matemáticos.","Dejar rodar una bola por una rampa para medir cómo cambia su velocidad.",0,"Cap. 15"],
+ [3,"Galileo ante la Inquisición","En 1616 el Santo Oficio declara impía la opinión heliocéntrica. En 1633 el acusado ignora los cargos, no tiene defensor, se lo presume culpable y se lo amenaza con tortura; abjura. Los autores distinguen dos juicios: el científico, que el Vaticano revisó, y la represión de la disidencia, que no.","Un acta sin firmas de testigos pesa menos que un documento escrito y firmado de puño y letra.",1,"Caps. 15–16"],
+ [3,"Newton y los Principia","Los Principia (1687) explican los fenómenos mecánicos con pocas leyes: gravitación universal, espacio y tiempo absolutos. Dejó pendiente la acción a distancia, que Einstein retomará en 1915.","Una sola regla que explica la manzana y la Luna.",0,"Cap. 17"],
+ [3,"Newton en la Casa de la Moneda","Desde 1696 fue custodio de la Casa de la Moneda y luego su director hasta su muerte, con gran efectividad a la hora de ahorcar falsificadores.","Un gran científico también puede ser un funcionario obsesivo.",1,"Cap. 17"],
+ [3,"Francis Bacon","Propone un programa inductivo: una «inducción por tablas» para generalizar a partir de casos particulares y construir una ciencia útil para la sociedad.","Anotar casos a favor y en contra antes de concluir.",1,"Cap. 18"],
+ [3,"El problema de la inducción","Generalizar desde casos no garantiza la verdad. El pavo de Russell, alimentado cada día a las nueve, concluye que siempre será así, hasta el 24 de diciembre.","Que el colectivo pase a la misma hora toda una semana no asegura que pase mañana.",1,"Cap. 18"],
+ [3,"Descartes","Quiere rehacer la filosofía sobre la razón. Propone una física de vórtices, el cuerpo como máquina y la geometría analítica.","Dudar de todo para encontrar un punto firme.",0,"Cap. 18"],
+ [3,"El compromiso de 1687","Bacon y Descartes parecían irreconciliables, y ninguno bastaba por sí solo para fundar la física de Newton. En su primera regla, Newton parece optar por la inducción baconiana: lo inducido vale hasta que aparezcan fenómenos que lo corrijan.","Aceptar una regla como válida mientras no aparezca un caso que la desmienta.",0,"Cap. 18"],
+ [3,"El compromiso de 1758","El regreso del cometa Halley confirma a gran escala la gravitación universal. La acción a distancia, el vacío y los átomos desplazan los vórtices cartesianos y la ciencia newtoniana se vuelve un programa para todas las disciplinas.","Una predicción cumplida convence más que mil argumentos.",0,"Caps. 17–18"],
+
+ [4,"Torricelli y el vacío","Un experimento con un tubo de mercurio muestra el vacío y derriba teorías metafísicas de siglos (la de Aristóteles y la de Descartes). Refuerza el espacio absoluto y el atomismo.","Un hecho medible puede vencer a una teoría elegante.",0,"Cap. 19"],
+ [4,"La circulación de la sangre","El descubrimiento de la circulación fue un hito de la fisiología, pero la medicina verdaderamente científica llega recién en el siglo XIX, con asepsia, vacunas, antibióticos y anestesia.","Conocer el recorrido de las cañerías no basta para arreglar una casa.",0,"Cap. 20"],
+ [4,"La generación espontánea","La doctrina de Aristóteles sobrevive hasta 1876. Pasteur la refuta y sienta las bases de la esterilización y la antisepsia.","Un frasco bien sellado no se llena de moho por sí solo.",0,"Cap. 20"],
+ [4,"Linneo","Pone orden en el caos de las clasificaciones con una nomenclatura universal para el mundo natural. El siglo XVIII aspiraba a la unidad del saber.","Dos científicos de países distintos usan el mismo nombre para la misma planta.",0,"Caps. 24–25"],
+ [4,"Priestley y Lavoisier","Priestley encuentra un nuevo gas y Lavoisier resuelve el problema de la combustión y revoluciona la química.","Una vela encerrada en un frasco se apaga cuando el gas se agota.",0,"Cap. 21"],
+ [4,"El flogisto","La teoría que explicaba la combustión con una sustancia que escapa del cuerpo se defiende hasta el final. Lavoisier fue guillotinado en 1794.","Una explicación que todos repiten puede ser falsa.",0,"Cap. 21"],
+ [4,"El tiempo profundo","La edad de la Tierra pasa de unos miles de años a cien millones (casi un artículo de fe), luego a 1.600 millones con los métodos radiactivos de Holmes y finalmente a los 4.500 millones actuales.","Cada medida mejor empuja la cifra hacia atrás.",0,"Cap. 22"],
+ [4,"Fijeza de las especies y fósiles","Se discute si las especies son fijas o cambian. Los fósiles y la teoría del océano en retirada obligan a pensar el pasado de la Tierra.","Un hueso en una montaña obliga a preguntar qué había ahí antes.",0,"Cap. 22"],
+ [4,"Thomas Young y la luz","Con la doble ranura apoya la teoría ondulatoria de la luz, que triunfa sobre la corpuscular.","Dos olas que se cruzan en un estanque dejan zonas de calma y zonas de agitación.",0,"Cap. 23"],
+ [4,"Calor y electricidad","Se discute si el calor es una sustancia (el calórico) o movimiento. La electricidad pasa de los efluvios de Gilbert al fluido eléctrico, la rana de Galvani y la pila de Volta.","Un invento práctico puede llegar antes que su explicación.",0,"Cap. 23"],
+ [4,"Oersted y Faraday","Vuelven a unir la electricidad y el magnetismo, que Gilbert había separado. Falta una síntesis matemática, que vendrá de Maxwell.","Dos fenómenos que parecían ajenos son facetas de uno solo.",0,"Cap. 23"],
+ [4,"Kant, Lambert y Wright","Especulan que las nebulosas y la Vía Láctea son enormes aglomeraciones de estrellas: el universo-isla.","Ver la ciudad desde un avión cambia lo que creías saber de ella.",0,"Cap. 24"],
+ [4,"La Revolución Francesa","Abolición de los privilegios feudales y proclamación de los derechos del hombre y del ciudadano. El estado llano retoma el viejo principio de que no hay impuesto sin representación.","Un impuesto que nadie votó deja de parecer legítimo.",1,"Cap. 24"],
+ [4,"Cuvier y Saint-Hilaire","La polémica de 1830 enfrenta a Cuvier, que ve cuatro formas estructurales sin transición, con Saint-Hilaire y sus arquetipos. En el fondo se discute la evolución.","Dos científicos miran el mismo animal y uno ve un tipo, el otro un parentesco.",0,"Caps. 24–25"],
+
+ [5,"Los transformistas","Durante el siglo XVIII hay una lucha entre quienes creen que las especies varían (transformistas) y los partidarios de su fijeza. A la historia natural le faltaba su «Newton de la brizna de hierba».","Dos explicaciones para el mismo fósil: «no cambió» o «cambió y dejó descendientes».",0,"Cap. 25"],
+ [5,"Darwin y la selección natural","Tras su viaje alrededor del mundo propone la selección natural, una fuerza ciega y material. Integra la biología al universo newtoniano, aunque su teoría estaba incompleta: faltaba explicar la herencia.","Los individuos con rasgos más adecuados dejan más descendientes.",0,"Cap. 25"],
+ [5,"Darwinismo social y eugenesia","Spencer aplicó la «supervivencia del más apto» a la sociedad y justificó la dominación y las atrocidades del capitalismo. Galton inventó la eugenesia, practicada en muchos países y ligada a los horrores raciales nazis.","Llamar «natural» a una desigualdad para dejarla intacta.",1,"Cap. 25"],
+ [5,"Schleiden y Schwann","Generalizan la teoría celular: toda la materia viva está organizada alrededor de una unidad fundamental, la célula.","Una pared está hecha de ladrillos; un cuerpo, de células.",0,"Cap. 26"],
+ [5,"Virchow y la república celular","Para Virchow, el organismo es una república de células. Se estudia la enfermedad a partir de ellas.","Una ciudad enferma cuando fallan sus barrios.",0,"Cap. 26"],
+ [5,"Jenner y la viruela","Una alianza entre Jenner y las vacas derrota la viruela: nace la vacunación.","Exponer al cuerpo a una versión inofensiva para que reconozca la peligrosa.",0,"Cap. 26"],
+ [5,"Pasteur y Koch","Pasteur y Koch fundan la teoría de la infección microbiana. La primera vacuna de laboratorio se probó en un niño de nueve años, Joseph Meister.","Lavarse las manos antes de operar cambia el resultado.",0,"Cap. 26"],
+ [5,"Dalton y la primera teoría atómica","La química recupera el atomismo con Dalton, quien confundía los colores. La hipótesis de Prout y el enigma de los elementos aparecen después.","Pocas piezas combinadas dan muchas sustancias.",0,"Cap. 27"],
+ [5,"Mendeleiev y la tabla periódica","Ordena los elementos y predice los que faltan antes de que aparezcan. Es un ejemplo de teoría que anticipa los hechos.","Un casillero vacío en una tabla anuncia que algo falta.",0,"Cap. 27"],
+ [5,"Thomson, Rutherford y Bohr","El electrón demuestra que el átomo es divisible y tiene estructura interna. Los modelos de Rutherford y Bohr (electrones en órbitas fijas) explican la materia con dos partículas, aunque «todavía faltaba algo».","Un modelo útil se mejora, no se tira.",0,"Cap. 27"],
+
+ [6,"Röntgen y los rayos X","El 8 de noviembre de 1895, un profesor de Wurzburgo que experimenta con descargas en un tubo con vacío descubre una radiación nueva. Es el inicio de la física del siglo XX.","Una radiografía muestra lo que la piel esconde.",0,"Cap. 28"],
+ [6,"La radiactividad","El gran descubrimiento. Hubo euforia y víctimas, hasta que en los años treinta la protección radiológica se estabilizó. Luego Hiroshima le dio un tinte bélico a todo uso de la radiactividad.","Un descubrimiento útil exige reglas de seguridad.",1,"Cap. 28"],
+ [6,"Conservación de la energía","El siglo XIX busca invariantes (de Descartes y Leibniz a Mayer) y llega a la «ley de leyes». Carnot sienta las bases de la termodinámica, que anuncia un universo que tiende al frío y al reposo.","La energía no se crea ni se destruye; solo se transforma.",0,"Cap. 29"],
+ [6,"Geometrías no euclidianas","Lobachevski y Bolyai cambian el quinto postulado y obtienen geometrías coherentes. La búsqueda de la verdad se reemplaza por el afán de coherencia y no contradicción.","Cambiar una regla de un juego produce otro juego igual de consistente.",1,"Cap. 30"],
+ [6,"El infinito y el éter","El cálculo infinitesimal y la teoría del infinito reconstruyen las matemáticas. Michelson y Morley no logran detectar el éter, y Fitzgerald y Lorentz intentan salvarlo.","Buscar con instrumentos precisos algo que podría no existir.",0,"Cap. 30"],
+ [6,"Einstein y la relatividad","En 1905, su «año milagroso», formula la relatividad especial. La relatividad general replantea el problema de la gravedad y se confirma con un eclipse. Hubo apologías y rechazos.","Dos observadores en movimiento miden distinto y ambos tienen razón.",0,"Cap. 31"],
+ [6,"Wegener y la deriva continental","Wegener propone que los continentes se desplazan. Hay un problema inicial, y la teoría se estabiliza con las placas tectónicas: un planeta con su propia historia.","Las costas de África y América parecen piezas de un rompecabezas.",0,"Cap. 32"],
+ [6,"La genética","Del descubrimiento de las leyes de la herencia a la doble hélice y la teoría sintética de la evolución. Despierta expectativas desmesuradas sobre la cura de enfermedades.","Entender la receta no cura todo lo que sale mal en la cocina.",0,"Cap. 33"],
+ [6,"El caso Lysenko","En 1935, con Stalin presente, Lysenko denunció a los genetistas mendelianos como «enemigos del pueblo» y por treinta años fue el «dictador de la biología soviética». Es, como Galileo, un ejemplo de mezcla entre ciencia, política e intolerancia.","Cuando una verdad científica se decide por el aplauso del poder.",1,"Cap. 33"],
+ [6,"La anestesia y la disputa por la patente","Morton, Jackson y Wells se disputaron la prioridad del descubrimiento de la anestesia con éter y sus derechos de patente, con reclamos ante academias y diarios.","Dos inventores reclaman ser el primero en registrar la misma idea.",1,"Cap. 34"],
+ [6,"Balas mágicas, antibióticos y salud","La medicina se une a la química: balas mágicas, antibióticos e inmunología. El acceso a la salud pasa a ser un derecho del hombre fijado por Naciones Unidas, y en 1948 nace la OMS.","Un antibiótico sirve hoy para infecciones que antes mataban.",1,"Cap. 34"],
+
+ [7,"Planck, Einstein y los cuantos","Todo empieza con la luz y la radiación. En 1900 Planck supone que la energía se emite de manera discreta, en «paquetes», y Einstein toma en serio esa idea para explicar el efecto fotoeléctrico.","La luz como lluvia de granos y no como flujo continuo.",0,"Cap. 35"],
+ [7,"Bohr, De Broglie y Schrödinger","Bohr retoma el átomo, De Broglie asocia ondas a las partículas y Schrödinger formula su ecuación. Se llega a un impasse: aparece el azar.","Predecir la probabilidad de un resultado, no el resultado.",0,"Cap. 35"],
+ [7,"La doble ranura del electrón","El experimento de la doble ranura muestra que no pueden elaborarse concepciones familiares sobre el electrón: no es una bolita ni una onda corriente.","Un objeto que se comporta distinto según cómo lo mires.",0,"Cap. 35"],
+ [7,"El teorema de Gödel","En 1931 Gödel muestra que en cualquier sistema que contenga la aritmética hay verdades que no pueden demostrarse. La matemática pasó de monarquía absoluta a constitucional.","Ningún reglamento puede prever todos los casos que él mismo plantea.",1,"Cap. 35"],
+ [7,"Fisión y bomba atómica","La fisión del uranio abre la vía a la energía nuclear y a la bomba. En 1939 Szilard y Wigner piden a Einstein que advierta por carta a Roosevelt del peligro de que Alemania tenga esas bombas; de ahí sale el proyecto Manhattan. El capítulo abre con la duda de si la humanidad está preparada para ciertos secretos de la naturaleza.","Un mismo conocimiento puede curar o destruir según quién lo use.",1,"Cap. 36"],
+ [7,"El núcleo y el neutrón","Aparece el neutrón y se entiende el núcleo atómico, la radiactividad, la materia y la energía.","El núcleo es la parte pequeñísima y densa del átomo.",0,"Cap. 37"],
+ [7,"Pauli y el neutrino","Un personaje extraño que Pauli propone para salvar el balance de energía. La anécdota final de Pauli y Dios muestra su exigencia con los errores.","Un cálculo que no cierra obliga a inventar una pieza que falta.",0,"Cap. 37"],
+ [7,"Quarks y modelo estándar","De la «ensalada de partículas» se pasa a un modelo con quarks que ordena las piezas de la materia.","Muchos objetos distintos hechos con pocas piezas básicas.",0,"Cap. 37"],
+ [7,"El origen del hombre","El siglo XIX rompió con la cronología bíblica que fijaba la edad de la Tierra en el 4004 a.C. Se descubre la prehistoria y el hombre de Neandertal.","Excavar una capa más abajo cambia la historia que contabas.",0,"Cap. 38"],
+ [7,"El fraude de Piltdown","El cráneo y la mandíbula de Piltdown parecían un eslabón perdido, pero eran una «farsa científica». El autor del fraude quedó en el misterio.","Una prueba demasiado conveniente merece desconfianza.",1,"Cap. 38"],
+ [7,"Laetoli y los homínidos","Las huellas de Laetoli y el árbol genealógico de los homínidos muestran que el tiempo es un acompañante escurridizo.","Unas huellas fosilizadas muestran cómo caminaba alguien hace millones de años.",0,"Cap. 38"],
+ [7,"El Big Bang","La Big Science permite ver la estructura a gran escala del universo: galaxias, espacio y tiempo con origen y una cosmogonía.","Retroceder una película hasta el primer cuadro.",0,"Cap. 39"],
+ [7,"La «Máquina de Dios»","El gran colisionador de hadrones busca el bosón de Higgs. Una masa consistente con la predicción de Peter Higgs, medio siglo después, repite la historia de Neptuno y de la tabla de Mendeleiev.","Una predicción de lápiz y papel que se confirma décadas después.",0,"Cap. 40"],
+ [7,"Finale","Desde el fuego del hombre de Pekín hasta hoy, la historia de la ciencia es la historia de la necesidad de comprender y explicar. Todo parte de encender el fuego del razonamiento.","Cada generación enciende su fogata sobre la anterior.",0,"Finale"]
+];
+
+var CHAIN=[
+ [1,"Los griegos","Separan la naturaleza de los mitos, pero tropiezan con el dilema de que los sentidos engañan."],
+ [2,"Edad Media y Renacimiento","Ockham separa razón y fe y la técnica avanza, pero el problema del movimiento sigue sin resolverse."],
+ [3,"Revolución Científica","Copérnico mueve la Tierra, Galileo y Newton resuelven el movimiento y queda abierto el problema de cómo garantizar la verdad."],
+ [4,"Ciencia ilustrada","Con el método newtoniano la ciencia se especializa, pero aún sin una gran teoría de la vida ni de la materia."],
+ [5,"Búsqueda de la unidad","Evolución, células y átomos dan síntesis, aunque con huecos: falta explicar la herencia y la estructura del átomo."],
+ [6,"De los rayos X a la doble hélice","Se corrigen las certezas decimonónicas: caen el éter y la verdad de Euclides y nacen la relatividad, la tectónica y la genética."],
+ [7,"Persiguiendo el origen","La materia, la vida y el universo se rastrean hasta su origen, con la cuántica, el modelo estándar y el Big Bang."]
+];
+
+var TABLE=[
+ [1,"Un largo amanecer","¿De qué está hecho el mundo?","Razonamiento y discusión","Agua, átomos, números, Formas","Los sentidos engañan; casi no hay experimentos"],
+ [2,"Luces y sombras","¿Razón o fe? ¿Qué es el movimiento?","Escolástica y empiria de Oxford","Navaja de Ockham, ímpetu","Magia y ciencia mezcladas"],
+ [3,"Revolución Científica","¿Cómo se mueve el cielo y cómo sabemos que es verdad?","Matemática y experimento","Heliocentrismo, leyes de Kepler, gravitación","Inducción sin garantía; acción a distancia"],
+ [4,"Ciencia ilustrada","¿Cómo funcionan fuego, sangre, luz y electricidad?","Experimento, medición, clasificación","Vacío, oxígeno, tiempo profundo","Falta una teoría unificadora"],
+ [5,"En busca de la unidad","¿Qué une a toda la vida y a toda la materia?","Teorías generales","Selección natural, células, átomos","La herencia sin explicar"],
+ [6,"Rayos X a doble hélice","¿Qué son la energía, el espacio-tiempo y los genes?","Modelos matemáticos, laboratorios","Relatividad, deriva continental, ADN","Los sistemas formales tienen límites (Gödel)"],
+ [7,"Persiguiendo el origen","¿De qué está hecho todo y cómo empezó?","Big Science: aceleradores y telescopios","Cuántica, modelo estándar, Big Bang","Bosón de Higgs y lo que viene"]
+];
+
+var QZ=[
+ {q:"¿Qué fenómeno predijo Tales de Mileto?",o:["Un eclipse total de sol","La caída de un cometa","Una inundación del Nilo","El regreso del cometa Halley"],a:0,e:"Predijo el eclipse del 28 de mayo de 585 a.C., que interrumpió una batalla entre medos y lidios."},
+ {q:"¿Qué fuente de conocimiento ponen en duda Parménides y Zenón?",o:["La razón","Los sentidos","La memoria","La autoridad de los dioses"],a:1,e:"Desconfían de los sentidos y confían en la lógica, lo que lleva el pensamiento a un callejón sin salida."},
+ {q:"¿Qué descubrimiento derrumbó la cosmovisión de los pitagóricos?",o:["La raíz de 2 es irracional","La Tierra es redonda","El vacío existe","El número 3 es sagrado"],a:0,e:"Si los números explican todo, no puede haber una longitud como la raíz de 2 que no sea fracción."},
+ {q:"¿Quién axiomatizó la geometría en los Elementos?",o:["Arquímedes","Euclides","Eratóstenes","Tolomeo"],a:1,e:"Euclides deduce toda la geometría a partir de un puñado de axiomas."},
+ {q:"¿Cuánto tiempo se mantuvo prácticamente intacto el sistema de Tolomeo?",o:["Cien años","Trece siglos","Tres siglos","Mil años exactos"],a:1,e:"El libro señala que la herencia de Tolomeo no se tocó durante trece siglos."},
+ {q:"¿Qué separó Guillermo de Ockham?",o:["Cuerpo y alma","Razón y fe","Materia y energía","Cielo y Tierra"],a:1,e:"Para Ockham, razón y fe no se articulan; por eso su navaja cortó el vínculo entre ellas."},
+ {q:"¿Qué pasó con el prólogo de «De Revolutionibus» de Copérnico?",o:["Lo escribió el papa","Se deslizó uno sin que Copérnico lo supiera","Fue censurado por Kepler","No tuvo prólogo"],a:1,e:"Osiander agregó un prólogo que presentaba el sistema como mero cálculo. Kepler denunció el fraude."},
+ {q:"¿Qué reemplazó Kepler en la astronomía?",o:["Las elipses por círculos","Los círculos por elipses","El Sol por la Tierra","El éter por el vacío"],a:1,e:"Con la órbita de Marte derrotó el círculo y propuso órbitas elípticas."},
+ {q:"En el proceso de 1633, ¿qué dato debilitó el acta de 1616 contra Galileo?",o:["Carecía de firma de testigos","Estaba escrita en latín","La había redactado el papa","No existía copia"],a:0,e:"Galileo presentó un documento firmado por Bellarmino que decía «ni sostener, ni defender», sin mencionar «enseñar»."},
+ {q:"¿Qué ilustra el «pavo inductivista» de Russell?",o:["La mecánica de Newton","Que generalizar desde casos no garantiza la verdad","La selección natural","El método axiomático"],a:1,e:"El pavo generaliza que lo alimentarán siempre a las nueve, hasta el 24 de diciembre."},
+ {q:"¿Qué marcó la vuelta del cometa Halley en 1758?",o:["El triunfo de la ciencia newtoniana","La caída de Newton","El éxito de los vórtices cartesianos","El fin del vacío"],a:0,e:"Fue un triunfo en gran escala de la gravitación universal."},
+ {q:"¿Qué le ocurrió a Lavoisier en 1794?",o:["Murió en su laboratorio","Fue guillotinado","Se exilió en Inglaterra","Ganó un premio"],a:1,e:"El 8 de mayo de 1794 lo guillotinaron junto a otros fermiers."},
+ {q:"¿Cuál es la edad actual estimada de la Tierra según el libro?",o:["6.000 años","100 millones de años","1.600 millones de años","4.500 millones de años"],a:3,e:"La cifra pasó de miles de años a cien millones, luego a 1.600 millones y finalmente a 4.500 millones."},
+ {q:"¿Qué teoría apoya el experimento de la doble ranura de Young?",o:["La luz es una onda","La luz es un corpúsculo","El calor es una sustancia","El éter existe"],a:0,e:"El experimento de Young favoreció la teoría ondulatoria de la luz."},
+ {q:"¿Qué derivó del darwinismo social, según el libro?",o:["La eugenesia","La genética","La tectónica de placas","La vacunación"],a:0,e:"Galton inventó la eugenesia, practicada en muchos países y ligada a los horrores raciales nazis."},
+ {q:"¿Qué descubrió Röntgen en 1895?",o:["Los rayos X","La radiactividad natural","El electrón","El neutrón"],a:0,e:"El 8 de noviembre de 1895 experimentaba con descargas en un tubo de vidrio con vacío."},
+ {q:"¿Qué resultado negativo obtuvo el experimento de Michelson y Morley?",o:["No pudo detectar el éter","Demostró el éter","Mostró que la luz es un cuanto","Probó la deriva continental"],a:0,e:"El experimento no logró detectar el éter, y Fitzgerald y Lorentz intentaron salvarlo."},
+ {q:"¿Qué muestra el teorema de Gödel (1931)?",o:["Que en cualquier sistema con aritmética hay verdades no demostrables","Que la matemática es inconsistente","Que Euclides se equivocó","Que todo es demostrable"],a:0,e:"No todas las verdades matemáticas pueden alcanzarse con un sistema de axiomas."},
+ {q:"¿Qué ocurrió en 1935 con la biología soviética?",o:["Lysenko, con apoyo de Stalin, desplazó a los genetistas mendelianos","Se adoptó la genética de Mendel","Se prohibió la evolución","Se fundó la OMS"],a:0,e:"Lysenko denunció a los genetistas rigurosos como «enemigos del pueblo» y dominó la biología soviética por treinta años."},
+ {q:"¿Qué fue el caso Piltdown?",o:["Un fraude paleontológico","El hallazgo de Laetoli","La confirmación del Neandertal","El descubrimiento del bosón"],a:0,e:"El cráneo y la mandíbula de Piltdown eran una «farsa científica»."},
+ {q:"¿Qué predijo Peter Higgs hace medio siglo?",o:["El bosón de Higgs","El neutrino","El Big Bang","El quark"],a:0,e:"La masa consistente hallada en el gran colisionador de hadrones coincidía con su predicción."},
+ {q:"¿En qué se graduó Copérnico en Ferrara?",o:["Medicina","Derecho","Astronomía","Teología"],a:1,e:"Estudió medicina en Padua sin graduarse, pero se graduó en derecho en Ferrara."},
+ {q:"¿Qué se disputaron Morton, Jackson y Wells?",o:["La prioridad y la patente de la anestesia con éter","El descubrimiento de la penicilina","La autoría de la vacuna","El premio Nobel"],a:0,e:"Cada uno reclamó la prioridad del descubrimiento y los beneficios de la patente."}
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todas</span><span class="t">Ver las 7 partes</span><span class="pg">40 capítulos</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Parte '+p.id+'</span><span class="t">'+p.t+'</span><span class="pg">'+p.pg+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[4]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="";var any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="parte-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Parte '+p.id+' · '+p.pg+'</div><h2>'+p.t+': '+p.s.toLowerCase()+'</h2><p><b>Pregunta guía.</b> '+p.q+'</p><p>'+p.r+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3><span class="tags"><span class="cap">'+esc(e[5])+'</span>'+(e[4]?'<span class="tag">derecho</span>':'')+'</span></div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+e[2]+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="ex"><b>Ejemplo.</b> '+e[3]+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+c[1]+'.</b> '+c[2]+'</div></li>'}).join("");
+  var h='<thead><tr><th>Parte</th><th>Pregunta</th><th>Herramienta</th><th>Ideas clave</th><th>Límite o problema abierto</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+}
+
+/* Tarjetas de memoria */
+var fc={deck:[],i:0,back:false};
+function plain(s){return String(s).replace(/<[^>]+>/g,"")}
+function fcDraw(){
+  var e=E[fc.deck[fc.i]];var b=el("flip");
+  b.style.setProperty("--c",colorOf(e[0]));
+  if(!fc.back){
+    b.className="flip";
+    b.innerHTML='<span class="small">Parte '+e[0]+' · '+esc(e[5])+'</span><span class="big">'+esc(plain(e[2]))+'</span><span class="small">Toca para ver a qué tema corresponde</span>';
+  }else{
+    b.className="flip back";
+    b.innerHTML='<span class="small">Parte '+e[0]+' · '+esc(e[5])+'</span><span class="big">'+esc(e[1])+'</span><span class="small">Ejemplo: '+esc(plain(e[3]))+'</span>';
+  }
+  el("fcount").textContent=(fc.i+1)+" / "+fc.deck.length;
+}
+function fcMove(d){fc.i=(fc.i+d+fc.deck.length)%fc.deck.length;fc.back=false;fcDraw()}
+function fcInit(){fc.deck=E.map(function(_,i){return i});fc.i=0;fc.back=false;fcDraw()}
+
+/* Quiz */
+var qz={list:[],i:0,score:0,done:false};
+function qzStart(){qz.list=shuffle(QZ).slice(0,10);qz.i=0;qz.score=0;qz.done=false;qzShow()}
+function qzShow(){
+  var box=el("qbox");
+  if(qz.i>=qz.list.length){
+    box.innerHTML='<div class="bar"><i style="width:100%"></i></div><h3>Resultado: '+qz.score+' de '+qz.list.length+'</h3><p>'+(qz.score>=8?'Muy bien: dominas el hilo del libro.':qz.score>=5?'Vas bien. Repasa las partes donde fallaste y vuelve a intentar.':'Repasa las partes con el Modo repaso y prueba otra vez.')+'</p><button class="btn pri" id="again">Repetir el quiz</button>';
+    el("again").addEventListener("click",qzStart);return;
+  }
+  var item=qz.list[qz.i];
+  var opts=item.o.map(function(t,k){return {t:t,k:k}});opts=shuffle(opts);
+  var h='<div class="bar"><i style="width:'+(qz.i/qz.list.length*100)+'%"></i></div><p class="count">Pregunta '+(qz.i+1)+' de '+qz.list.length+'</p><h3>'+esc(item.q)+'</h3>';
+  opts.forEach(function(o){h+='<button class="opt" data-k="'+o.k+'">'+esc(o.t)+'</button>'});
+  h+='<p class="fb" id="fb" aria-live="polite"></p><div class="row" id="nx" style="justify-content:flex-start"></div>';
+  box.innerHTML=h;
+}
+function qzAnswer(btn){
+  var item=qz.list[qz.i];var k=+btn.getAttribute("data-k");
+  var all=el("qbox").querySelectorAll(".opt");
+  Array.prototype.forEach.call(all,function(b){b.disabled=true;if(+b.getAttribute("data-k")===item.a)b.classList.add("ok")});
+  if(k===item.a){qz.score++;el("fb").innerHTML='<b>Correcto.</b> '+esc(item.e)}
+  else{btn.classList.add("no");el("fb").innerHTML='<b>No exactamente.</b> '+esc(item.e)}
+  el("nx").innerHTML='<button class="btn pri" id="nextq">'+(qz.i+1>=qz.list.length?'Ver resultado':'Siguiente')+'</button>';
+  el("nextq").addEventListener("click",function(){qz.i++;qzShow()});
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown");return}
+  var o=ev.target.closest("#qbox .opt");
+  if(o&&!o.disabled){qzAnswer(o)}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").addEventListener("click",function(){fc.back=!fc.back;fcDraw()});
+el("prev").addEventListener("click",function(){fcMove(-1)});
+el("next").addEventListener("click",function(){fcMove(1)});
+el("shuf").addEventListener("click",function(){fc.deck=shuffle(fc.deck);fc.i=0;fc.back=false;fcDraw()});
+buildTimeline();buildStatic();render();fcInit();qzStart();
+</script>
+</body>
+</html>
