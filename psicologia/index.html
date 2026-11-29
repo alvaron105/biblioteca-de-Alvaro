@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía visual de la psicología</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: papel neutro, tinta azul-gris, siete colores de parte. Diseño: línea de tiempo arriba, tarjetas por autor debajo. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc;
+  --p1:#8a5a00; --p2:#2f6b3a; --p3:#8e2f5c; --p4:#1f5f9c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619;
+    --p1:#e0b24a; --p2:#79c488; --p3:#e48ab4; --p4:#7fb2e5; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619;
+  --p1:#e0b24a; --p2:#79c488; --p3:#e48ab4; --p4:#7fb2e5; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+
+/* Línea de tiempo */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:26px 0 8px;position:relative}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;display:block;margin-top:2px}
+.tl .pg{font-size:.78rem;opacity:.8;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Parte */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ink)}
+.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Hilos */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../index.html" style="font-weight:600;text-decoration:none;color:var(--accent)">← El librero de Alvaro</a>
+    <h1>Guía visual de la psicología</h1>
+    <p class="lede">Los 7 grandes bloques de <i>El libro de la psicología</i> (DK, 2012), explicados con una pregunta, una idea por autor y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una parte en la línea de tiempo.</span>
+      <span><b>2.</b> Lee la idea y el ejemplo de cada autor.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+    </div>
+  </header>
+
+  <nav class="timeline" id="timeline" aria-label="Partes del libro"></nav>
+  <p class="tlnote">Las páginas indicadas son las impresas en el libro. Cada parte reacciona a la anterior.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar autor o idea (por ejemplo: memoria, obediencia)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: quién reacciona contra quién</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Los enfoques lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <p class="foot">Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas con relación a la prueba, el diagnóstico, la obediencia o el prejuicio.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Raíces filosóficas",s:"Génesis de la psicología",pg:"16–57",c:"var(--p1)",
+  q:"¿Es la mente distinta del cuerpo y qué hay de innato en nosotros?",
+  r:"De la filosofía a los primeros laboratorios. En 1879 Wundt convierte la psicología en ciencia experimental.",
+  f:[["Pregunta","¿Mente y cuerpo son lo mismo? ¿Nacemos así o nos hacemos?"],["Método","Reflexión filosófica, casos clínicos y los primeros experimentos."],["Para recordar","Descartes separa; Wundt mide."]]},
+ {id:2,t:"Conductismo",s:"La respuesta al medio",pg:"58–89",c:"var(--p2)",
+  q:"¿Se puede estudiar la psicología solo observando la conducta?",
+  r:"Reacciona contra la introspección: lo que no se observa ni se mide no sirve como ciencia.",
+  f:[["Pregunta","¿Cómo aprenden humanos y animales?"],["Método","Experimentos controlados, primero con animales."],["Para recordar","Estímulo, respuesta y consecuencias."]]},
+ {id:3,t:"Psicoterapia",s:"El inconsciente determina la conducta",pg:"90–157",c:"var(--p3)",
+  q:"¿Cómo se alivia el sufrimiento psíquico?",
+  r:"Mientras el conductismo domina en EE UU, en Europa Freud trabaja con pacientes. Luego surgen humanistas, existencialistas, familiares y cognitivos.",
+  f:[["Pregunta","¿Qué causa el malestar y cómo se trata?"],["Método","Conversación con el paciente e historia personal."],["Para recordar","Del inconsciente (Freud) al sentido y la elección (humanistas)."]]},
+ {id:4,t:"Psicología cognitiva",s:"La mente como procesador",pg:"158–215",c:"var(--p4)",
+  q:"¿Cómo percibe, recuerda y decide la mente?",
+  r:"Reacciona contra el conductismo y el psicoanálisis. Toma de la informática la idea de «procesar información».",
+  f:[["Pregunta","¿Qué pasa dentro de la mente?"],["Método","Experimentos sobre memoria, atención y percepción."],["Para recordar","Entrada, filtro, memoria, salida."]]},
+ {id:5,t:"Psicología social",s:"El individuo en el grupo",pg:"216–259",c:"var(--p5)",
+  q:"¿Cómo nos cambian los demás y la situación?",
+  r:"Pasa de estudiar al individuo aislado a estudiar grupos, prejuicios, obediencia y conformidad.",
+  f:[["Pregunta","¿Por qué actuamos distinto en grupo?"],["Método","Experimentos de laboratorio con situaciones sociales."],["Para recordar","La situación pesa más de lo que creemos."]]},
+ {id:6,t:"Psicología del desarrollo",s:"Del bebé al adulto",pg:"260–301",c:"var(--p6)",
+  q:"¿Cómo nos formamos a lo largo de la vida?",
+  r:"Parte de la infancia y se extiende a toda la vida: pensamiento, vínculos, moral y lenguaje.",
+  f:[["Pregunta","¿Cómo cambian pensar, sentir y relacionarse con la edad?"],["Método","Observación de niños y experimentos con crías animales."],["Para recordar","Etapas, vínculos y aprendizaje social."]]},
+ {id:7,t:"Psicología diferencial",s:"Personalidad e inteligencia",pg:"302–331",c:"var(--p7)",
+  q:"¿Qué nos hace distintos unos de otros?",
+  r:"Cierra el libro midiendo diferencias: rasgos, inteligencia, motivación y también qué es «normal».",
+  f:[["Pregunta","¿Cómo se describe y se mide a cada persona?"],["Método","Tests, estadística y estudios de casos."],["Para recordar","Rasgos frente a situación; herencia frente a ambiente."]]}
+];
+
+/* d:1 = útil para derecho */
+var E=[
+ [1,"Galeno","El temperamento depende del equilibrio de cuatro humores del cuerpo.","Una persona muy irritable tendría un humor «de más». Hoy lo llamaríamos rasgo de personalidad.",0],
+ [1,"Descartes","Mente inmaterial y cuerpo-máquina están separados (dualismo).","Decides levantar el brazo: la mente ordena y el cuerpo ejecuta.",0],
+ [1,"Abate Faria","La sugestión puede inducir un trance, es decir, hipnosis.","Una orden amable o firme vuelve al sujeto más sugestionable.",0],
+ [1,"Herbart","Las ideas son fuerzas: las que chocan se resisten y las derrotadas pasan al inconsciente.","Una preocupación que ya no atiendes se hunde fuera de tu conciencia.",0],
+ [1,"Kierkegaard","Ser uno mismo exige autoanálisis; no lograrlo produce desesperación.","Querer ser otra persona distinta de la que eres.",0],
+ [1,"Galton","La personalidad es naturaleza (lo innato) más educación (lo adquirido).","El debate sobre cuánto pesa la herencia frente al ambiente sigue vivo en las explicaciones de la conducta.",1],
+ [1,"Charcot","La histeria sigue leyes universales y se estudia con hipnosis.","En la Salpêtrière analizaba síntomas como desmayos o contorsiones; fue maestro de Freud.",0],
+ [1,"Kraepelin","Clasificó las enfermedades mentales con base biológica.","Distinguió la demencia precoz (esquizofrenia) de las demencias tardías como el Alzheimer. Es el origen de los diagnósticos modernos.",1],
+ [1,"Wundt","Fundó en Leipzig (1879) el primer laboratorio de psicología experimental.","Medir tiempos de reacción para estudiar la mente de forma controlada.",0],
+ [1,"William James","La conciencia es un flujo que cambia sin cesar.","Lees este texto y un recuerdo te interrumpe. La conciencia no se queda quieta.",0],
+ [1,"G. Stanley Hall","La adolescencia es un nuevo nacimiento.","Se estudia como una fase propia del desarrollo humano.",0],
+ [1,"Ebbinghaus","A las 24 horas olvidamos dos tercios de lo aprendido; lo olvidado se reaprende más rápido.","Por eso conviene repasar pronto. Esta guía usa ese principio con el modo repaso.",0],
+ [1,"Binet","La inteligencia no es una cantidad fija.","Creó en 1905 la primera escala de inteligencia para detectar niños que necesitaban ayuda.",0],
+ [1,"Pierre Janet","Un trauma puede quedar como idea subconsciente y producir disociación.","Alguien siente terror sin motivo aparente por un hecho anterior que no recuerda bien.",0],
+
+ [2,"Pavlov","Condicionamiento clásico: un estímulo neutro se asocia a uno que provoca una respuesta natural.","Sonar una campana antes de dar comida hasta que la campana sola hace salivar al perro.",0],
+ [2,"Thorndike","Ley del efecto: se repite lo que da resultados satisfactorios.","Un gato aprende a salir de una caja porque el escape lo premia.",0],
+ [2,"John B. Watson","Solo la conducta observable es objeto de la psicología; el ambiente puede moldear casi todo.","El experimento del «pequeño Albert» condicionó una respuesta emocional en un niño.",0],
+ [2,"Tolman","Incluso las ratas forman «mapas cognitivos» del laberinto.","Conoces tu barrio como un mapa mental y por eso encuentras un atajo nuevo.",0],
+ [2,"Guthrie","Una combinación de estímulo y movimiento puede aprenderse en un solo ensayo.","Una vez que la rata visitó el saco de grano, vuelve.",0],
+ [2,"Zing-Yang Kuo","Negó que el instinto explique la conducta; la experiencia la modifica.","Incluso que un gato ame al ratón sería cuestión de crianza.",0],
+ [2,"Lashley","La memoria no está en un solo punto del cerebro.","Quitó partes de la corteza a ratas y vio que aún recordaban el laberinto.",0],
+ [2,"Konrad Lorenz","Impronta: la cría se vincula con el primer objeto en movimiento que ve.","Un ganso recién nacido sigue a Lorenz como si fuera su madre. Muestra que no todo se aprende.",0],
+ [2,"B. F. Skinner","Condicionamiento operante: la conducta la forman sus consecuencias (refuerzos).","Lo que se premia se repite; lo que se castiga o no obtiene beneficio se abandona.",1],
+ [2,"Joseph Wolpe","Desensibilización sistemática: no se puede estar relajado y ansioso a la vez.","Aprender a relajarse mientras imaginas, poco a poco, lo que temes.",0],
+
+ [3,"Freud","El inconsciente es la verdadera realidad psíquica; la «cura hablada» lo saca a la luz.","Un recuerdo doloroso reprimido reaparece como síntoma, y hablar de él lo alivia.",0],
+ [3,"Adler","El neurótico carga con un sentimiento de inferioridad.","Alguien compensa con arrogancia una sensación de no valer.",0],
+ [3,"Jung","Existe un inconsciente colectivo con arquetipos comunes a toda la humanidad.","Mitos y símbolos parecidos en culturas distintas.",0],
+ [3,"Melanie Klein","La vida se debate entre instintos de vida y de muerte.","La lucha entre amor y destrucción empieza en la primera infancia.",0],
+ [3,"Karen Horney","La «tiranía de los debieras»: vivir según un yo ideal inalcanzable.","«Debería ser perfecto» te empuja a la infelicidad.",0],
+ [3,"Anna Freud","El yo se protege con mecanismos de defensa; el superyó puede ser hostil al yo.","Negar algo doloroso para no sentirlo.",0],
+ [3,"Fritz Perls","Terapia Gestalt: solo conocemos las cosas como las experimentamos.","Trabajar con lo que sientes ahora, más que con el pasado.",0],
+ [3,"Winnicott","La relación temprana entre madre e hijo es la base de la salud psíquica.","Un cuidado sensible en los primeros meses sostiene el desarrollo posterior.",0],
+ [3,"Lacan","El inconsciente es el discurso del «Otro».","Nos definimos a través del lenguaje y de los demás.",0],
+ [3,"Erich Fromm","Lo humano es buscar sentido; la libertad exige un yo auténtico.","Elegir un camino propio frente a la angustia de sentirse aislado.",0],
+ [3,"Carl Rogers","Terapia centrada en la persona: el cliente sabe hacia dónde ir.","El terapeuta escucha sin juzgar y el cliente encuentra su camino.",0],
+ [3,"Abraham Maslow","Lo que un hombre puede ser, debe serlo: autorrealización.","Primero cubres necesidades básicas; después buscas crecer y crear.",0],
+ [3,"Viktor Frankl","El sufrimiento deja de serlo cuando encuentra un sentido.","Desde su vivencia en un campo de concentración, defendió que el sentido se descubre.",0],
+ [3,"Rollo May","Uno no se hace plenamente humano sin dolor.","La angustia es parte de ser libre y consciente.",0],
+ [3,"Albert Ellis","Las creencias racionales favorecen la salud emocional.","Cambiar «debo gustar a todos» por una expectativa razonable reduce el malestar.",0],
+ [3,"Virginia Satir","La familia es la «fábrica» donde se hacen las personas.","El papel que asumías de niño en casa reaparece en la edad adulta, sobre todo bajo tensión.",0],
+ [3,"Timothy Leary","Propuso explorar la conciencia con psicodélicos.","Fue un icono contracultural en los años sesenta.",0],
+ [3,"Paul Watzlawick","Terapia breve: la introspección puede causar ceguera.","A veces se resuelve un problema cambiando la conducta, sin analizar el pasado.",0],
+ [3,"R. D. Laing","La locura no tiene por qué ser solo colapso; también puede ser avance.","Cuestiona que la psiquiatría estigmatice a quien no encaja en las normas sociales.",1],
+ [3,"Boris Cyrulnik","Nuestra historia no determina nuestro destino (resiliencia).","Ante una tragedia, unas personas se hunden y otras se sobreponen.",0],
+ [3,"Dorothy Rowe","Solo las buenas personas se deprimen: se culpan por creer en un mundo justo.","Pensar «si fuera bueno, no me pasaría» agrava la depresión.",0],
+ [3,"Guy Corneau","El padre está sujeto a una regla de silencio.","Los hombres hablan poco de emociones con sus hijos y sus padres.",0],
+
+ [4,"Wolfgang Köhler","Insight: el aprendizaje por descubrimiento es activo y dura más que el ensayo y error.","Un chimpancé frena, evalúa el problema y encuentra la solución de golpe.",0],
+ [4,"Bluma Zeigarnik","Se recuerda mejor lo interrumpido que lo terminado.","El camarero recuerda las mesas aún sin pagar; tú recuerdas la serie que dejaste a medias.",0],
+ [4,"Donald Hebb","Las neuronas que se activan juntas forman un grupo que sostiene el aprendizaje.","Cuando un bebé oye pasos, se activa un grupo neuronal asociado.",0],
+ [4,"Jerome Bruner","El conocimiento es un proceso, no un producto; se aprende participando.","Aprendes mejor resolviendo un caso que memorizando la regla.",0],
+ [4,"Leon Festinger","Disonancia cognitiva: cuesta cambiar convicciones cuando la realidad las contradice.","Un hombre de convicciones es un hombre difícil de cambiar. Se reinterpreta la información para no cambiar.",1],
+ [4,"George Miller","La memoria de trabajo retiene unos siete elementos, más o menos dos.","Por eso un teléfono se recuerda en bloques.",0],
+ [4,"Aaron Beck","Terapia cognitiva: los pensamientos distorsionados mantienen la depresión.","Cambiar «todo sale mal» por una evaluación realista y contrastable.",0],
+ [4,"Donald Broadbent","La atención funciona como un filtro de información.","En una fiesta atiendes una conversación y filtras las demás.",0],
+ [4,"Endel Tulving","Hay memoria episódica (hechos vividos) y memoria semántica (datos).","Recordar tu cumpleaños pasado es episódica. Saber la capital de Perú es semántica.",0],
+ [4,"Roger Shepard","La percepción es una alucinación guiada desde el exterior.","Imaginas un objeto en tres dimensiones y lo giras mentalmente.",0],
+ [4,"Martin Seligman","Psicología positiva: hay vidas placenteras, plenas y con sentido.","Estudiar el bienestar y no solo la enfermedad.",0],
+ [4,"Elizabeth Loftus","La memoria es falible y la sugestión puede cambiarla o implantar recuerdos.","Cambiar el verbo «chocaron» por «tocaron» altera la velocidad que el testigo estima.",1],
+ [4,"Daniel Schacter","Los «siete pecados» de la memoria: formas típicas de olvidar o distorsionar.","Olvidar por el paso del tiempo o recordar algo que nunca ocurrió.",1],
+ [4,"Jon Kabat-Zinn","La atención plena (mindfulness) permite observar pensamientos sin juzgarlos.","Notar que estás ansioso sin seguir la rumiación.",0],
+ [4,"Steven Pinker","Psicología evolucionista: parte de la conducta tiene origen biológico.","El lenguaje se ve como una capacidad adaptativa de la especie.",0],
+
+ [5,"Kurt Lewin","La conducta depende de la interacción entre persona y entorno (teoría del campo).","Una misma persona actúa distinto en el trabajo, en casa y entre amigos.",0],
+ [5,"Solomon Asch","La tendencia a la conformidad es potente.","Respondes como el grupo aunque lo que ves es otra cosa.",1],
+ [5,"Erving Goffman","La vida social es una representación teatral.","Hay una «escena» pública y unos «bastidores» privados.",0],
+ [5,"Roger Brown","Los sucesos muy emotivos dejan memorias «de destello» muy vívidas.","Recuerdas dónde estabas en una noticia impactante. Eso no garantiza que sea exacto.",1],
+ [5,"Serge Moscovici","El conocimiento se construye en la conversación colectiva.","Las ideas del sentido común se forman al hablar con otros.",0],
+ [5,"William Glasser","Somos seres sociales por naturaleza; terapia de la realidad.","Mejorar relaciones y elecciones en vez de medicar el malestar.",0],
+ [5,"Melvin Lerner","Creemos en un mundo justo: que la gente tiene lo que merece.","Al ver una víctima, tendemos a culparla.",1],
+ [5,"Elliot Aronson","Hacer locuras no significa estar loco; el «rompecabezas» reduce prejuicios.","Grupos mixtos que dependen unos de otros cooperan mejor en el aula.",1],
+ [5,"Stanley Milgram","La mayoría obedece a la autoridad aunque dañe a otro.","Una figura con aspecto de autoridad ordena descargas y mucha gente las aplica.",1],
+ [5,"Philip Zimbardo","La situación puede corromper a personas buenas.","En la cárcel de Stanford, estudiantes sanos asumieron los roles de guardia y preso.",1],
+ [5,"Ignacio Martín-Baró","El trauma se sostiene en la relación entre persona y sociedad.","Desde El Salvador, defendió una psicología de la liberación.",1],
+
+ [6,"Jean Piaget","El niño pasa por etapas cognitivas definidas; no es un adulto en miniatura.","Un bebé conoce con los sentidos; después aprende a ordenar con lógica.",0],
+ [6,"Lev Vygotsky","Nos convertimos en nosotros a través de los otros.","Aprendes a hablar y a razonar guiado por padres y maestros.",0],
+ [6,"Bruno Bettelheim","El niño no tiene por qué apegarse solo a los padres.","Su estudio de niños criados en kibutz cuestionó la familia tradicional.",0],
+ [6,"Erik Erikson","El desarrollo sigue ocho etapas psicosociales.","La crisis de identidad en la adolescencia es una de ellas.",0],
+ [6,"John Bowlby","Los vínculos emocionales tempranos son parte de la naturaleza humana (apego).","Un bebé busca cercanía con su cuidador para sobrevivir.",0],
+ [6,"Harry Harlow","El contacto físico importa más que el alimento.","Las crías de mono prefieren la «madre» de felpa a la de alambre con biberón.",0],
+ [6,"Françoise Dolto","Preparamos a los niños para una vida cuyo transcurso desconocemos.","Respeta al niño como persona con sus propios deseos.",0],
+ [6,"Mary Ainsworth","Una madre sensible crea un apego seguro (base segura).","El bebé explora el mundo porque confía en que puede volver.",0],
+ [6,"Kenneth Clark","Los niños aprenden pronto el sesgo racial.","Estudió cómo la segregación afecta la autoimagen infantil.",1],
+ [6,"Eleanor Maccoby","Las diferencias de género son menores de lo que se cree; las niñas sacan mejores notas.","Muchos estereotipos de género resultan ser mitos.",1],
+ [6,"Albert Bandura","Casi toda conducta humana se aprende por modelado.","Un niño imita la agresión que ve en un adulto.",1],
+ [6,"Lawrence Kohlberg","La moralidad se desarrolla en seis etapas.","Ante el dilema de robar una medicina, la respuesta revela la etapa.",1],
+ [6,"Noam Chomsky","El lenguaje se desarrolla como cualquier órgano físico.","Los niños aprenden a hablar sin que nadie les enseñe cada regla.",0],
+ [6,"Simon Baron-Cohen","El autismo se explicaría como una forma extrema del cerebro masculino.","Una teoría controvertida sobre diferencias de empatía y de sistematización.",0],
+
+ [7,"J. P. Guilford","La inteligencia incluye el pensamiento divergente (creatividad).","Decir tantos usos de un palillo como se te ocurran.",0],
+ [7,"Gordon Allport","Los rasgos describen la personalidad; algunos son cardinales.","Una persona conocida por un rasgo dominante, como el altruismo.",0],
+ [7,"Raymond Cattell","La inteligencia general tiene una parte fluida y otra cristalizada.","Fluida es razonar ante un problema nuevo. Cristalizada es usar lo ya aprendido.",0],
+ [7,"Hans Eysenck","Existe una asociación entre locura y genio.","Un pensamiento «sobreinclusivo» puede llevar a ideas originales.",0],
+ [7,"David McClelland","El rendimiento depende de tres motivaciones: logro, poder y afiliación.","Un líder motivado por logro no es igual a otro motivado por poder.",0],
+ [7,"Nico Frijda","La emoción es en esencia un proceso inconsciente.","Sientes miedo antes de saber por qué.",0],
+ [7,"Walter Mischel","Sin desencadenantes ambientales, la conducta sería caótica; la situación importa.","Una persona «tímida» puede ser muy sociable con amigos cercanos.",1],
+ [7,"David Rosenhan","Es imposible distinguir al loco del cuerdo en un hospital psiquiátrico.","Falsos pacientes sanos fueron tratados como enfermos.",1],
+ [7,"Thigpen y Cleckley","Documentaron un caso célebre de trastorno de personalidad múltiple.","El caso de Eva White inspiró <i>Las tres caras de Eva</i>.",1]
+];
+
+var CHAIN=[
+ [1,"Filosofía y primeros laboratorios","Wundt convierte la mente en objeto de experimento, pero con introspección."],
+ [2,"Conductismo","Responde que lo subjetivo no es científico: se mide la conducta."],
+ [3,"Psicoterapia","En Europa, Freud mira el inconsciente y la historia del paciente; luego llegan los humanistas."],
+ [4,"Psicología cognitiva","Critica la falta de pruebas del psicoanálisis y recupera la mente con el modelo del procesador."],
+ [5,"Psicología social","Amplía la mirada del individuo al grupo y a la situación."],
+ [6,"Psicología del desarrollo","Sigue la formación del individuo desde la infancia, con la herencia de Freud y de Piaget."],
+ [7,"Psicología diferencial","Mide qué nos distingue: rasgos, inteligencia, normalidad."]
+];
+
+var TABLE=[
+ [1,"Raíces","Mente y cuerpo, herencia","Observación, filosofía","Dualismo, curva del olvido","Hipnosis"],
+ [2,"Conductismo","Cómo se aprende","Experimentos con animales","Condicionamiento","Desensibilización sistemática"],
+ [3,"Psicoterapia","Qué causa el malestar","Historia del paciente","Inconsciente, sentido, resiliencia","Cura hablada, terapia centrada en la persona"],
+ [4,"Cognitiva","Cómo procesamos información","Experimentos de memoria y atención","Memoria de trabajo, disonancia","Terapia cognitiva, atención plena"],
+ [5,"Social","Cómo influyen otros","Experimentos de laboratorio social","Obediencia, conformidad, mundo justo","Terapia de la realidad"],
+ [6,"Desarrollo","Cómo nos formamos","Observación de niños","Etapas, apego, modelado","Educación y crianza"],
+ [7,"Diferencial","Qué nos distingue","Tests y estadística","Rasgos, inteligencia fluida y cristalizada","Evaluación de personalidad"]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todas</span><span class="t">Ver las 7 partes</span><span class="pg">354 páginas</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Parte '+p.id+'</span><span class="t">'+p.t+'</span><span class="pg">pp. '+p.pg+'</span></button>';
+  });
+  var tl=el("timeline");
+  tl.innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[4]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="";
+  var any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="parte-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Parte '+p.id+' · pp. '+p.pg+'</div><h2>'+p.t+': '+p.s.toLowerCase()+'</h2><p><b>Pregunta guía.</b> '+p.q+'</p><p>'+p.r+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[4]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="ex"><b>Ejemplo.</b> '+e[3]+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+c[1]+'.</b> '+c[2]+'</div></li>'}).join("");
+  var h='<thead><tr><th>Enfoque</th><th>Pregunta</th><th>Método</th><th>Ideas clave</th><th>Aplicación</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+buildTimeline();buildStatic();render();
+</script>
+</body>
+</html>
