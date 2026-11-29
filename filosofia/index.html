@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El libro de la filosofía · El librero de Alvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: columna central de lectura, barra de navegación fija, tarjetas en rejilla por época */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#18222d; --muted:#5a6978; --line:#d9e0e7; --accent:#1c5d7a;
+  --e1:#8a5a14; --e2:#6b3f8f; --e3:#1c6b50; --e4:#a3411f; --e5:#233f9c; --e6:#8c2a5a;
+  --ok:#1f7a45; --bad:#b0302a;
+  --display:'Newsreader',Georgia,serif; --body:'Source Sans 3',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171e; --surface:#18222c; --ink:#e7edf2; --muted:#9aa9b7; --line:#2a3744; --accent:#6bb7d6;
+    --e1:#e0a54f; --e2:#c39be3; --e3:#5fcaa0; --e4:#f08f6a; --e5:#8ea6f5; --e6:#ee8fbd;
+    --ok:#5fcf8e; --bad:#f0837c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171e; --surface:#18222c; --ink:#e7edf2; --muted:#9aa9b7; --line:#2a3744; --accent:#6bb7d6;
+  --e1:#e0a54f; --e2:#c39be3; --e3:#5fcaa0; --e4:#f08f6a; --e5:#8ea6f5; --e6:#ee8fbd;
+  --ok:#5fcf8e; --bad:#f0837c; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 20px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{max-width:62ch;color:var(--muted);margin:10px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover{background:var(--surface)}
+section{padding:34px 0 10px}
+section>.wrap>h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.lead{color:var(--muted);max-width:66ch;margin:0 0 20px}
+.grid{display:grid;gap:14px}
+.five{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box b{display:block;font-family:var(--display);font-size:19px;margin-bottom:2px}
+.box span{color:var(--muted);font-size:15px}
+.tl{display:flex;gap:0;overflow-x:auto;margin:6px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tl button{flex:1 0 150px;text-align:left;border:0;background:none;color:var(--ink);padding:12px 14px;cursor:pointer;border-right:1px solid var(--line);font:inherit;border-top:5px solid var(--c)}
+.tl button:last-child{border-right:0}
+.tl button[aria-selected="true"]{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.tl small{display:block;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.tl strong{font-family:var(--display);font-size:17px}
+.eranote{margin:16px 0;padding:12px 16px;border-left:5px solid var(--c);background:var(--surface);border-radius:0 10px 10px 0}
+.cards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px}
+.card .q{font-family:var(--display);font-size:18px;color:var(--c);font-weight:700}
+.card p{margin:0}
+.tag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ex{background:color-mix(in srgb,var(--c) 9%,var(--surface));border-radius:8px;padding:9px 11px;font-size:15.5px}
+.debates{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.deb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.deb h3{font-size:21px;margin-bottom:10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{border-radius:8px;padding:10px 12px;font-size:15.5px;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.side.b{background:color-mix(in srgb,var(--e4) 10%,var(--surface))}
+.side strong{display:block;margin-bottom:2px}
+.deb .sint{margin:10px 0 0;font-size:15.5px;color:var(--muted)}
+@media(max-width:520px){.vs{grid-template-columns:1fr}}
+.fc{max-width:560px;margin:0 auto}
+.flip{width:100%;min-height:230px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.flip .big{font-family:var(--display);font-size:24px;line-height:1.25}
+.flip.back{border-color:var(--accent)}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.count{color:var(--muted);font-variant-numeric:tabular-nums}
+.quiz{max-width:680px;margin:0 auto}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.qbox h3{font-size:23px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.fb{margin:10px 0 0;font-size:16px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tips{counter-reset:t;display:grid;gap:10px;padding:0;list-style:none;max-width:70ch}
+.tips li{counter-increment:t;display:flex;gap:12px}
+.tips li::before{content:counter(t);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:14px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14.5px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../index.html" style="font-weight:600;text-decoration:none">← El librero de Alvaro</a>
+  <h1>Guía de estudio de filosofía</h1>
+  <p>Versión didáctica de <em>El libro de la filosofía</em> (DK). Cada pensador tiene una frase clave, la idea en palabras simples y un ejemplo cotidiano. Al final puedes repasar con tarjetas y un quiz.</p>
+</div></header>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#mapa">Mapa</a><a href="#pensadores">Pensadores</a><a href="#debates">Debates</a><a href="#tarjetas">Tarjetas</a><a href="#quiz">Quiz</a><a href="#metodo">Cómo estudiarlo</a>
+</div></nav>
+
+<section id="mapa"><div class="wrap">
+  <h2>El mapa en 1 minuto</h2>
+  <p class="lead">Casi toda la filosofía responde a cinco preguntas. Si identificas cuál responde cada autor, ya entiendes la mitad.</p>
+  <div class="grid five">
+    <div class="box"><b>Metafísica</b><span>¿Qué existe y de qué está hecho todo?</span></div>
+    <div class="box"><b>Epistemología</b><span>¿Cómo conocemos y hasta dónde llega el conocimiento?</span></div>
+    <div class="box"><b>Lógica y lenguaje</b><span>¿Cómo razonamos bien y qué significan las palabras?</span></div>
+    <div class="box"><b>Ética y estética</b><span>¿Cómo vivir bien y qué es lo bello?</span></div>
+    <div class="box"><b>Política</b><span>¿Cómo debe organizarse la sociedad?</span></div>
+  </div>
+  <p class="lead" style="margin-top:22px">La pregunta cambia con el tiempo: de «¿de qué está hecho el mundo?» (Antigüedad) a «¿cómo conocemos?» (siglos XVII-XVIII) y a «¿qué significan nuestras palabras?» (siglo XX).</p>
+</div></section>
+
+<section id="pensadores"><div class="wrap">
+  <h2>Pensadores por época</h2>
+  <p class="lead">Elige una época. Las tarjetas están ordenadas como en el libro.</p>
+  <div class="tl" role="tablist" id="tabs" aria-label="Épocas"></div>
+  <div class="eranote" id="eranote"></div>
+  <div class="grid cards" id="cards"></div>
+</div></section>
+
+<section id="debates"><div class="wrap">
+  <h2>Los grandes debates</h2>
+  <p class="lead">La filosofía avanza por choques de ideas. Estos son los cruces que más se repiten en el libro.</p>
+  <div class="grid debates" id="deb"></div>
+</div></section>
+
+<section id="tarjetas"><div class="wrap">
+  <h2>Tarjetas de repaso</h2>
+  <p class="lead">Lee la frase, piensa quién la dijo y toca la tarjeta para comprobarlo.</p>
+  <div class="fc">
+    <button class="flip" id="flip" aria-live="polite"></button>
+    <div class="row">
+      <button class="btn" id="prev">Anterior</button>
+      <span class="count" id="fcount"></span>
+      <button class="btn" id="next">Siguiente</button>
+      <button class="btn pri" id="shuf">Mezclar</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2>Quiz de 10 preguntas</h2>
+  <p class="lead">Las preguntas salen al azar de un banco más grande. Puedes repetirlo cuantas veces quieras.</p>
+  <div class="quiz"><div class="qbox" id="qbox"></div></div>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+  <h2>Cómo estudiarlo</h2>
+  <ol class="tips">
+    <li><span>Empieza por las cinco preguntas del mapa y ubica a cada autor en una.</span></li>
+    <li><span>Recorre una época por día. Lee solo la frase clave y la idea, y tapa el ejemplo para inventar el tuyo.</span></li>
+    <li><span>Usa los debates para recordar autores por parejas: es más fácil acordarse de quién se opone a quién.</span></li>
+    <li><span>Repasa con las tarjetas a diario y haz el quiz al final de cada época.</span></li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">Basada en <em>El libro de la filosofía</em> (DK, 2011). Las fichas resumen las ideas centrales de cada entrada y los ejemplos son ilustraciones didácticas añadidas para esta guía.</div></footer>
+
+<script>
+const ERAS=[
+ {id:1,n:'Mundo antiguo',y:'700 a.C. – 250 d.C.',c:'var(--e1)',note:'La filosofía nace al buscar explicaciones racionales en lugar de mitos. En Grecia se pregunta por el cosmos; en China, por cómo vivir y gobernar.'},
+ {id:2,n:'Mundo medieval',y:'250 – 1500',c:'var(--e2)',note:'La filosofía dialoga con la religión (cristiana, islámica y judía). La gran cuestión: ¿qué puede demostrar la razón sobre Dios?'},
+ {id:3,n:'Renacimiento y Edad de la Razón',y:'1500 – 1750',c:'var(--e3)',note:'Nace el pensamiento moderno. Se discute de dónde viene el conocimiento: de la razón (racionalistas) o de la experiencia (empiristas).'},
+ {id:4,n:'Era de la Revolución',y:'1750 – 1900',c:'var(--e4)',note:'Revoluciones políticas e industriales. Kant sintetiza razón y experiencia, y se piensan la libertad, la historia, la economía y la sociedad.'},
+ {id:5,n:'Mundo moderno',y:'1900 – 1950',c:'var(--e5)',note:'Giro hacia el lenguaje y la ciencia, y auge del existencialismo y la fenomenología tras dos guerras mundiales.'},
+ {id:6,n:'Contemporánea',y:'1950 – presente',c:'var(--e6)',note:'Crítica del saber, del poder y del lenguaje. Entran con fuerza las voces feministas, poscoloniales y africanas.'}
+];
+const P=[
+// [era, nombre, frase, idea, ejemplo]
+[1,'Tales de Mileto','Todo es agua','Primer filósofo griego conocido: busca una materia única de la que derive todo, sin recurrir a dioses.','El agua pasa de hielo a líquido y a vapor. Tales pensó que toda la materia podría ser algo que se transforma así.'],
+[1,'Pitágoras','Los números gobiernan las formas y las ideas','El cosmos tiene una estructura matemática. Entender números y proporciones es entender el mundo.','Un arquitecto calcula proporciones antes de construir: el orden del edificio es numérico.'],
+[1,'Heráclito','Todo fluye','Nada permanece quieto: el cambio constante es la ley del cosmos.','Una ciudad nunca es la misma de un año a otro, aunque conserve su nombre.'],
+[1,'Parménides','Todo es uno e inmutable','Con pura lógica concluye que el cambio es imposible. Los sentidos engañan; solo la razón llega a la verdad.','Un palo recto parece doblarse dentro del agua: tus ojos mienten y la razón corrige.'],
+[1,'Demócrito y Leucipo','Nada existe aparte de los átomos y el vacío','Todo se compone de partículas indivisibles moviéndose en el vacío.','Una playa parece continua, pero son granos de arena separados.'],
+[1,'Protágoras','El hombre es la medida de todas las cosas','Lo que cada persona cree es relativo. Un argumento puede ganar por persuasión, no solo por verdad.','Para uno la sopa está caliente y para otro tibia: ¿quién tiene razón?'],
+[1,'Lao Tsé','El Tao que puede nombrarse no es el Tao eterno','Hay que vivir en armonía con el flujo natural (el tao) y gobernar sin forzar.','Un pescador que respeta el equilibrio del lago y no pesca en exceso.'],
+[1,'Confucio','Mantén la fidelidad y la sinceridad como primeros principios','La virtud se aprende imitando a los buenos y corrigiendo con respeto. Su regla de oro es negativa: no hagas a otros lo que no quieras para ti.','Antes de criticar a un compañero, preguntarte si aceptarías esa crítica.'],
+[1,'Mo Tsé','Si me das un melocotón, te corresponderé con una ciruela','Rebate a Confucio: la ética se basa en la reciprocidad y el cuidado imparcial por todos.','Si te ayudo a cargar tus compras, esperas ayudarme cuando lo necesite, aunque no seas mi familiar.'],
+[1,'Sócrates','Una vida sin examen no merece ser vivida','Su método es preguntar para que el otro descubra lo que no sabe. Su sabiduría: saber que no sabe nada.','Preguntas «¿qué es justicia?», das una definición, y con la siguiente pregunta ves que no basta.'],
+[1,'Platón','El conocimiento terrenal no es más que una sombra','Lo que vemos son copias imperfectas de Formas perfectas que solo capta el intelecto.','Ningún círculo dibujado es perfecto, pero tienes la idea de un círculo perfecto.'],
+[1,'Aristóteles','La verdad está en el mundo que nos rodea','Se conoce observando, clasificando y razonando con lógica, sin salir de este mundo.','Un botánico que clasifica plantas observándolas, no recordando un mundo ideal.'],
+[1,'Epicuro','La muerte no es nada para nosotros','La vida buena es el placer sencillo y la ausencia de dolor. Cuando estamos, la muerte no está.','Una comida sencilla con amigos vale más que un banquete con ansiedad.'],
+[1,'Diógenes de Sínope','Tiene más el que se contenta con poco','Para ser libre hay que prescindir de las convenciones y comodidades que impone la sociedad.','Quien no depende de marcas ni de lujos no se angustia por perderlos.'],
+[1,'Zenón de Citio','El objetivo de la vida es la armonía con la naturaleza','Estoicismo: el cosmos sigue leyes que no podemos cambiar; se aprende a aceptarlas.','No puedes controlar el tráfico, solo tu reacción ante él.'],
+
+[2,'San Agustín de Hipona','Dios no es la causa del mal','Dios es bueno; el mal nace del mal uso de la libertad humana.','Un cuchillo no es malo: el mal está en quien decide cómo usarlo.'],
+[2,'Boecio','Dios prevé nuestros pensamientos y acciones','Defiende que la previsión divina no anula la libertad humana.','Saber que tu amigo llegará tarde no es lo que lo hace llegar tarde.'],
+[2,'Avicena','El alma y el cuerpo son distintos','Defiende la distinción entre alma y cuerpo y la inmaterialidad del alma.','Los pensamientos no parecen medirse ni pesarse como el cerebro.'],
+[2,'San Anselmo','La razón basta para demostrar la existencia de Dios','Argumento ontológico: Dios es lo mayor que se puede concebir, y algo que existe es mayor que algo que solo se imagina.','Un mapa perfecto imaginado es menos que un territorio real.'],
+[2,'Averroes','La filosofía y la religión no son incompatibles','Fe y razón llegan a la misma verdad por caminos distintos.','Un médico puede ser creyente y confiar en la ciencia.'],
+[2,'Moisés Maimónides','Dios no tiene atributos','Lo que se dice de Dios solo se puede expresar negando lo que no es.','Definir a alguien por lo que no es: ni humano, ni finito, ni cambiante.'],
+[2,'Santo Tomás de Aquino','El universo no ha existido siempre','Une fe y razón: argumenta con la razón que el mundo tuvo comienzo y necesita una causa.','Toda cadena de dominó cae porque alguien empujó la primera ficha.'],
+[2,'Erasmo de Rotterdam','La felicidad consiste en no saber nada','Elogio de la locura: una mirada irónica contra la soberbia del saber.','El experto que cree saberlo todo vive más ansioso que el curioso humilde.'],
+
+[3,'Nicolás Maquiavelo','El fin justifica los medios','En política, lo eficaz importa más que lo moralmente ideal para mantener el poder.','Un gobernante firme que logra estabilidad aunque tome decisiones duras.'],
+[3,'Francis Bacon','El conocimiento es poder','La ciencia debe basarse en la observación y el método, y sirve para dominar la naturaleza.','Probar un remedio con experimentos en vez de repetir lo que decía un libro antiguo.'],
+[3,'Thomas Hobbes','El hombre es una máquina','Sin un Estado fuerte, la vida sería guerra de todos contra todos. Por eso se cede poder al soberano.','Cedemos libertad a las leyes de tránsito para no chocar.'],
+[3,'René Descartes','Pienso, luego existo','Duda de todo y halla una certeza: que duda y piensa. Desde ahí reconstruye el conocimiento con la razón.','Aunque todo fuera un sueño, el que duda existe.'],
+[3,'Spinoza','Dios es la causa de todas las cosas, que están en él','Dios y la naturaleza son una sola sustancia; todo sigue necesidad lógica.','Una ola no está separada del mar: es parte de él.'],
+[3,'John Locke','El conocimiento del hombre no puede ir más allá de su experiencia','La mente nace como una hoja en blanco; todo lo que sabemos viene de la experiencia.','Un niño no sabe qué es el color rojo hasta que lo ve.'],
+[3,'Gottfried Leibniz','Hay dos clases de verdades: de razón y de hecho','Las verdades de razón son necesarias (2+2=4); las de hecho dependen de lo que ocurre.','«Un triángulo tiene tres lados» frente a «hoy llueve».'],
+[3,'George Berkeley','Existir es ser percibido','Solo existen mentes e ideas: no hay materia independiente de la percepción.','¿Existe el árbol si nadie lo ve? Para Berkeley, Dios lo percibe siempre.'],
+
+[4,'Voltaire','La duda no es una condición placentera, pero la certeza es absurda','Defiende la tolerancia y critica el fanatismo y las certezas dogmáticas.','Antes de afirmar «seguro que es así», preguntarte qué podría estar mal.'],
+[4,'David Hume','La costumbre es la gran guía de la vida','Creemos en causas y efectos por hábito, no porque la razón lo demuestre.','Esperas que el sol salga mañana porque siempre ocurrió, no porque esté demostrado.'],
+[4,'Jean-Jacques Rousseau','El hombre nació libre, pero en todas partes vive encadenado','La sociedad puede corromper al ser humano. La legitimidad nace de un contrato social basado en la voluntad general.','Una regla de convivencia es legítima si todos participaron en crearla.'],
+[4,'Adam Smith','El hombre es un animal que negocia','El intercambio y el interés propio, dentro de un mercado, generan bienestar colectivo.','El panadero no vende por bondad, y aun así tú comes.'],
+[4,'Immanuel Kant','Hay dos mundos: nuestros cuerpos y el mundo exterior','Conocemos los fenómenos, tal como nuestra mente los organiza, no las cosas en sí. En ética, hay deberes universales.','Ves todo a través de gafas (tiempo, espacio, causalidad) que no puedes quitarte.'],
+[4,'Jeremy Bentham','La mayor felicidad para el mayor número','Utilitarismo: una acción es buena si aumenta la felicidad total.','Construir un parque que beneficia a miles aunque moleste a unos pocos.'],
+[4,'Mary Wollstonecraft','La mente no tiene género','Reclama educación e igualdad para las mujeres: su supuesta inferioridad es fruto de su crianza.','Una niña con la misma educación que su hermano rinde igual.'],
+[4,'Georg Hegel','La realidad es un proceso histórico','La historia avanza por contradicciones que se superan (dialéctica).','Dos posturas opuestas en un debate terminan generando una tercera, mejor.'],
+[4,'Arthur Schopenhauer','Todo hombre toma los límites de su propio campo de visión por los límites del mundo','El mundo es voluntad y representación; la vida oscila entre deseo y dolor.','Quien nunca salió de su pueblo cree que el mundo es su pueblo.'],
+[4,'John Stuart Mill','Sobre su propio cuerpo y mente, el individuo es soberano','Solo se puede limitar la libertad de alguien para evitar daño a otros.','Alguien puede vestirse o creer lo que quiera mientras no dañe a nadie.'],
+[4,'Søren Kierkegaard','La angustia es el vértigo de la libertad','Elegir libremente nos angustia porque nada nos garantiza acertar.','Elegir carrera sin saber si es la correcta.'],
+[4,'Karl Marx','La historia de todas las sociedades es la historia de la lucha de clases','Las relaciones económicas moldean la sociedad; el conflicto entre clases impulsa la historia.','Dueños y trabajadores de una fábrica tienen intereses enfrentados.'],
+[4,'Henry David Thoreau','¿Debe alguna vez el ciudadano someter su conciencia al legislador?','Defiende la desobediencia civil ante leyes injustas.','Negarse a cumplir una ley que consideras injusta y asumir las consecuencias.'],
+[4,'Peirce y William James','Ten en cuenta qué efectos tienen las cosas','Pragmatismo: una idea vale por sus consecuencias prácticas.','Una teoría sirve si cambia lo que haces y mejora los resultados.'],
+
+[5,'Friedrich Nietzsche','El hombre es algo que debe ser superado','Critica la moral heredada y propone crear los propios valores.','Dejar de vivir según lo que «se debe» y preguntarte qué valoras de verdad.'],
+[5,'Ferdinand de Saussure','Todo mensaje está hecho de signos','El lenguaje es un sistema de signos: palabra y concepto se unen por convención.','Que «perro» designe al animal es un acuerdo, no una ley natural.'],
+[5,'Edmund Husserl','La experiencia, por sí misma, no es ciencia','Fenomenología: describir cómo se nos aparecen las cosas, dejando prejuicios.','Describir qué sientes al oler café antes de explicarlo con química.'],
+[5,'Henri Bergson','La intuición va en la dirección de la vida','El tiempo vivido y la intuición captan lo que el análisis fragmenta.','Una melodía no se entiende nota por nota.'],
+[5,'Ludwig Wittgenstein','Los límites de mi lenguaje son los límites de mi mundo','Muchos problemas filosóficos nacen de usar mal el lenguaje.','Discutir «qué es el tiempo» sin acordar qué significa la palabra.'],
+[5,'Martin Heidegger','Nosotros mismos somos los entes que han de ser analizados','Para entender el ser, hay que analizar al ser humano que se pregunta por él.','Entiendes qué es «martillo» usándolo, no mirándolo.'],
+[5,'Karl Popper','Para que un enunciado científico hable de la realidad, tiene que ser falsable','Una teoría científica es la que puede ser refutada por la experiencia.','«Todos los cisnes son blancos» se refuta con un cisne negro.'],
+[5,'Theodor Adorno','La inteligencia es una categoría moral','Desde la Escuela de Frankfurt, critica la cultura de masas y la razón puesta al servicio de la dominación.','Un contenido que solo entretiene y adormece en vez de hacer pensar.'],
+[5,'Jean-Paul Sartre','La existencia precede a la esencia','No hay naturaleza humana previa: somos lo que elegimos hacer, y somos responsables.','Nadie «nace» cobarde: lo es por lo que decide en cada situación.'],
+[5,'Hannah Arendt','La banalidad del mal','El mal extremo puede cometerlo gente corriente que deja de pensar y obedece.','Un funcionario que aplica órdenes sin cuestionarlas.'],
+[5,'Simone de Beauvoir','Al hombre se le define como ser humano, y a la mujer como hembra','La mujer es definida como «lo otro». La feminidad es una construcción social.','Se espera de las niñas comportamientos distintos desde pequeñas.'],
+[5,'Isaiah Berlin','El sentido fundamental de la libertad es estar libre de cadenas','Distingue libertad negativa (ausencia de coacción) de positiva (autorrealización).','Libre de que nadie te impida viajar vs. tener recursos para hacerlo.'],
+[5,'Albert Camus','La vida se vivirá tanto mejor si no tiene sentido','Ante un mundo sin sentido dado, se vive con lucidez y rebeldía, sin evasiones.','Sísifo y su roca: encontrar valor en el esfuerzo mismo.'],
+
+[6,'Roland Barthes','El lenguaje es una piel','El lenguaje, los signos y los mitos modelan cómo entendemos la cultura.','Un anuncio no vende solo un producto, vende un estilo de vida.'],
+[6,'Thomas Kuhn','La ciencia normal no tiende hacia novedades fácticas o teóricas','La ciencia avanza en periodos estables y revoluciones (cambios de paradigma).','De la Tierra como centro del universo al modelo heliocéntrico.'],
+[6,'John Rawls','Los principios de la justicia se escogen tras un velo de ignorancia','Una sociedad justa se diseña sin saber qué posición ocuparás en ella.','Repartir un pastel sin saber qué porción te tocará.'],
+[6,'Paul Feyerabend','Todo vale','La ciencia no tiene un único método infalible; hay que permitir pluralidad.','Un descubrimiento que surgió rompiendo las reglas aceptadas.'],
+[6,'Jean-François Lyotard','El conocimiento se produce para ser vendido','En la era posmoderna el saber se vuelve mercancía y se desconfía de los grandes relatos.','Información que se produce según lo que genera clics.'],
+[6,'Frantz Fanon','Para el hombre negro hay un solo destino, y es blanco','Analiza cómo el colonialismo y el racismo moldean la identidad de los colonizados.','Sentir que el modelo «correcto» es siempre ajeno.'],
+[6,'Michel Foucault','El hombre es una invención reciente','Saber y poder están ligados; las categorías con que nos pensamos cambian con la historia.','Lo que se considera «normal» o «locura» varía según la época.'],
+[6,'Jürgen Habermas','La sociedad depende de una crítica de sus propias tradiciones','El diálogo racional y abierto legitima las normas de una sociedad.','Un debate público donde todos pueden argumentar en igualdad.'],
+[6,'Jacques Derrida','No hay nada fuera del texto','Los significados son inestables; todo texto admite lecturas distintas (deconstrucción).','Una misma ley interpretada de maneras opuestas por dos jueces.'],
+[6,'Richard Rorty','No hay nada en lo más profundo de nosotros que no hayamos puesto ahí nosotros mismos','La verdad es lo que resulta útil acordar; no hay fundamento último.','Los valores que defendemos son resultado de nuestra historia y nuestro diálogo.'],
+[6,'Edward Said','Todo imperio se dice a sí mismo y al mundo que es distinto de los demás imperios','Muestra cómo Occidente construyó una imagen estereotipada de Oriente para dominarlo.','Películas que muestran a todo un continente con los mismos clichés.'],
+[6,'Peter Singer','En el sufrimiento, los animales son nuestros iguales','Ética utilitarista: el sufrimiento de los animales cuenta y no debe ignorarse por pertenecer a otra especie.','Si un animal siente dolor, importa aunque no hable.'],
+[6,'Henry Odera Oruka','La filosofía no es solo una empresa escrita','Defiende la filosofía africana, incluida la sabiduría que se transmite oralmente.','Un anciano que razona críticamente sin haber escrito un libro.'],
+[6,'Slavoj Žižek','Los mejores análisis marxistas son siempre análisis de fracasos','Aprender de por qué fracasaron los proyectos emancipadores para repensarlos.','Revisar por qué falló un proyecto para hacerlo mejor la próxima vez.']
+];
+const D=[
+ {t:'Razón o experiencia',a:['Razón','Platón, Descartes, Leibniz: la mente alcanza verdades por sí sola.'],b:['Experiencia','Aristóteles, Locke, Berkeley, Hume: todo conocimiento viene de los sentidos.'],s:'Kant los sintetiza: la experiencia aporta el contenido y la mente, la forma.'},
+ {t:'Cambio o permanencia',a:['Cambio','Heráclito: todo fluye y se transforma.'],b:['Permanencia','Parménides: el cambio es una ilusión; lo real es uno e inmutable.'],s:'Platón intenta conciliar ambos: el mundo cambia, las Formas no.'},
+ {t:'Individuo o sociedad',a:['Libertad del individuo','Mill: soberano sobre su cuerpo y mente. Thoreau: la conciencia antes que la ley injusta.'],b:['Orden colectivo','Hobbes, Rousseau, Marx, Rawls: el contrato o la estructura social definen lo justo.'],s:'¿Hasta dónde puede limitar el Estado al individuo, y con qué legitimidad?'},
+ {t:'Deber o consecuencias',a:['Deber','Kant: hay principios morales universales independientes del resultado.'],b:['Consecuencias','Bentham, Mill, Singer: lo correcto es lo que genera mayor bienestar.'],s:'Dos modos de decidir: «¿qué regla debo seguir?» o «¿qué resultado produce más bien?».'},
+ {t:'Fe y razón',a:['Se complementan','Anselmo, Averroes, Tomás: la razón puede demostrar o acompañar la fe.'],b:['Tensión o límites','Maimónides: de Dios solo se dice lo que no es. Hume: la costumbre, no la razón, guía nuestras creencias.'],s:'La pregunta atraviesa toda la Edad Media y reaparece en la Ilustración.'},
+ {t:'Verdad y lenguaje',a:['El lenguaje limita el mundo','Wittgenstein, Saussure: pensamos y conocemos dentro de signos y reglas.'],b:['El texto escapa al control','Derrida, Foucault, Lyotard: los significados son inestables y ligados al poder.'],s:'Del giro lingüístico del siglo XX a la crítica posmoderna.'}
+];
+// Quiz bank [pregunta, opciones, índice correcto, explicación]
+const Q=[
+ ['¿Quién afirmó «Todo fluye»?',['Parménides','Heráclito','Demócrito','Tales'],1,'Heráclito: el cambio constante es la ley del cosmos.'],
+ ['¿Qué método usaba Sócrates?',['Experimentos','Preguntas y diálogo','Geometría','Observación de los astros'],1,'El método socrático (dialéctico) parte de preguntas para examinar las creencias.'],
+ ['Según Platón, lo que vemos es…',['Lo único real','Una sombra de las Formas perfectas','Solo ilusión sin base','Producto de los átomos'],1,'Las Formas perfectas solo las capta el intelecto.'],
+ ['¿Qué defendía Averroes?',['Que fe y razón son incompatibles','Que fe y razón no son incompatibles','Que Dios no existe','Que el alma es material'],1,'Sostenía que la filosofía y la religión no se oponen.'],
+ ['«Pienso, luego existo» es de…',['Hume','Spinoza','Descartes','Locke'],2,'Descartes duda de todo y encuentra la certeza del pensamiento.'],
+ ['¿Quién dijo que la mente nace como una hoja en blanco?',['Locke','Leibniz','Descartes','Hegel'],0,'Locke: todo conocimiento viene de la experiencia.'],
+ ['¿Quién propuso el «velo de ignorancia»?',['Rawls','Habermas','Mill','Foucault'],0,'Rawls: elegir principios de justicia sin saber qué posición ocuparás.'],
+ ['Según Sartre, la existencia…',['Es previa a la esencia','Sigue a una esencia fija','Es una ilusión','Depende de Dios'],0,'Nada nos define de antemano: nos hacemos con nuestras elecciones.'],
+ ['¿Qué criterio de ciencia propuso Popper?',['Verificabilidad','Falsabilidad','Consenso','Utilidad'],1,'Un enunciado científico debe poder ser refutado por la experiencia.'],
+ ['¿Quién habló de «la banalidad del mal»?',['Arendt','Beauvoir','Camus','Said'],0,'Arendt: el mal extremo puede ser obra de personas que dejan de pensar.'],
+ ['¿Qué defendía Stuart Mill sobre la libertad?',['Que el Estado decide lo mejor','Que el individuo es soberano mientras no dañe a otros','Que solo importa la clase social','Que la ley moral es universal'],1,'La libertad solo se limita para evitar daño a terceros.'],
+ ['¿Qué filósofo dijo «el fin justifica los medios»?',['Hobbes','Bacon','Maquiavelo','Rousseau'],2,'Maquiavelo: en política manda la eficacia, no la moral ideal.'],
+ ['Para Kant, conocemos…',['Las cosas en sí','Solo los fenómenos tal como los organiza nuestra mente','Nada','Solo lo que Dios percibe'],1,'Hay un mundo de fenómenos y otro de cosas en sí.'],
+ ['¿Quién sostiene que «existir es ser percibido»?',['Berkeley','Hume','Spinoza','Marx'],0,'Berkeley: no hay materia independiente de las mentes.'],
+ ['¿Qué dice la regla de oro de Confucio?',['Haz lo que desees','No hagas a otros lo que no quieras para ti','Obedece siempre al gobernante','Busca el placer'],1,'Formulada en negativo: enfatiza la contención.'],
+ ['¿Qué propone el estoicismo de Zenón?',['Buscar el máximo placer','Vivir en armonía con la naturaleza y aceptar lo que no controlamos','Negar el cambio','Dudar de todo'],1,'Aceptar las leyes naturales, que no podemos cambiar.'],
+ ['¿Cuál es el principio del utilitarismo de Bentham?',['La mayor felicidad para el mayor número','El deber por el deber','El contrato social','La voluntad de poder'],0,'Una acción es buena si aumenta la felicidad total.'],
+ ['¿Quién escribió que la historia es lucha de clases?',['Hegel','Marx','Rousseau','Adorno'],1,'Marx: las relaciones económicas y el conflicto de clases mueven la historia.'],
+ ['«Los límites de mi lenguaje son los límites de mi mundo» es de…',['Wittgenstein','Heidegger','Husserl','Derrida'],0,'Wittgenstein: muchos problemas filosóficos nacen del mal uso del lenguaje.'],
+ ['¿Qué estudia la epistemología?',['Qué existe','Cómo conocemos y sus límites','Cómo vivir bien','Cómo gobernar'],1,'Es la rama que estudia la naturaleza y los límites del conocimiento.']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let era=1;
+function renderTabs(){
+  $('#tabs').innerHTML=ERAS.map(e=>`<button role="tab" style="--c:${e.c}" aria-selected="${e.id===era}" data-id="${e.id}"><strong>${esc(e.n)}</strong><small>${esc(e.y)}</small></button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{era=+b.dataset.id;renderTabs();renderCards();});
+}
+function renderCards(){
+  const e=ERAS.find(x=>x.id===era);
+  $('#eranote').style.setProperty('--c',e.c);
+  $('#eranote').innerHTML=`<b>${esc(e.n)} (${esc(e.y)}).</b> ${esc(e.note)}`;
+  $('#cards').innerHTML=P.filter(p=>p[0]===era).map(p=>`<article class="card" style="--c:${e.c}"><h3>${esc(p[1])}</h3><div class="q">«${esc(p[2])}»</div><div><span class="tag">La idea</span><p>${esc(p[3])}</p></div><div class="ex"><span class="tag">Ejemplo</span><p>${esc(p[4])}</p></div></article>`).join('');
+}
+$('#deb').innerHTML=D.map(d=>`<article class="deb"><h3>${esc(d.t)}</h3><div class="vs"><div class="side"><strong>${esc(d.a[0])}</strong>${esc(d.a[1])}</div><div class="side b"><strong>${esc(d.b[0])}</strong>${esc(d.b[1])}</div></div><p class="sint">${esc(d.s)}</p></article>`).join('');
+
+// Tarjetas
+let deck=P.map((_,i)=>i),fi=0,back=false;
+function renderFlip(){
+  const p=P[deck[fi]],e=ERAS.find(x=>x.id===p[0]),f=$('#flip');
+  f.classList.toggle('back',back);
+  f.innerHTML=back?`<span class="tag">${esc(e.n)}</span><span class="big">${esc(p[1])}</span><span>${esc(p[3])}</span>`:`<span class="tag">¿Quién lo dijo?</span><span class="big">«${esc(p[2])}»</span><span class="tag">Toca para ver la respuesta</span>`;
+  $('#fcount').textContent=`${fi+1} / ${deck.length}`;
+}
+$('#flip').onclick=()=>{back=!back;renderFlip();};
+$('#next').onclick=()=>{fi=(fi+1)%deck.length;back=false;renderFlip();};
+$('#prev').onclick=()=>{fi=(fi-1+deck.length)%deck.length;back=false;renderFlip();};
+$('#shuf').onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}fi=0;back=false;renderFlip();};
+
+// Quiz
+let qs=[],qi=0,score=0,answered=false;
+function startQuiz(){
+  qs=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,10);qi=0;score=0;renderQ();
+}
+function renderQ(){
+  const box=$('#qbox');
+  if(qi>=qs.length){
+    const msg=score>=9?'Dominas lo esencial.':score>=6?'Buen avance. Repasa las tarjetas de lo que fallaste.':'Vuelve a las fichas de cada época y prueba de nuevo.';
+    box.innerHTML=`<h3>Resultado: ${score} de ${qs.length}</h3><p>${msg}</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="again">Repetir quiz</button></div>`;
+    $('#again').onclick=startQuiz;return;
+  }
+  const q=Q[qs[qi]];answered=false;
+  box.innerHTML=`<div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><span class="count">Pregunta ${qi+1} de ${qs.length}</span><h3 style="margin-top:6px">${esc(q[0])}</h3>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')+`<p class="fb" id="fb" aria-live="polite"></p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="nx" hidden>${qi===qs.length-1?'Ver resultado':'Siguiente'}</button></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;const i=+b.dataset.i,ok=i===q[2];if(ok)score++;
+    box.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('ok');else if(k===i)x.classList.add('no');});
+    $('#fb').textContent=(ok?'Correcto. ':'No exactamente. ')+q[3];$('#nx').hidden=false;$('#nx').focus();
+  });
+  $('#nx').onclick=()=>{qi++;renderQ();};
+}
+renderTabs();renderCards();renderFlip();startQuiz();
+</script>
+</body>
+</html>
