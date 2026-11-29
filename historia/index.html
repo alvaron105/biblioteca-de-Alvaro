@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de El libro de la historia · Biblioteca de Alvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo papel neutro y tinta azul-gris de las otras guías. Seis colores, uno por parte del libro. Línea de tiempo arriba, tarjetas por idea debajo, repaso al final. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc;
+  --ok:#1f7a45; --bad:#b0302a;
+  --p1:#8a5a00; --p2:#2f6b3a; --p3:#8e2f5c; --p4:#1f5f9c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619;
+    --ok:#5fcf8e; --bad:#f0837c;
+    --p1:#e0b24a; --p2:#79c488; --p3:#e48ab4; --p4:#7fb2e5; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.quick a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.quick a:hover{border-color:var(--accent)}
+
+/* Línea de tiempo */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1.02rem;line-height:1.15;display:block;margin-top:2px}
+.tl .pg{font-size:.78rem;opacity:.8;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Parte */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tags{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.card .cap{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .hint{display:block}
+.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ink)}
+.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Hilo y tabla */
+.band{margin:10px 0 40px;scroll-margin-top:12px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Tarjetas de memoria */
+.fc{max-width:580px;margin:14px auto 0}
+.flip{width:100%;min-height:230px;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:22px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.flip .big{font-family:var(--disp);font-size:1.35rem;line-height:1.3}
+.flip .small{font-size:.85rem;color:var(--muted)}
+.flip.back{border-color:var(--c)}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{border-color:var(--accent)}
+.count{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Quiz */
+.quiz{max-width:680px;margin:14px auto 0}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.qbox h3{font-size:1.4rem;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.fb{margin:10px 0 0;font-size:1rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tips{counter-reset:t;display:grid;gap:10px;padding:0;list-style:none;max-width:70ch}
+.tips li{counter-increment:t;display:flex;gap:12px}
+.tips li::before{content:counter(t);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;display:grid;place-items:center;font-size:14px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s}.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../index.html" style="font-weight:600;text-decoration:none;color:var(--accent)">← Biblioteca de Alvaro</a>
+    <h1>Guía de El libro de la historia</h1>
+    <p class="lede">Las seis partes de <i>El libro de la historia</i> (DK, colección «Grandes ideas simplemente explicadas»), de los primeros humanos a la crisis financiera de 2008, con una idea por hito, un ejemplo cotidiano, tarjetas de memoria y un quiz.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una parte en la línea de tiempo.</span>
+      <span><b>2.</b> Lee la idea y el ejemplo de cada tema.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Cierra con las tarjetas y el quiz.</span>
+    </div>
+    <nav class="quick" aria-label="Secciones"><a href="#hilo">El hilo</a><a href="#comparar">Lado a lado</a><a href="#tarjetas">Tarjetas</a><a href="#quiz">Quiz</a><a href="#metodo">Cómo estudiarlo</a></nav>
+  </header>
+
+  <nav class="timeline" id="timeline" aria-label="Partes del libro"></nav>
+  <p class="tlnote">Las páginas indicadas son las del libro. Cada parte hereda los problemas de la anterior.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar hito o idea (por ejemplo: Lutero, Bagdad, Suez)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: qué deja cada parte a la siguiente</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Las seis partes lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de memoria</h2>
+    <p class="lede">Lee la idea, piensa a qué hito corresponde y toca la tarjeta para comprobarlo.</p>
+    <div class="fc">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="row">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <p class="lede">Las preguntas salen al azar de un banco más grande. Puedes repetirlo cuantas veces quieras.</p>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <section class="band" id="metodo">
+    <h2>Cómo estudiarlo</h2>
+    <ol class="tips">
+      <li><span>Empieza por <b>El hilo</b> y la tabla: así sabes qué pregunta responde cada parte antes de entrar en detalle.</span></li>
+      <li><span>Estudia una parte por día. Lee la idea, tapa el ejemplo (Modo repaso) e inventa el tuyo.</span></li>
+      <li><span>Usa la búsqueda para seguir un tema a través del libro: «imperio», «ley», «derechos» o «esclavitud».</span></li>
+      <li><span>Repasa con las tarjetas a diario y haz el quiz al terminar cada parte.</span></li>
+    </ol>
+  </section>
+
+  <p class="foot">Guía basada en <i>El libro de la historia</i> (DK). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca hitos relacionados con la ley, los derechos, el poder y la justicia.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Los orígenes",s:"De África al primer pueblo",pg:"Págs. 16–31",c:"var(--p1)",
+  q:"¿Cómo pasó el ser humano de pequeños grupos de cazadores a los primeros asentamientos agrícolas?",
+  r:"Desde la aparición del Homo sapiens en África hace unos 200 000 años, los humanos pueblan casi todo el planeta, crean arte y rituales, sobreviven a la última glaciación y, al estabilizarse el clima, inventan la agricultura. De ahí nacen los primeros poblados, con almacenamiento, desigualdad y nuevas formas de resolver conflictos.",
+  f:[["Pregunta","¿Cómo se pobló el mundo y cómo surgió la vida sedentaria?"],["Motor del cambio","Clima, migración y domesticación de plantas y animales."],["Para recordar","Sin el fin de la glaciación no hay agricultura; sin agricultura no hay ciudades."]]},
+ {id:2,t:"Civilizaciones antiguas",s:"Leyes, ciudades e imperios",pg:"Págs. 32–70",c:"var(--p2)",
+  q:"¿Cómo nacen los Estados, las leyes, la política y las grandes religiones?",
+  r:"Mesopotamia y Egipto escriben leyes y construyen monumentos; en Grecia nacen la democracia y la filosofía; Persia, Macedonia, China y Roma crean imperios. El cristianismo se vuelve religión del Imperio y las invasiones nómadas acaban con Roma de Occidente.",
+  f:[["Pregunta","¿Quién manda, con qué leyes y con qué legitimidad?"],["Motor del cambio","Agricultura de regadío, escritura, conquista y comercio."],["Para recordar","Hammurabi (ley escrita), Atenas (democracia directa), Roma (república e imperio)."]]},
+ {id:3,t:"El mundo medieval",s:"Fe, comercio y saber en circulación",pg:"Págs. 71–133",c:"var(--p3)",
+  q:"¿Cómo se reorganizan el poder y el saber tras la caída de Roma?",
+  r:"Bizancio sobrevive, el islam crea un imperio y una edad de oro científica, Europa se reorganiza en torno a la Iglesia y el feudalismo, y los mongoles unen Eurasia. En América florecen aztecas e incas; la peste negra sacude Europa; China pasa de los mongoles a los Ming.",
+  f:[["Pregunta","¿Quién conserva y transmite el saber y el poder?"],["Motor del cambio","Religión, rutas comerciales y expansión militar."],["Para recordar","Bagdad conserva a los griegos; la Carta Magna limita al rey; los mongoles conectan Eurasia."]]},
+ {id:4,t:"La edad moderna",s:"Océanos, Reforma y razón",pg:"Págs. 133–198",c:"var(--p4)",
+  q:"¿Cómo se conecta el mundo y cómo se rompen la unidad religiosa y el poder absoluto?",
+  r:"La caída de Constantinopla y los viajes de Colón abren la era atlántica. El Renacimiento renueva el arte y el saber, Lutero parte la cristiandad, las guerras de religión desangran Europa y el comercio crea el capitalismo moderno. La revolución científica y la Ilustración preparan las revoluciones.",
+  f:[["Pregunta","¿Qué pasa cuando el mundo se conecta y la autoridad tradicional se cuestiona?"],["Motor del cambio","Navegación, pólvora, imprenta, ciencia y finanzas."],["Para recordar","1453, 1492, 1517: tres fechas que abren la modernidad."]]},
+ {id:5,t:"Sociedades cambiantes",s:"Revoluciones, fábricas e imperios",pg:"Págs. 199–264",c:"var(--p5)",
+  q:"¿Cómo cambian la política, la economía y el mundo con las revoluciones y la industria?",
+  r:"Las revoluciones americana y francesa proclaman derechos y soberanía popular; Napoleón rehace Europa; América Latina se independiza; la industrialización transforma la economía y las ciudades; nacen el nacionalismo, el socialismo y el imperialismo; se abole el comercio de esclavos; el sufragismo reclama el voto.",
+  f:[["Pregunta","¿Quién debe gobernar y quién se beneficia de la riqueza?"],["Motor del cambio","Ideas ilustradas, vapor, ferrocarril, nacionalismo e imperialismo."],["Para recordar","1776, 1789 y la locomotora Rocket: derechos, república e industria."]]},
+ {id:6,t:"El mundo contemporáneo",s:"Guerras totales y globalización",pg:"Págs. 265–341",c:"var(--p6)",
+  q:"¿Cómo llegan dos guerras mundiales, la Guerra Fría y un mundo conectado?",
+  r:"La Primera Guerra Mundial rompe los imperios; la revolución rusa y la Gran Depresión abren el camino a Stalin y Hitler; la Segunda Guerra Mundial y el Holocausto dejan un mundo bipolar. Siguen la descolonización, la carrera nuclear y espacial, los derechos civiles, la caída del comunismo, el terrorismo, internet y la crisis financiera.",
+  f:[["Pregunta","¿Cómo se evita la guerra total y se construyen derechos y desarrollo?"],["Motor del cambio","Industria militar, ideologías, descolonización y tecnología digital."],["Para recordar","1914, 1945 y 1989 son las tres grandes bisagras."]]}
+];
+
+// [parte, tema, idea, ejemplo, derecho(0/1), año]
+var E=[
+ [1,"Los primeros seres humanos llegan a Australia","El Homo sapiens surge en África hace unos 200 000 años, sale del continente en oleadas y llega a Australia hace decenas de miles de años. Convive con neandertales y otros homínidos.","Es como un grupo de familias que se mudan de pueblo en pueblo buscando mejores tierras.",0,"Hace 200 000–50 000 años"],
+ [1,"Pinturas rupestres de Altamira","Arte rupestre, joyas, esculturas y entierros con ofrendas muestran pensamiento simbólico y religioso en el Paleolítico. Los cazadores-recolectores ya fabricaban lanzas y propulsores.","Un altar casero con fotos de los difuntos muestra que hoy seguimos honrando a los muertos.",0,"Hace 40 000 años"],
+ [1,"Último periodo glacial","Las glaciaciones bajan el nivel del mar y abren puentes de tierra como Beringia, por donde se puebla América. Al terminar, el clima se estabiliza.","Si el lago se seca, aparece un camino que antes no existía.",0,"Hace 21 000 años"],
+ [1,"Asentamiento de Çatal Höyük","Con el clima estable se cultivan plantas y se domestican animales (revolución neolítica). Crecen los poblados, aumentan las disputas y hay que inventar formas de resolverlas.","Cuando más familias viven juntas, aparecen reglas de convivencia, como las de un condominio.",1,"Hace 10 000 años"],
+
+ [2,"El código de Hammurabi","El rey de Babilonia graba leyes en una estela: el primer sistema legal escrito conocido. Surge de ciudades con jerarquías (reyes, sacerdotes, comerciantes, siervos). Cita: «Para traer el gobierno de la justicia a la tierra».","Un reglamento colgado en la pared evita discutir cada caso desde cero.",1,"c. 1780 a. C."],
+ [2,"Los templos de Abu Simbel","Ramsés II levanta templos colosales para glorificarse y afirmar su dominio en Nubia. El Nilo permitió una civilización rica y centralizada.","Un edificio enorme con tu nombre dice a todos quién manda.",0,"c. 1264 a. C."],
+ [2,"Siddhartha Gautama predica el budismo","El Buda enseña que el apego es la raíz del sufrimiento. Aśoka, emperador maurya, lo difunde por India y Asia.","Soltar el deseo de ganar siempre baja la ansiedad antes de un examen.",0,"c. 500 a. C."],
+ [2,"El palacio de Cnosos","La civilización minoica de Creta construye grandes palacios y usa escrituras aún no del todo descifradas. Una erupción volcánica y la invasión micénica ponen fin a su esplendor.","Una ciudad próspera por el comercio marítimo depende de que el mar siga abierto.",0,"c. 1700 a. C."],
+ [2,"Las guerras médicas","El Imperio persa de Ciro, Darío y Jerjes choca con las ciudades-estado griegas. Los griegos resisten y Atenas queda como líder. Cita: «En tiempos de paz, los hijos entierran a sus padres. En la guerra, son los padres quienes entierran a sus hijos».","Un barrio pequeño que se une para frenar a una gran empresa que quiere absorberlo.",0,"490–479 a. C."],
+ [2,"La democracia ateniense","Clístenes introduce una democracia directa: los ciudadanos varones votan en la asamblea, con tribunales y sorteo de cargos. Cita: «La administración descansa en las manos de la mayoría, no de la minoría». Excluía a mujeres, extranjeros y esclavos.","Una junta de vecinos donde todos votan, pero solo los propietarios tienen voz.",1,"c. 507 a. C."],
+ [2,"Sócrates, Platón y Aristóteles","La filosofía griega rechaza las explicaciones sobrenaturales y busca el origen del mundo mediante razonamiento y observación. Sócrates preguntaba, Platón creó la Academia y Aristóteles clasificó el saber.","Pedir «¿por qué?» hasta llegar a la raíz de una idea, como en un buen interrogatorio.",1,"Siglos VI–IV a. C."],
+ [2,"Las conquistas de Alejandro Magno","Alejandro derrota a Persia y llega hasta la India, fusionando cultura griega y oriental (helenismo). Tras su muerte, sus generales se reparten el imperio. Cita: «No hay nada imposible para aquel que lo intenta».","Una empresa que absorbe a su rival y adopta parte de su cultura.",0,"334–323 a. C."],
+ [2,"El primer emperador unifica China","Qin Shi Huangdi conquista los estados rivales, unifica escritura, pesos y medidas, y construye grandes obras. Su dinastía dura poco por la dureza de su gobierno. Cita: «Si los Qin lograran su propósito con el mundo, todo el mundo sería su prisionero».","Normas únicas para todo el país son prácticas, pero si son brutales terminan en rebelión.",1,"221 a. C."],
+ [2,"El asesinato de Julio César","César cruza el Rubicón, vence a Pompeyo y se hace dictador. Es asesinado por senadores en los idus de marzo. Su sobrino Octavio funda el Imperio. Cita: «Así siempre a los tiranos».","Cuando un jefe concentra todo el poder, los demás conspiran para quitárselo.",1,"44 a. C."],
+ [2,"La batalla del puente Milvio","Constantino vence a Majencio y protege al cristianismo. Pasa de religión perseguida a religión oficial hacia el año 380.","Un cambio de gobierno puede convertir una práctica prohibida en la norma.",0,"312 d. C."],
+ [2,"El saqueo de Roma","Los visigodos saquean Roma en 410 y en 476 cae el último emperador de Occidente por invasiones, división del imperio y debilidad económica.","Una gran empresa que se endeuda y se divide termina absorbida por competidores.",0,"410–476 d. C."],
+ [2,"Otros hitos antiguos","El valle del Indo declina hacia 1900–1700 a. C. Roma derrota a Cartago en las guerras púnicas, pese a que Aníbal cruza los Alpes.","Una ciudad que vence a su rival comercial controla el mercado.",0,"c. 1900 a. C.–202 a. C."],
+
+ [3,"Belisario reconquista Roma","El Imperio bizantino de Justiniano intenta recuperar las provincias romanas perdidas. La reconquista es efímera, pero Justiniano deja un código jurídico que influye en toda Europa.","Un jefe que quiere recuperar las sucursales que la empresa perdió.",1,"536"],
+ [3,"Mahoma recibe la revelación divina","Mahoma predica el islam desde La Meca, huye a Medina y en pocas décadas los árabes conquistan Jerusalén, Egipto y Persia. Se tolera a cristianos, judíos y zoroastrianos si pagan un impuesto. Cita: «La verdad ha llegado y la falsedad ha desaparecido».","Un grupo con una causa común puede unir a pueblos muy distintos.",1,"c. 610"],
+ [3,"La coronación de Carlomagno","El papa corona a Carlomagno emperador en Roma. Es la base de la cristiandad medieval, con el renacimiento cultural carolingio.","Un respaldo de una institución respetada da legitimidad a un gobernante.",0,"800"],
+ [3,"La rebelión de An Lushan","Un general rebelde sacude a la China Tang. Presión fiscal y ejércitos fronterizos poderosos debilitan a la corte. Cita: «El gobernante es rico, pero el Estado ha quedado destruido».","Cuando un empleado clave controla los recursos, el jefe pierde autoridad.",0,"756"],
+ [3,"La fundación de Bagdad","El califa abasí Al-Mansur funda la ciudad. En la Casa de la Sabiduría se traducen obras griegas, persas e indias. Al-Jwarizmi aporta el álgebra y Avicena la medicina. Ese saber llega luego a Europa.","Una biblioteca que traduce y guarda libros que otros dejaron perder.",0,"762"],
+ [3,"Saqueos vikingos","Los vikingos asaltan monasterios y luego colonizan Irlanda, Inglaterra, Normandía e Islandia. Fundan ciudades como Dublín y abren rutas comerciales.","Un grupo que primero asalta y luego se instala como comerciante.",0,"793 en adelante"],
+ [3,"La querella de las investiduras","El papa Gregorio VII y el emperador Enrique IV se disputan quién nombra a los obispos. Enrique hace penitencia en Canossa. Afirma la autoridad papal y la separación de poderes.","Dos autoridades que discuten quién nombra al gerente.",1,"1075–1122"],
+ [3,"El sogunado en Japón","Minamoto no Yoritomo asume el título de sogún: el gobierno militar de los samuráis eclipsa a la corte imperial durante siglos.","Un gerente que gobierna de verdad mientras el dueño solo firma.",0,"1192"],
+ [3,"La Carta Magna","Los barones obligan al rey Juan sin Tierra a aceptar que todos, incluido el rey, deben cumplir la ley. Impuestos abusivos y derrotas militares generaron el descontento. Precedente del constitucionalismo.","Un contrato que obliga también a quien lo redactó.",1,"1215"],
+ [3,"Qubilay Kan conquista a los Song del Sur","Los mongoles dominan China y fundan la dinastía Yuan. La pax mongolica asegura el comercio por la Ruta de la Seda.","Una autopista segura facilita el comercio entre ciudades lejanas.",0,"1260–1279"],
+ [3,"Marco Polo llega a Xanadú","El comerciante veneciano llega a la corte de Qubilay. Gracias a los mongoles, Europa conoce Asia y recibe la pólvora, la brújula y el papel. Cita: «No conté ni la mitad de lo que vi, porque sé que nadie me habría creído».","Un viajero cuenta lo que vio y nadie le cree.",0,"c. 1275"],
+ [3,"La caída de Jerusalén y las cruzadas","El papa Urbano II llama a las cruzadas para ayudar a Bizancio. Los cristianos toman Jerusalén (1099) y Saladino la recupera (1187). Quedan odios religiosos y más comercio.","Un conflicto que empieza por una ayuda y termina en una guerra larga.",0,"1095–1291"],
+ [3,"La construcción de Angkor Wat","El Imperio jemer levanta un gran templo, influido por India y China y favorecido por rutas comerciales marítimas.","Una región rica por el comercio construye monumentos que muestran su poder.",0,"Siglo XII"],
+ [3,"El hayy de Mansa Musa a La Meca","El rey de Malí viaja con enormes cantidades de oro y revoluciona los precios en El Cairo. Tombuctú se vuelve centro del saber islámico en África occidental.","Alguien que regala tanto dinero que desajusta los precios de un barrio.",0,"1324"],
+ [3,"La fundación de Tenochtitlán","Los mexicas fundan su capital en una isla del lago Texcoco y construyen un imperio tributario y militarista. Cortés lo conquista en 1521.","Una ciudad construida sobre el agua sostenida con tributos de otras.",0,"1325"],
+ [3,"La peste negra","La peste bubónica llega por rutas comerciales y mata a un tercio o más de la población europea. La escasez de trabajadores sube los salarios y debilita el feudalismo.","Cuando faltan trabajadores, los que quedan negocian mejor su sueldo.",1,"1347–1351"],
+ [3,"Hongwu funda la dinastía Ming","Zhu Yuanzhang expulsa a los mongoles, centraliza el gobierno y construye la Ciudad Prohibida. Las expediciones de Zheng He muestran su poder, pero luego China se repliega.","Un fundador que concentra el poder y luego sus herederos se encierran.",0,"1368"],
+ [3,"La Reconquista","Los reinos cristianos ibéricos conquistan al-Andalus. La unión de Castilla y Aragón y la caída de Granada (1492) unifican España.","Los socios se unen para comprar al último competidor.",0,"722–1492"],
+ [3,"Sejong introduce una nueva escritura","El rey coreano crea el hangul, un alfabeto sencillo para facilitar la alfabetización.","Un sistema fácil de aprender permite que más gente lea.",0,"1443–1446"],
+ [3,"Tours, normandos y guerra de los Cien Años","En 732 los francos frenan el avance árabe. En 1066 los normandos conquistan Inglaterra. Entre 1337 y 1453 Inglaterra y Francia luchan por el trono francés.","Herencias disputadas entre familias que terminan en pleito largo.",0,"732–1453"],
+
+ [4,"La caída de Constantinopla","Mehmed II conquista la capital bizantina con artillería pesada. Termina el Imperio romano de Oriente y empieza el dominio otomano, con un sistema de gobierno y el cuerpo de jenízaros. Cita: «Si mi ciudad cae, yo caeré con ella».","Una empresa con mejores herramientas absorbe a una gran empresa envejecida.",0,"1453"],
+ [4,"Cristóbal Colón llega a América","Con el apoyo de los Reyes Católicos, Colón busca una ruta a Asia y llega al Caribe. Portugal ya exploraba con Dias y Vasco da Gama. Cita: «Siguiendo la luz del sol, el Viejo Mundo atrás».","Buscar un atajo y encontrar otro continente.",0,"1492"],
+ [4,"El tratado de Tordesillas","España y Portugal se reparten el mundo no europeo con una línea. Brasil queda para Portugal, el resto para España; vienen virreinatos, explotación y esclavitud africana. Cita: «A esta línea será considerada como una marca y un límite perpetuos».","Dos vecinos trazan una frontera sin consultar a los demás.",1,"1494"],
+ [4,"Inicio del Renacimiento italiano","Brunelleschi levanta la cúpula de Florencia. La riqueza de ciudades italianas y el mecenazgo de los Médicis impulsan a Leonardo, Miguel Ángel y los humanistas, que recuperan lo clásico.","Un mecenas que paga a artistas y logra fama para su familia.",0,"c. 1420"],
+ [4,"La revolución militar","La pólvora, el cañón y los ejércitos permanentes transforman la guerra (Castillon, 1453). Los reyes se fortalecen frente a la nobleza.","Una herramienta nueva cambia quién gana la competencia.",0,"1453–1500s"],
+ [4,"El intercambio colombino","Plantas, animales y enfermedades cruzan el Atlántico: caballos, trigo, tabaco, maíz, patata, viruela. Colapsa la población indígena y cambia la dieta mundial.","Un producto nuevo cambia lo que todos comen.",0,"Desde 1492"],
+ [4,"Las 95 tesis de Martín Lutero","Lutero critica la venta de indulgencias y defiende la salvación por la fe. Inicia la Reforma protestante y la Contrarreforma católica (Trento). Cita: «Mi conciencia es prisionera de la palabra de Dios».","Alguien denuncia una práctica abusiva y termina dividiendo a toda la organización.",1,"1517"],
+ [4,"La defenestración de Praga","Nobles protestantes arrojan por la ventana a delegados imperiales. Empieza la guerra de los Treinta Años, que acaba con la paz de Westfalia (1648) y fija el sistema de Estados.","Una discusión local que se vuelve guerra regional.",1,"1618"],
+ [4,"Las conquistas de Akbar el Grande","El emperador mogol amplía su imperio con una administración eficaz y tolerancia religiosa. Junto a otomanos y safávidas forma los imperios islámicos de pólvora.","Un gobernante que paga bien a sus funcionarios mantiene la unión.",0,"1556–1605"],
+ [4,"El viaje del Mayflower","Peregrinos ingleses salen en busca de libertad religiosa y fundan Plymouth. Inglaterra, Francia y Holanda colonizan Norteamérica.","Una familia emigra para vivir su fe sin presiones.",0,"1620"],
+ [4,"Las guerras civiles inglesas","El Parlamento derrota a Carlos I, que es juzgado y ejecutado. Cromwell gobierna la república. Es un hito en la limitación del poder real.","Un cliente que juzga a su proveedor por incumplir el contrato.",1,"1642–1649"],
+ [4,"La Real Compañía Inglesa de África","El tráfico de esclavos se institucionaliza en el comercio triangular entre Europa, África y América. Millones de africanos son esclavizados. Cita: «La existencia misma de las plantaciones depende del suministro de siervos negros».","El beneficio de unos se construye sobre el sufrimiento de otros.",1,"1660"],
+ [4,"La apertura de la Bolsa de Ámsterdam","Con la Compañía Holandesa de las Indias Orientales nace el primer mercado bursátil. Muchos inversores financian viajes arriesgados y se reparten las ganancias.","Muchos socios financian un negocio grande y comparten riesgo y ganancia.",1,"1602"],
+ [4,"El periodo Edo","Tokugawa Ieyasu se hace sogún y Japón se cierra al exterior. Son dos siglos de paz interna.","Una casa que cierra la puerta para mantener el orden interno.",0,"1603"],
+ [4,"La rebelión de los Tres Feudatarios","La dinastía Qing, de origen manchú, consolida su dominio con Kangxi. China triplica su tamaño con los tres grandes emperadores.","Un nuevo dueño absorbe a los antiguos socios y se queda con todo.",0,"1673–1681"],
+ [4,"La revolución científica","Copérnico, Kepler, Galileo, Bacon y Newton ponen al método experimental y a las matemáticas en el centro del conocimiento. Se funda la Royal Society.","Probar una idea con un experimento antes de creerla.",0,"Siglo XVII"],
+ [4,"La Francia absolutista y la guerra de los Siete Años","Luis XIV concentra el poder en Versalles y revoca el Edicto de Nantes. La guerra de los Siete Años enfrenta a Prusia, Gran Bretaña y Francia por dominio colonial.","Un gerente que centraliza todas las decisiones hasta en lo pequeño.",1,"1643–1763"],
+ [4,"Diderot publica la Enciclopedia","La Ilustración defiende la razón, la libertad y el progreso. Voltaire y Rousseau cuestionan la monarquía y la Iglesia y defienden derechos naturales. Cita: «Reunir todo el conocimiento disperso por el planeta».","Compartir lo que sabes con todos en lugar de guardarlo.",1,"1751"],
+ [4,"La fundación de San Petersburgo","Pedro el Grande moderniza Rusia, crea una armada y funda una ciudad portuaria. Rusia emerge como potencia europea. Cita: «Construí San Petersburgo como una ventana para que entrara la luz de Europa».","Abrir una ventana para que entre aire nuevo en una casa cerrada.",0,"1703"],
+ [4,"Otros hitos modernos","Los safávidas unifican Persia y hacen chiísta al país (1501). La Armada española fracasa ante Inglaterra (1588). Cook explora el Pacífico (1768–1779).","Una derrota naval cambia el balance de poder.",0,"1501–1779"],
+
+ [5,"Firma de la Declaración de Independencia de EE. UU.","Las Trece Colonias proclaman su independencia. Los impuestos sin representación y las ideas ilustradas llevan al conflicto. Victoria en Yorktown con apoyo francés. Cita: «Sostenemos como evidentes estas verdades: que todos los hombres son creados iguales».","Una persona se niega a pagar un impuesto que no votó.",1,"1776"],
+ [5,"La toma de la Bastilla","Estalla la Revolución francesa. La bancarrota, los privilegios y el hambre llevan a la Declaración de Derechos, la caída de la monarquía y el Terror. Cita: «Señor, es una revolución». Libertad, igualdad y fraternidad.","Cuando ya no hay pan, las normas viejas dejan de importar.",1,"1789"],
+ [5,"La batalla de Waterloo","Napoleón es derrotado definitivamente. El Congreso de Viena restaura las monarquías y rediseña Europa. Cita: «He de hacer de todos los pueblos de Europa un pueblo, y de París, la capital del mundo».","Un gran ganador que quiere todo y termina perdiendo.",0,"1815"],
+ [5,"Bolívar funda la Gran Colombia","La invasión napoleónica de España desestabiliza el imperio. Bolívar, San Martín, Morelos y otros lideran las independencias. Brasil se separa de Portugal. Cita: «Pongamos sin miedo la piedra angular de la libertad de América. Vacilar es perecer».","Cuando el jefe lejano falla, los gerentes locales toman el control.",1,"1819"],
+ [5,"La locomotora Rocket de Stephenson entra en servicio","La revolución industrial se apoya en el vapor, el carbón y el hierro. Cambia la producción, las ciudades y el trabajo. Cita: «La vida sin industria es un error».","Una máquina que hace en una hora lo que antes llevaba un día.",0,"1830"],
+ [5,"Leyes de abolición del comercio de esclavos","Gran Bretaña prohíbe la trata, tras campañas de Wilberforce y de los abolicionistas. La esclavitud se prohíbe más tarde. Cita: «Puedes mirar hacia otro lado, pero ya nunca podrás decir que no lo sabías».","Una campaña ciudadana logra cambiar una ley injusta.",1,"1807"],
+ [5,"Las revoluciones de 1848","Revueltas liberales y obreras recorren Europa. Fracasan, pero abren camino al socialismo y al nacionalismo. Cita: «La sociedad se partió en dos». El Manifiesto Comunista pide la unión de los proletarios.","Un reclamo colectivo que no triunfa, pero cambia la conversación.",1,"1848"],
+ [5,"La construcción del canal de Suez","El canal acorta enormemente el viaje a Asia y refuerza el Imperio británico. Se suman el telégrafo, el Transiberiano y el patrón oro. Cita: «Este proyecto reportará inmensas recompensas».","Un atajo que ahorra tiempo y dinero a quien lo controla.",0,"1859–1869"],
+ [5,"Darwin publica El origen de las especies","Propone la selección natural como explicación de la diversidad de la vida. Provoca un debate científico y religioso. Cita: «Se han desarrollado y se están desarrollando infinidad de formas bellas y maravillosas».","Los que se adaptan mejor sobreviven y transmiten sus rasgos.",0,"1859"],
+ [5,"La expedición de los Mil","Garibaldi conquista Sicilia y Nápoles con mil voluntarios. Italia se unifica (1861) y Alemania se unifica en 1871. Cita: «Armémonos. Luchemos por nuestros hermanos».","Barrios que se unen en una sola ciudad porque comparten idioma e identidad.",0,"1860"],
+ [5,"El asedio de Lucknow","Rebelión de los cipayos contra el dominio británico en India. Se acaba el gobierno de la Compañía de las Indias y la Corona asume el control directo.","Cuando un empleador abusa, los empleados se rebelan.",1,"1857"],
+ [5,"Rusia emancipa a los siervos","Alejandro II libera a los siervos tras la derrota en Crimea. Cita: «Mejor abolir la servidumbre desde arriba que esperar a que lo haga por sí misma desde abajo».","Cambiar antes de que te obliguen es menos costoso.",1,"1861"],
+ [5,"El discurso de Gettysburg","En plena guerra de Secesión, Lincoln defiende la unión y la igualdad. Emite la Proclamación de Emancipación. Cita: «Que el gobierno del pueblo, por el pueblo y para el pueblo, jamás perezca sobre la tierra».","Un líder recuerda por qué luchan, no solo cómo.",1,"1863"],
+ [5,"La fiebre del oro en California","Miles de migrantes se mudan al oeste. EE. UU. se expande por el Destino manifiesto y desplaza a los pueblos indígenas. Cita: «Nuestro destino manifiesto es abarcar el continente».","Una noticia de riqueza mueve a miles a mudarse de un día para otro.",0,"1848"],
+ [5,"La apertura de la isla de Ellis","Millones de inmigrantes llegan a Nueva York por hambrunas y crecimiento demográfico. Cita: «Norteamérica es el crisol de Dios, la fusión de todas las razas».","Miles que llegan con una maleta y empiezan de cero.",0,"1892"],
+ [5,"La Restauración Meiji","Japón se moderniza rápidamente con tecnología occidental y se vuelve potencia. Cita: «Enriqueced el país, reforzad el Ejército».","Copiar lo mejor del vecino para competir con él.",0,"1868"],
+ [5,"La segunda guerra del Opio","Gran Bretaña y Francia imponen condiciones a China por el comercio de opio. Es el declive de la China imperial. Cita: «En mi mano empuño el universo y el poder de atacar y matar».","Una potencia impone un negocio dañino por la fuerza.",1,"1856–1860"],
+ [5,"Inauguración de la torre Eiffel","Símbolo de la ciudad moderna y de la cultura urbana del siglo XIX, con metros, alcantarillado e iluminación. Cita: «Debería estar celoso de la torre Eiffel. Es más famosa que yo».","Una obra que muestra el orgullo de una ciudad.",0,"1889"],
+ [5,"La conferencia de Berlín","Las potencias europeas se reparten África sin consultar a los africanos. Las fronteras artificiales causan conflictos duraderos. Cita: «Si pudiera, me anexionaría otros planetas».","Dividir una herencia sin preguntar a los herederos.",1,"1884–1885"],
+ [5,"La revolución de los Jóvenes Turcos","Reformistas limitan al sultán otomano y fomentan el nacionalismo turco. Cita: «Mi pueblo aprenderá los principios de la democracia, el dictado de la verdad y las enseñanzas de la ciencia».","Un grupo de jóvenes que quiere modernizar una institución vieja.",0,"1908"],
+ [5,"La muerte de Emily Davison","La sufragista muere al lanzarse ante el caballo del rey. El sufragio femenino avanza en el mundo. Cita: «Hechos, no palabras».","Quien no puede votar usa la protesta para ser escuchado.",1,"1913"],
+ [5,"Otros hitos del siglo XIX","Las particiones de Polonia (1772–1795) borran el país del mapa. La hambruna irlandesa (1845–1852) reduce la población. La rebelión Taiping (1850–1864) devasta China.","Cuando un vecino poderoso se queda con el terreno.",0,"1772–1864"],
+
+ [6,"La batalla de Passchendaele","La Primera Guerra Mundial estalla por alianzas, carrera armamentística y nacionalismo. Trincheras, ametralladoras y gas dejan millones de muertos. Cita: «A menudo deseabas haber muerto».","Una disputa que arrastra a todos los aliados de cada bando.",0,"1914–1918"],
+ [6,"La revolución de Octubre","Los bolcheviques de Lenin toman el poder en Rusia. Siguen una guerra civil y el Terror Rojo. Cita: «La historia no nos perdonará si no tomamos el poder ahora».","Cuando la gente tiene hambre, escucha a quien promete pan.",1,"1917"],
+ [6,"El tratado de Versalles","Impone duras condiciones a Alemania. El resentimiento facilita el ascenso nazi. Cita: «Esto no es una paz, es un armisticio para veinte años».","Humillar a un vencido puede alimentar un rencor futuro.",1,"1919"],
+ [6,"Stalin se hace con el poder","Stalin concentra el poder con colectivización, planes quinquenales y purgas. Cita: «La muerte soluciona todos los problemas: si no hay hombre, no hay problema».","Un jefe que elimina a todo rival termina gobernando solo.",1,"1929"],
+ [6,"El crac de Wall Street","La bolsa se hunde, empieza la Gran Depresión y Roosevelt aplica el New Deal. La crisis alimenta dictaduras en Europa.","Una burbuja que revienta arrastra a todos.",1,"1929"],
+ [6,"El incendio del Reichstag","Hitler aprovecha el incendio para suspender libertades y concentrar poderes. Cita: «La verdad es que los hombres están hartos de libertad».","Un pretexto de emergencia sirve para quitar derechos.",1,"1933"],
+ [6,"La invasión nazi de Polonia","Comienza la Segunda Guerra Mundial. Siguen Barbarroja, Pearl Harbor y el desembarco de Normandía. Termina con la derrota del Eje, las bombas atómicas y la ONU. Cita: «Para iniciar y librar una guerra, no es el derecho lo que importa, sino la victoria».","Cuando se rompe un pacto, los demás se alían para frenarlo.",1,"1939–1945"],
+ [6,"La conferencia de Wannsee","Los nazis coordinan la «solución final de la cuestión judía»: el Holocausto. Leyes de Núremberg, campos de concentración y exterminio: seis millones de judíos asesinados.","Cuando un Estado convierte a un grupo en enemigo con leyes y burocracia.",1,"1942"],
+ [6,"El puente aéreo sobre Berlín","Los aliados abastecen Berlín Occidental bloqueado por los soviéticos. Alemania queda dividida. Es el inicio de la Guerra Fría y de la OTAN.","Cuando te cierran la puerta, entras por el techo.",0,"1948–1949"],
+ [6,"Independencia y división de India","Gandhi lidera la desobediencia no violenta y Gran Bretaña, debilitada, concede la independencia. India y Pakistán se separan con millones de desplazados. Cita: «Cuando el reloj toque la medianoche, India despertará a la vida y a la libertad».","Una separación acordada en prisa deja heridas muy largas.",1,"1947"],
+ [6,"La fundación de Israel","El sionismo reclama un Estado judío en Palestina. Se proclama Israel y estalla la guerra árabe-israelí. Cita: «El nombre de nuestro Estado será Israel».","Dos pueblos reclaman la misma casa.",1,"1948"],
+ [6,"La Larga Marcha","Mao y los comunistas huyen del ejército nacionalista y recorren miles de kilómetros. Es un gran relato fundacional del comunismo chino. Cita: «La Larga Marcha es un manifiesto, una fuerza de propaganda, una máquina de sembrar».","Una retirada que se convierte en leyenda.",0,"1934–1935"],
+ [6,"Nkrumah obtiene la independencia de Ghana","Primera independencia de un país del África subsahariana. Protestas pacíficas y presión inician la descolonización. Cita: «Ghana, vuestro amado país, es libre para siempre».","Una protesta pacífica que logra más que la fuerza.",1,"1957"],
+ [6,"La crisis de los misiles de Cuba","EE. UU. y la URSS están al borde de la guerra nuclear durante trece días. Se resuelve negociando y trae el teléfono rojo. Cita: «Nos mirábamos fijamente a los ojos, y creo que el otro parpadeó».","Dos rivales que casi chocan, pero ceden a tiempo.",0,"1962"],
+ [6,"El lanzamiento del Sputnik","La URSS lanza el primer satélite y empieza la carrera espacial. Los estadounidenses llegan a la Luna en 1969. Cita: «Gente de todo el mundo está señalando el satélite».","Una competencia que acelera la innovación.",0,"1957"],
+ [6,"La Marcha sobre Washington","Martin Luther King pronuncia «Tengo un sueño». La presión del movimiento por los derechos civiles lleva a las leyes de 1964 y 1965 contra la discriminación.","La ley cambia cuando miles salen a exigirla.",1,"1963"],
+ [6,"El incidente del golfo de Tonkín","EE. UU. intensifica su intervención en Vietnam por miedo al comunismo. Es una guerra larga que genera protestas. Cita: «No voy a perder Vietnam».","Un incidente poco claro sirve para justificar una guerra.",1,"1964"],
+ [6,"El desembarco de la bahía de Cochinos","Intento fallido de derrocar a Castro con exiliados cubanos. Acerca a Cuba a la URSS. Cita: «Una revolución no es un lecho de rosas».","Un plan secreto que sale mal fortalece al adversario.",0,"1961"],
+ [6,"La Revolución Cultural china","Mao moviliza a los jóvenes contra sus rivales. Causa caos y persecuciones, y luego Deng abre China al mercado. Cita: «Disolver el viejo mundo, construir el nuevo».","Una campaña de poder disfrazada de ideal.",1,"1966–1976"],
+ [6,"La crisis de Suez","Nasser nacionaliza el canal. Gran Bretaña, Francia e Israel invaden, pero EE. UU. y la URSS los frenan. Marca el declive de las viejas potencias. Cita: «Lo defenderemos con nuestra sangre y nuestra fuerza».","Una potencia pequeña desafía a las grandes y gana.",1,"1956"],
+ [6,"La caída del Muro de Berlín","Las reformas de Gorbachov y las protestas llevan al fin del comunismo en Europa del Este, la reunificación alemana y la disolución de la URSS. Cita: «El telón de acero ha sido derribado».","Un muro que cae cuando nadie lo defiende.",1,"1989"],
+ [6,"Las protestas de mayo de 1968","Estudiantes y obreros se movilizan en Europa y EE. UU. contra la autoridad y por cambios culturales. Cita: «Todo el poder para el pueblo».","Los jóvenes cuestionan lo que sus padres daban por hecho.",0,"1968"],
+ [6,"La liberación de Nelson Mandela","Tras 27 años de cárcel, Mandela es liberado. Termina el apartheid y llega a la presidencia en 1994. Cita: «Nunca, nunca, nunca jamás».","Perdonar sin olvidar permite construir un país.",1,"1990"],
+ [6,"El sitio de Sarajevo","La guerra de Yugoslavia causa limpiezas étnicas y genocidio (Srebrenica). Se cierra con los acuerdos de Dayton.","Cuando el vecino de siempre se vuelve enemigo por su etnia.",1,"1992–1996"],
+ [6,"Los atentados del 11-S","Al Qaeda ataca EE. UU. y empieza la guerra contra el terrorismo, con las invasiones de Afganistán e Irak. Cita: «Hoy, conciudadanos, nuestra forma de vida y nuestra misma libertad se han visto atacadas».","Un ataque que cambia las reglas de seguridad para todos.",1,"2001"],
+ [6,"Lanzamiento de la primera página web","Tim Berners-Lee ofrece la web como un recurso gratuito. Revoluciona la comunicación y el comercio. Cita: «Tu navegación en la Red afecta al mundo».","Un invento regalado que cambia cómo vivimos.",1,"1991"],
+ [6,"La crisis financiera mundial","Las hipotecas de alto riesgo y los productos financieros complejos llevan a la mayor crisis desde 1929. Unos países estimulan la economía y otros aplican austeridad.","Un préstamo malo empaquetado se contagia a todo el sistema.",1,"2008"],
+ [6,"La población mundial supera los 7000 millones","El crecimiento demográfico, la revolución verde y el cambio climático plantean el reto de alimentar y sostener a todos. Cita: «Este es un día importante para toda la familia humana».","Cuando más personas comparten los mismos recursos, hay que cuidar el reparto.",0,"2011"],
+ [6,"Otros hitos contemporáneos","Irlanda logra su independencia (1922). Golpes militares en Brasil (1964) y Chile (1973). Revolución iraní (1979).","Cuando un gobierno cae por la fuerza, los derechos suelen quedar suspendidos.",1,"1922–1979"]
+];
+
+var CHAIN=[
+ [1,"Los orígenes","Los humanos se extienden por el planeta y, al terminar la glaciación, inventan la agricultura; surgen los poblados, pero con ellos las disputas y la desigualdad."],
+ [2,"Civilizaciones antiguas","Para ordenar sociedades grandes aparecen leyes, ciudades y monarquías; los griegos y los romanos inventan política y derecho, pero el imperio se desgasta."],
+ [3,"Mundo medieval","Tras Roma, el poder se divide entre papas, reyes e imperios islámicos y mongoles; el saber circula y las rutas comerciales conectan el mundo, hasta que la peste lo sacude."],
+ [4,"Edad moderna","Océanos, pólvora, imprenta, ciencia y reforma religiosa rompen la unidad medieval; los reyes concentran poder y la Ilustración cuestiona la autoridad absoluta."],
+ [5,"Sociedades cambiantes","Revoluciones y fábricas transforman la política y la economía; el nacionalismo y el imperialismo reconfiguran el mapa y el sufragio y la abolición ensanchan los derechos."],
+ [6,"Mundo contemporáneo","Dos guerras mundiales, el Holocausto, la Guerra Fría y la descolonización llevan a un mundo conectado y a una búsqueda de derechos y desarrollo."]
+];
+
+var TABLE=[
+ [1,"Los orígenes","¿Cómo se pobló el mundo y cómo surgió la vida sedentaria?","Clima, migración y domesticación","Homo sapiens, Altamira, glaciación, Çatal Höyük","Pocas fuentes escritas; mucho es interpretación"],
+ [2,"Civilizaciones antiguas","¿Quién manda y con qué leyes?","Escritura, ley, ciudad y ejército","Hammurabi, democracia ateniense, Alejandro, Qin, César","Esclavitud y exclusión de muchos"],
+ [3,"Mundo medieval","¿Quién conserva y transmite el saber y el poder?","Religión, comercio y conquista","Bagdad, Carta Magna, mongoles, peste, Tenochtitlán","Fragmentación política y violencia religiosa"],
+ [4,"Edad moderna","¿Qué pasa cuando el mundo se conecta?","Navegación, pólvora, imprenta, ciencia","Constantinopla, Colón, Lutero, Bolsa de Ámsterdam, Ilustración","Colonización, esclavitud y guerras de religión"],
+ [5,"Sociedades cambiantes","¿Quién debe gobernar y quién se beneficia?","Ideas ilustradas, industria, nacionalismo","1776, 1789, Rocket, Darwin, Gettysburg, Berlín","Imperialismo y explotación"],
+ [6,"Mundo contemporáneo","¿Cómo se evita la guerra total y se construyen derechos?","Industria militar, ideologías, tecnología digital","Versalles, Wannsee, Muro de Berlín, internet, 2008","Genocidios, desigualdad y cambio climático"]
+];
+
+var QZ=[
+ {q:"¿Qué cambió con la revolución neolítica?",o:["Se inventó la imprenta","Se empezó a cultivar y domesticar animales","Se descubrió América","Se inventó la rueda"],a:1,e:"Con la agricultura y la ganadería nacen los poblados estables, la desigualdad y las primeras ciudades."},
+ {q:"¿Qué permitió poblar América durante la última glaciación?",o:["Un puente de tierra como Beringia","Barcos vikingos","Un túnel volcánico","El canal de Panamá"],a:0,e:"El nivel del mar bajó y abrió Beringia."},
+ {q:"¿Qué es el código de Hammurabi?",o:["Un tratado de paz","El primer sistema legal escrito conocido","Una obra de poesía","Un mapa de Babilonia"],a:1,e:"Hammurabi grabó leyes en una estela, el primer sistema legal escrito conocido."},
+ {q:"¿Quién introdujo la democracia en Atenas hacia 507 a. C.?",o:["Solón","Pericles","Clístenes","Alejandro"],a:2,e:"Clístenes introdujo la democracia en Atenas hacia 507 a. C."},
+ {q:"¿Quiénes quedaban excluidos de la democracia ateniense?",o:["Los varones adultos","Mujeres, extranjeros y esclavos","Solo los esclavos","Los soldados"],a:1,e:"Solo votaban los varones adultos ciudadanos."},
+ {q:"¿Qué hizo Qin Shi Huangdi?",o:["Fundó el Imperio persa","Unificó China","Construyó Abu Simbel","Conquistó Roma"],a:1,e:"Unificó China y estandarizó escritura, pesos y medidas."},
+ {q:"¿Qué ocurrió en los idus de marzo de 44 a. C.?",o:["Roma saqueada","Asesinato de Julio César","Coronación de Augusto","Fundación de Bizancio"],a:1,e:"Un grupo de senadores asesinó a Julio César."},
+ {q:"¿Qué difundió la Casa de la Sabiduría de Bagdad?",o:["Solo textos religiosos","Traducciones y saberes griegos, persas e indios","Mapas vikingos","Códigos legales romanos"],a:1,e:"Tradujo obras científicas que luego llegaron a Europa."},
+ {q:"¿Qué establece la Carta Magna?",o:["El rey está por encima de la ley","Todos, incluido el rey, deben cumplir la ley","Los barones eligen al papa","Se prohíben los impuestos"],a:1,e:"Limita al rey: nadie está por encima de la ley."},
+ {q:"¿Qué consecuencia tuvo la peste negra en el trabajo?",o:["Bajaron los salarios","Subieron los salarios por la escasez de trabajadores","Nada cambió","Se prohibió viajar"],a:1,e:"La falta de trabajadores mejoró su posición."},
+ {q:"¿Qué dividía el tratado de Tordesillas?",o:["Europa entre el papa y el rey","El mundo no europeo entre España y Portugal","África entre Francia y Gran Bretaña","Asia entre China y Japón"],a:1,e:"España y Portugal se repartieron las tierras por descubrir."},
+ {q:"¿Qué criticó Lutero en 1517?",o:["El latín","La venta de indulgencias","La imprenta","El celibato exclusivamente"],a:1,e:"Sus 95 tesis atacan la venta de indulgencias."},
+ {q:"¿Qué marcó la apertura de la Bolsa de Ámsterdam?",o:["El primer mercado bursátil con acciones de la Compañía de las Indias Orientales","El fin de la esclavitud","El primer banco de Florencia","El monopolio de la sal"],a:0,e:"Nació el mercado bursátil moderno."},
+ {q:"¿Qué ideas defendió la Ilustración?",o:["Autoridad de la tradición","Razón, libertad y derechos naturales","Poder absoluto del rey","Autarquía económica"],a:1,e:"Diderot, Voltaire y Rousseau defendieron la razón y los derechos."},
+ {q:"¿Qué proclamó la Declaración de Independencia de EE. UU. en 1776?",o:["La igualdad de todos los hombres","La monarquía hereditaria","La abolición de impuestos","La unión con Francia"],a:0,e:"Sostiene que todos los hombres son creados iguales."},
+ {q:"¿Qué lema resume la Revolución francesa?",o:["Orden y progreso","Libertad, igualdad y fraternidad","Dios, patria y rey","Pan y tierra"],a:1,e:"Son los tres ideales de la Revolución."},
+ {q:"¿Qué prohibió la ley británica de 1807?",o:["La esclavitud en toda América","El comercio de esclavos","El opio","El trabajo infantil"],a:1,e:"Prohibió la trata, no la esclavitud misma."},
+ {q:"¿Qué defendió Lincoln en Gettysburg?",o:["La secesión","Un gobierno del pueblo, por el pueblo y para el pueblo","La monarquía","El libre comercio"],a:1,e:"Cita famosa que resume la democracia."},
+ {q:"¿Qué efecto tuvo la conferencia de Berlín de 1884?",o:["Repartió África entre potencias europeas","Abolió el colonialismo","Creó la ONU","Dio la independencia a Egipto"],a:0,e:"Se repartió África con fronteras artificiales."},
+ {q:"¿Qué consecuencia atribuye el libro al tratado de Versalles?",o:["Una paz duradera","Resentimiento alemán que favoreció el ascenso nazi","La victoria alemana","La unión europea"],a:1,e:"Fue visto como un armisticio para veinte años."},
+ {q:"¿Qué fue la conferencia de Wannsee?",o:["Reunión de paz en Europa","Reunión nazi que coordinó la «solución final»","Un congreso comunista","Una cumbre aliada"],a:1,e:"Coordinó el exterminio de los judíos europeos."},
+ {q:"¿Qué evitó la crisis de los misiles de Cuba?",o:["Una guerra nuclear entre EE. UU. y la URSS","La caída de Castro","El bloqueo a Berlín","La carrera espacial"],a:0,e:"Se resolvió mediante negociación."},
+ {q:"¿Quién lideró la lucha no violenta por la independencia de India?",o:["Nehru","Gandhi","Jinnah","Mao"],a:1,e:"Gandhi y su desobediencia civil."},
+ {q:"¿Qué liberó a Mandela en 1990?",o:["Su exilio","El fin del apartheid en proceso","Una guerra civil","Un indulto papal"],a:1,e:"Tras 27 años de cárcel, abrió el camino a la democracia."},
+ {q:"¿Qué marcó la caída del Muro de Berlín en 1989?",o:["El fin de la Guerra Fría en Europa","El inicio de la Segunda Guerra Mundial","La independencia de India","La crisis de Suez"],a:0,e:"Llevó a la reunificación de Alemania y al fin del bloque soviético."},
+ {q:"¿Qué desencadenó la crisis financiera de 2008?",o:["La caída de un imperio","Las hipotecas de alto riesgo en EE. UU.","El fin del patrón oro","La guerra de Irak"],a:1,e:"Hipotecas basura y productos financieros complejos."}
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todas</span><span class="t">Ver las 6 partes</span><span class="pg">Más de 100 hitos</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Parte '+p.id+'</span><span class="t">'+p.t+'</span><span class="pg">'+p.pg+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[4]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="";var any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="parte-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Parte '+p.id+' · '+p.pg+'</div><h2>'+p.t+': '+p.s.toLowerCase()+'</h2><p><b>Pregunta guía.</b> '+p.q+'</p><p>'+p.r+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+f[0]+'</b>'+f[1]+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3><span class="tags"><span class="cap">'+esc(e[5])+'</span>'+(e[4]?'<span class="tag">derecho</span>':'')+'</span></div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+e[2]+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="ex"><b>Ejemplo.</b> '+e[3]+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+c[1]+'.</b> '+c[2]+'</div></li>'}).join("");
+  var h='<thead><tr><th>Parte</th><th>Pregunta</th><th>Motor del cambio</th><th>Ideas clave</th><th>Límite o sombra</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+}
+
+/* Tarjetas de memoria */
+var fc={deck:[],i:0,back:false};
+function plain(s){return String(s).replace(/<[^>]+>/g,"")}
+function fcDraw(){
+  var e=E[fc.deck[fc.i]];var b=el("flip");
+  b.style.setProperty("--c",colorOf(e[0]));
+  if(!fc.back){
+    b.className="flip";
+    b.innerHTML='<span class="small">Parte '+e[0]+' · '+esc(e[5])+'</span><span class="big">'+esc(plain(e[2]))+'</span><span class="small">Toca para ver a qué tema corresponde</span>';
+  }else{
+    b.className="flip back";
+    b.innerHTML='<span class="small">Parte '+e[0]+' · '+esc(e[5])+'</span><span class="big">'+esc(e[1])+'</span><span class="small">Ejemplo: '+esc(plain(e[3]))+'</span>';
+  }
+  el("fcount").textContent=(fc.i+1)+" / "+fc.deck.length;
+}
+function fcMove(d){fc.i=(fc.i+d+fc.deck.length)%fc.deck.length;fc.back=false;fcDraw()}
+function fcInit(){fc.deck=E.map(function(_,i){return i});fc.i=0;fc.back=false;fcDraw()}
+
+/* Quiz */
+var qz={list:[],i:0,score:0,done:false};
+function qzStart(){qz.list=shuffle(QZ).slice(0,10);qz.i=0;qz.score=0;qz.done=false;qzShow()}
+function qzShow(){
+  var box=el("qbox");
+  if(qz.i>=qz.list.length){
+    box.innerHTML='<div class="bar"><i style="width:100%"></i></div><h3>Resultado: '+qz.score+' de '+qz.list.length+'</h3><p>'+(qz.score>=8?'Muy bien: dominas el hilo del libro.':qz.score>=5?'Vas bien. Repasa las partes donde fallaste y vuelve a intentar.':'Repasa las partes con el Modo repaso y prueba otra vez.')+'</p><button class="btn pri" id="again">Repetir el quiz</button>';
+    el("again").addEventListener("click",qzStart);return;
+  }
+  var item=qz.list[qz.i];
+  var opts=item.o.map(function(t,k){return {t:t,k:k}});opts=shuffle(opts);
+  var h='<div class="bar"><i style="width:'+(qz.i/qz.list.length*100)+'%"></i></div><p class="count">Pregunta '+(qz.i+1)+' de '+qz.list.length+'</p><h3>'+esc(item.q)+'</h3>';
+  opts.forEach(function(o){h+='<button class="opt" data-k="'+o.k+'">'+esc(o.t)+'</button>'});
+  h+='<p class="fb" id="fb" aria-live="polite"></p><div class="row" id="nx" style="justify-content:flex-start"></div>';
+  box.innerHTML=h;
+}
+function qzAnswer(btn){
+  var item=qz.list[qz.i];var k=+btn.getAttribute("data-k");
+  var all=el("qbox").querySelectorAll(".opt");
+  Array.prototype.forEach.call(all,function(b){b.disabled=true;if(+b.getAttribute("data-k")===item.a)b.classList.add("ok")});
+  if(k===item.a){qz.score++;el("fb").innerHTML='<b>Correcto.</b> '+esc(item.e)}
+  else{btn.classList.add("no");el("fb").innerHTML='<b>No exactamente.</b> '+esc(item.e)}
+  el("nx").innerHTML='<button class="btn pri" id="nextq">'+(qz.i+1>=qz.list.length?'Ver resultado':'Siguiente')+'</button>';
+  el("nextq").addEventListener("click",function(){qz.i++;qzShow()});
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown");return}
+  var o=ev.target.closest("#qbox .opt");
+  if(o&&!o.disabled){qzAnswer(o)}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").addEventListener("click",function(){fc.back=!fc.back;fcDraw()});
+el("prev").addEventListener("click",function(){fcMove(-1)});
+el("next").addEventListener("click",function(){fcMove(1)});
+el("shuf").addEventListener("click",function(){fc.deck=shuffle(fc.deck);fc.i=0;fc.back=false;fcDraw()});
+buildTimeline();buildStatic();render();fcInit();qzStart();
+</script>
+</body>
+</html>
