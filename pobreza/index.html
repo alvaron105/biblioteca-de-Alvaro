@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Repensar la pobreza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de psicología. Diez capítulos, cada uno con su color; tarjetas con idea, caso del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Repensar la pobreza</h1>
+    <p class="lede">Los 10 capítulos del libro de Abhijit Banerjee y Esther Duflo, explicados con una pregunta, una idea por tema, el caso real del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige un capítulo en la línea de capítulos.</span>
+      <span><b>2.</b> Lee la idea, el caso y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>La tesis</b>La pobreza no se vence con una sola gran teoría, sino resolviendo problemas concretos y probando qué funciona.</div>
+    <div><b>El método</b>Ensayos al azar: unos reciben un programa y otros no, y se compara. La diferencia es el efecto real.</div>
+    <div><b>La mirada</b>Los pobres no son perezosos ni héroes: deciden con poca información, sin mercados ni seguros, y con muchos riesgos.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Capítulos del libro"></nav>
+  <p class="tlnote">El capítulo 1 es la introducción. Los capítulos 2 a 5 forman la primera parte, «Vidas privadas». Los capítulos 6 a 10, la segunda, «Instituciones».</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: vacuna, seguro, Uganda)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan los capítulos</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Problema, freno y solución, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Las cinco lecciones finales</h2>
+    <p class="lede">Así cierra el libro. Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Los datos y casos salen del libro <i>Repensar la pobreza</i> (Banerjee y Duflo). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas ligados a derechos, políticas públicas, rendición de cuentas, contratos o procesos judiciales.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Piénsalo bien, pero piénsalo otra vez",s:"Del debate grande al problema concreto",g:"Introducción",c:"var(--p1)",
+  q:"¿Se vence la pobreza con una gran teoría o con problemas pequeños bien probados?",
+  r:"Los autores dejan de preguntar si «la ayuda» funciona y empiezan a probar soluciones concretas con experimentos al azar.",
+  f:[["Pregunta","¿Hay una trampa de la pobreza? ¿Cómo saberlo?"],["Método","Ensayos controlados aleatorizados (ECA) y encuestas en 18 países."],["Para recordar","Sachs y Easterly discuten en abstracto; los autores prueban caso a caso."]]},
+ {id:2,t:"¿Mil millones de personas hambrientas?",s:"Comer: calorías y nutrientes",g:"Primera parte · Vidas privadas",c:"var(--p2)",
+  q:"¿Los pobres están atrapados porque comen muy poco?",
+  r:"El hambre pura explica menos de lo que parece: los pobres no gastan todo en calorías. El problema es la calidad de la dieta, sobre todo en niños y embarazadas.",
+  f:[["Pregunta","¿Existe una trampa de la pobreza basada en la nutrición?"],["Método","Datos de 18 países y estudios en Indonesia, Filipinas y Kenia."],["Para recordar","Importan los micronutrientes y la salud del niño, no solo las calorías."]]},
+ {id:3,t:"¿Soluciones al alcance de la mano?",s:"Salud: baratas, pero poco usadas",g:"Primera parte · Vidas privadas",c:"var(--p3)",
+  q:"¿Por qué la gente usa poco tecnologías de salud muy baratas?",
+  r:"Cloro, mosquiteros y vacunas cuestan poco y salvan vidas. La información incompleta y el dejarlo para después frenan su uso.",
+  f:[["Pregunta","¿Por qué se usa tan poco lo que es barato y funciona?"],["Método","Experimentos con precios y con incentivos en Kenia, Zambia e India."],["Para recordar","Un pequeño incentivo o una opción por defecto pesa más que un sermón."]]},
+ {id:4,t:"Los mejores de la clase",s:"Educación: ir a la escuela y no aprender",g:"Primera parte · Vidas privadas",c:"var(--p4)",
+  q:"¿Por qué tantos niños van a la escuela y casi no aprenden?",
+  r:"El sistema está pensado para una élite. Dar más recursos sin cambiar la forma de enseñar casi no mejora el aprendizaje.",
+  f:[["Pregunta","¿Qué hace que una escuela enseñe de verdad?"],["Método","Experimentos con libros de texto, refuerzo escolar y computadoras."],["Para recordar","Enseñar bien lo básico a cada niño, a su ritmo."]]},
+ {id:5,t:"La gran familia de Pak Sudarno",s:"Familia: por qué tantos hijos",g:"Primera parte · Vidas privadas",c:"var(--p5)",
+  q:"¿Los pobres tienen muchos hijos porque no pueden evitarlo?",
+  r:"No es descontrol: los hijos son el seguro de vejez. Si hay pensiones y seguros, hacen falta menos hijos.",
+  f:[["Pregunta","¿Qué decide cuántos hijos se tienen?"],["Método","Historias de familias, datos de fecundidad y política demográfica."],["Para recordar","La mejor política demográfica hace innecesario tener tantos hijos."]]},
+ {id:6,t:"Gestores espontáneos de fondos de alto riesgo",s:"Riesgo y seguros",g:"Segunda parte · Instituciones",c:"var(--p6)",
+  q:"¿Cómo viven los pobres con tanto riesgo y casi sin seguros?",
+  r:"Cosechas, jornales y salud inciertos, sin amortiguador. El mercado de seguros casi no existe para ellos.",
+  f:[["Pregunta","¿Por qué no hay seguros para los pobres?"],["Método","Encuestas y un experimento de seguro climático en Ghana."],["Para recordar","Con la prima subvencionada, casi todos compran y producen más."]]},
+ {id:7,t:"Los hombres de Kabul y los eunucos de la India",s:"Crédito: prestar a los pobres",g:"Segunda parte · Instituciones",c:"var(--p7)",
+  q:"¿Cambia el microcrédito la vida de los pobres?",
+  r:"Funciona y llegó a millones, pero sus efectos son modestos. No sirve de trampolín hacia empresas grandes.",
+  f:[["Pregunta","¿Qué logra de verdad el microcrédito?"],["Método","Experimento en 104 barrios de Hyderabad (India)."],["Para recordar","No es un milagro, pero tampoco un fracaso."]]},
+ {id:8,t:"Ahorrar ladrillo a ladrillo",s:"Ahorro y autocontrol",g:"Segunda parte · Instituciones",c:"var(--p8)",
+  q:"¿Por qué ahorran tan poco quienes más lo necesitan?",
+  r:"Guardar dinero en casa es difícil y las metas lejanas desmotivan. Un diseño inteligente ayuda más que un sermón.",
+  f:[["Pregunta","¿Qué impide ahorrar y cómo se ayuda?"],["Método","Experimentos con fertilizante y ahorro en el oeste de Kenia."],["Para recordar","Hay que acercar los postes de la portería."]]},
+ {id:9,t:"Emprendedores a regañadientes",s:"Negocios y empleo",g:"Segunda parte · Instituciones",c:"var(--p9)",
+  q:"¿Son los pobres emprendedores natos?",
+  r:"Casi todos montan un negocio por falta de alternativa. Lo que cambia vidas son los empleos estables.",
+  f:[["Pregunta","¿Qué saca de la pobreza: el negocio propio o el buen empleo?"],["Método","Encuestas de 18 países y casos de empresarios."],["Para recordar","Estabilidad primero; faltan empresas medianas."]]},
+ {id:10,t:"Políticas, política",s:"Gobierno y rendición de cuentas",g:"Segunda parte · Instituciones",c:"var(--p10)",
+  q:"¿Por qué fracasan buenas políticas y qué se puede hacer?",
+  r:"Casi siempre por mal diseño y mala ejecución. Se puede mejorar en el margen sin esperar una revolución institucional.",
+  f:[["Pregunta","¿Cuánto importa la política frente a las políticas?"],["Método","Estudios de campo en Uganda, Brasil, India, Indonesia y China."],["Para recordar","Informar, vigilar y rendir cuentas ya cambian resultados."]]}
+];
+
+/* [capítulo, tema, idea, caso del libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"Rokia y los millones","Ante un problema enorme, la gente se paraliza; ante una persona concreta, ayuda.","Folleto con la niña Rokia: 2,83 dólares por estudiante. Folleto con cifras de millones: 1,16. Es un experimento de la Universidad de Pensilvania.","Te conmueve quien pide ayuda en la calle, pero te abruman las estadísticas del hambre.",0],
+ [1,"Ayuda con minúscula","Conviene pensar en programas concretos y no en «la Ayuda» como idea abstracta.","La ayuda externa fue solo el 5,7 % de los presupuestos públicos de África en 2003. La India casi no recibe ayuda.","Discutir si «la salud pública sirve» es menos útil que preguntar si esta vacuna, aplicada así, funciona.",0],
+ [1,"Sachs frente a Easterly","Dos expertos dan respuestas opuestas a las mismas preguntas, sin evidencia suficiente.","Sachs pide 195.000 millones de dólares al año entre 2005 y 2025. Easterly y Moyo creen que la ayuda corrompe. Discrepan incluso sobre regalar mosquiteros.","Dos médicos con diagnósticos opuestos: lo sensato es pedir análisis.",0],
+ [1,"Curva en S y curva en L invertida","Con curva en S hay trampa de la pobreza y un empujón puede liberar. Con L invertida no la hay.","Kennedy, un agricultor de Kenia, multiplicó por veinte su cosecha con fertilizante gratis. ¿Estaba atrapado, o podía haber empezado comprando poco?","Una bola en un valle necesita un empujón para salir; en una rampa suave solo rueda más rápido.",0],
+ [1,"El ensayo aleatorio (ECA)","Se asigna un programa al azar y se compara a los grupos. La diferencia es el efecto real.","Los autores fundaron J-PAL en 2003; en 2010 había más de 240 experimentos en 40 países.","Sortear quién recibe la medicina nueva y quién la actual para saber si sirve de verdad.",1],
+ [1,"99 centavos al día","El umbral de pobreza medio equivale a 99 centavos de dólar al día a precios de EE. UU.","En la India alcanza para 15 plátanos pequeños o kilo y medio de arroz de baja calidad. En 2005 vivían así 865 millones de personas.","Imagina vivir en una ciudad cara con ese dinero para casi todo, salvo la vivienda.",0],
+
+ [2,"¿Comen todo lo que pueden?","Los pobres no gastan todo lo posible en calorías, aunque no coman mucho.","La comida pesa entre el 36 % y el 79 % del gasto de los muy pobres rurales. Los más pobres de la India consumen unas 1.400 calorías por persona y día.","Si el hambre fuera lo único que importa, el primer sol extra iría al arroz. No siempre pasa.",0],
+ [2,"Calorías y micronutrientes","El problema principal no son las calorías, sino faltan hierro, yodo y otros nutrientes.","En Indonesia se probó salsa de pescado enriquecida con hierro, que cuesta unos 7 dólares PPC al año. Un paquete de sal yodada en la India cuesta 0,62 dólares PPC.","Comer mucho arroz llena, pero no da todos los nutrientes que el cuerpo pide.",0],
+ [2,"Comer cuando importa","La gente come más cuando el esfuerzo se traduce en más paga.","En Filipinas, quienes cobraban por unidad producida comían un 25 % más los días de ese trabajo que quienes cobraban sueldo fijo.","Si tu paga depende de lo que rindes, cuidas más tu energía.",0],
+ [2,"Desparasitar a los niños","Una inversión de centavos en la infancia rinde toda la vida.","En Kenia costaba 1,36 dólares PPC por niño y año. Dos años en vez de uno daban un 20 % más de ingresos de adulto (unos 3.269 dólares PPC).","Es como una cuenta de ahorro barata que paga durante décadas.",0],
+ [2,"¿Hay trampa nutricional?","Casi ningún adulto, ni siquiera muy pobre, está en la zona de trampa por falta de comida.","Pak Solhin, de Indonesia, se siente atrapado, pero su problema es haber perdido el empleo y el ánimo, más que las calorías.","A veces el problema es perder el trabajo, no que falte comida.",0],
+ [2,"Política alimentaria con otro foco","Hay que invertir en niños y embarazadas con alimentos enriquecidos, no solo repartir cereal barato.","Kenia desparasita en las escuelas, Colombia añade micronutrientes a las comidas de preescolar y México acompaña sus subsidios con complementos nutricionales.","Es como añadir el multivitamínico al plato que ya se come, sin cambiar la comida.",0],
+
+ [3,"Cloro barato y poco usado","Lo barato no siempre se usa, aunque la gente conozca sus ventajas.","El cloro (Chlorin) en Zambia cuesta 0,18 dólares PPC al mes y reduce hasta un 48 % la diarrea infantil. Solo el 10 % lo usa, aunque el 98 % lo conoce.","Sabes que lavarte los dientes importa, y a veces lo dejas igual.",0],
+ [3,"Mosquiteros: gratis sí, cobrados no","La demanda se desploma en cuanto aparece un precio, aunque sea bajo.","Con mosquiteros gratis, casi todos los recogen. Al precio de PSI (unos 0,75 dólares PPC) la demanda cae casi a cero. Un 15 % más de ingreso solo sube un 5 % la compra.","Probar un producto gratis es fácil; pagar por él, aunque cueste poco, ya cuesta más.",0],
+ [3,"Vacunar con lentejas","Un incentivo pequeño puede multiplicar la vacunación.","En Udaipur, Seva Mandir dio un kilo de dal por vacuna y platos de acero al completar el ciclo. La vacunación completa se multiplicó por siete (hasta el 38 %) y el coste por vacuna bajó.","Un cupón de descuento te hace ir hoy a hacer algo que ibas a dejar para luego.",0],
+ [3,"Curandero y médico a la vez","Las creencias son flexibles: la gente combina sistemas distintos sin conflicto.","En Udaipur muchos visitan al bhopa (curandero) y también al médico, y distinguen «enfermedades del bhopa» de «enfermedades del médico».","Usar a la vez el remedio de la abuela y la receta del doctor.",0],
+ [3,"El sesgo por el presente","Pagar hoy un beneficio lejano se pospone, también los beneficios de salud.","La gente invierte poco esfuerzo incluso en prevención barata, por información imperfecta y por pensar en el presente.","Dejar la cita médica para «la próxima semana» una y otra vez.",0],
+ [3,"¿Paternalismo, sí o no?","Hacer lo bueno la opción por defecto no quita libertad; los ricos ya viven con ese paternalismo.","Cloro junto a las fuentes, premios por vacunar y desparasitación en escuelas. Los autores aceptan que es en parte paternalista.","El agua clorada de la ciudad te protege sin que decidas nada.",1],
+ [3,"Vacunación sin inmunidad de grupo","Una cobertura parcial igual protege.","El 38 % está lejos del 80-90 % de inmunidad de grupo, pero cada niño vacunado ya se protege y protege a los de su entorno. Antes, las campañas dejaban al 80 % sin vacunar del todo.","Un chaleco salvavidas para algunos ya salva vidas, aunque no alcance para todos.",0],
+
+ [4,"La escuela como billete de lotería","Los padres esperan un gran premio de la escuela y pocos lo logran.","En Madagascar, el 70 % de los padres creía que un graduado de secundaria tendría empleo público, pero solo lo consigue el 33 %.","Comprar un décimo esperando el premio gordo, aunque casi nunca toca.",0],
+ [4,"Más recursos, mismos resultados","Dar más material sin cambiar la enseñanza casi no mejora las notas.","En Kenia se dieron libros a 25 de 100 escuelas. Las notas medias no cambiaron; solo mejoraron los mejores, porque los libros estaban en inglés, la tercera lengua de los niños.","Regalarte un manual avanzado en un idioma que apenas entiendes.",0],
+ [4,"Un currículo hecho para la élite","Las escuelas, incluso las privadas, avanzan para los más aventajados y dejan atrás a los demás.","En la escuela de Abhijit se deshacían cada año de los peores alumnos para tener un récord de aprobados perfecto.","Una clase que corre al ritmo del primero deja a los demás sin entender nada.",0],
+ [4,"Refuerzo que sí funciona","Combinar maestros formados con voluntarios que apoyan produce mejoras reales.","En Bihar, Pratham mejoró el aprendizaje cuando combinó formación de maestros y voluntarios. Solo formar a los maestros casi no cambió nada.","Un profesor particular junto a las clases normales ayuda más que solo cambiar el libro.",0],
+ [4,"Aprender con computadoras","La tecnología puede complementar al maestro y dejar que cada niño avance a su ritmo.","En Vadodara, parejas de niños jugaron dos horas por semana a un juego de matemáticas. Las mejoras fueron tan grandes como las de las mejores medidas probadas.","Un videojuego que sube de dificultad solo cuando dominas el nivel.",0],
+ [4,"La profecía autocumplida","Si se espera poco de un niño, se obtiene poco.","Los niños abandonan cuando maestros y padres les dan a entender que no son lo bastante listos.","Si todos piensan que no puedes, dejas de intentarlo.",1],
+ [4,"¿Un sistema de dos niveles?","Los autores admiten que la objeción tiene fuerza, pero responden que el sistema actual ya es de dos niveles.","Proponen simplificar el currículo, centrarse en lo básico y permitir repetir curso. Es mejor que un sistema que casi no ofrece nada a muchos niños.","Es mejor un camino sencillo que todos recorren, que un camino perfecto que casi nadie termina.",1],
+
+ [5,"Hijos como seguro de vejez","Se tienen muchos hijos para asegurar que al menos uno cuide de los padres.","Pak Sudarno quería nueve hijos y creía que eso lo hacía pobre, pero no veía otra forma de asegurar su vejez.","Es como pagar muchas primas porque no existe un seguro real.",1],
+ [5,"Esterilizaciones forzadas","La coacción en política demográfica deja una desconfianza que dura décadas.","En la India se esterilizó a unos 8,25 millones de personas en 1976-1977. Indira Gandhi perdió las elecciones de 1977 y aún hay quien rechaza la vacuna de la polio por miedo.","Una medida impuesta sin respeto a los derechos arruina la confianza en las siguientes.",1],
+ [5,"Malthus: menos gente, ¿más riqueza?","La idea de que menos población hace más ricos a los países es menos clara de lo que parece.","Etiopía tiene 6,12 hijos por mujer y es 51 veces más pobre que EE. UU. (2,05). Un economista llegó a sostener que el sida enriquecería a Sudáfrica al bajar la fecundidad, y estudios posteriores refutaron esa caída.","Que dos cosas vayan juntas no prueba que una cause la otra.",0],
+ [5,"El dinero de las mujeres","El dinero que llega a las mujeres suele ir más a la familia, quizá por normas sociales.","Los autores lo atribuyen a expectativas sociales, no solo a un supuesto egoísmo masculino.","Quien siente que el dinero «es de la familia» lo gasta distinto.",0],
+ [5,"Redes de seguridad, menos hijos","Pensiones, seguros y ahorro para la vejez pueden bajar la natalidad.","La mejor política demográfica es que no haga falta tener tantos hijos, sobre todo varones.","Con un buen seguro médico no necesitas guardar para cada imprevisto.",1],
+
+ [6,"El pobre como gestor de alto riesgo","Los pobres cargan con riesgos enormes y responden con el 100 % de las pérdidas.","Un promedio del 50 % de los pobres urbanos tiene un negocio no agrícola. Más de la mitad de los muy pobres rurales que trabajan lo hacen a jornal.","Apostar todos tus ahorros a una sola cosecha cada año.",0],
+ [6,"Por qué no se compran seguros","Pagar hoy por un beneficio lejano y desagradable se pospone.","Los microseguros no serán «la próxima oportunidad de miles de millones de clientes», dicen los autores. Nadie quiere pensar en la catástrofe que cubre el seguro.","Cuesta contratar un seguro de vida porque implica pensar en tu propia muerte.",0],
+ [6,"Seguro climático en Ghana","Con una prima muy subvencionada, casi todos lo contratan y producen más.","Los agricultores aseguraron sus cultivos, usaron más fertilizante y fue menos probable que se saltaran comidas.","Si sabes que hay red, te animas a dar el salto.",0],
+ [6,"Subvencionar el seguro","El Estado podría pagar parte de las primas para que nazca el mercado.","Las empresas seguirían vendiendo los mismos productos; el gobierno pagaría parte de la prima, y quizá luego la retire.","Un incentivo inicial para que el mercado despegue, que después se reduce.",1],
+
+ [7,"Microcrédito: ni milagro ni fracaso","Funciona de forma modesta: más negocios y más bienes, sin revolución.","En Hyderabad, 52 de 104 barrios recibieron la expansión de Spandana al azar. Tras unos 15-18 meses, entre un 5 % y un 7 % más de familias iniciaron un negocio.","Un préstamo pequeño ayuda a arrancar, pero no hace rico a nadie por sí solo.",0],
+ [7,"Lo que no cambió","No se vio más poder para las mujeres sobre el gasto ni cambios en educación o salud.","Los hogares gastaron menos en lo que ellos mismos veían como gastos superfluos, como té y aperitivos.","Pagar una cuota semanal te hace revisar los gastos pequeños.",0],
+ [7,"Evidencia frente a anécdotas","Las organizaciones respondieron a los datos con historias de éxito, no con más datos.","Los «seis grandes» del sector contestaron con seis anécdotas. En 2010, la crisis de Andhra Pradesh paralizó los cobros y se acusó a las IMF de presiones.","Una persona de éxito no prueba que el método funcione para todos.",1],
+ [7,"El eslabón perdido: la empresa mediana","Las microfinanzas no sirven de trampolín hacia empresas más grandes.","Los bancos son grandes organizaciones y les cuesta incentivar a sus empleados para investigar y vigilar proyectos de empresas pequeñas y poco conocidas.","Hay escalera hasta el primer piso, pero nadie construyó el segundo.",0],
+ [7,"Tribunales y préstamos","Mejorar el sistema judicial cambia a quién se presta.","En la India, los tribunales de deudas hicieron que se prestara más a empresas grandes y menos a las pequeñas.","Cuando es fácil cobrar al grande, el banco se olvida del pequeño.",1],
+
+ [8,"Guardar dinero en casa es difícil","Siempre surge una necesidad urgente que se come lo ahorrado.","En Busia (Kenia), el fertilizante rinde más del 70 % anual, pero solo el 25 % lo usa cada año. Los agricultores dicen que en casa el dinero siempre desaparece.","El dinero a la vista se gasta más rápido que el que está en otra cuenta.",0],
+ [8,"SAFI: vales después de la cosecha","Ofrecer la compra justo cuando hay dinero cambia lo que se hace.","El programa vendió vales de fertilizante tras la cosecha. El uso subió más de un 50 %, más que si el fertilizante hubiera costado la mitad.","Pagar el gimnasio por adelantado te hace ir de verdad.",0],
+ [8,"Acercar los postes de la portería","Lo lejano desmotiva; un objetivo cercano motiva.","Los autores sostienen que a los pobres les falta esperanza en un futuro alcanzable, no disciplina.","Es más fácil ahorrar si la meta es una compra del mes que una jubilación lejana.",0],
+ [8,"Gastos pequeños y el préstamo","Con un préstamo se recortan gastos superfluos para llegar a la meta.","Quienes recibieron microcrédito gastaron unas 100 rupias menos al mes en té, aperitivos, tabaco y alcohol.","Quien tiene un objetivo claro recorta gustos pequeños.",0],
+ [8,"Seguridad que permite ahorrar","Con estabilidad y menos estrés, se ahorra más.","Un empleo estable, un seguro o una prestación mínima dan sensación de futuro prometedor y reducen el estrés.","Se planea mejor con la nevera llena que con ella vacía.",1],
+
+ [9,"Emprendedores por necesidad","Hay más de mil millones de personas con negocio propio, casi todas por falta de alternativas.","Los autores dudan de la idea de «mil millones de emprendedores» y la ven como una ilusión.","Vender en la calle porque no hay otro trabajo no es lo mismo que fundar una empresa.",0],
+ [9,"El sueño: un empleo público","Lo que más desean los padres es un trabajo seguro para sus hijos.","En Udaipur, el 34 % de los padres querría un hijo profesor del Estado y el 41 %, otro empleo público. Entre las hijas, un 31 % querría profesora y un 19 % enfermera.","Un sueldo fijo y seguro pesa más que un negocio con riesgo.",0],
+ [9,"Xu Aihua y Ben Sedan","Pocos tienen el talento para crear un imperio; la mayoría busca una salida segura.","Xu Aihua creó un imperio textil con un curso de formación. Ben Sedan sabe que su salida es un hijo con un empleo seguro en el ejército.","No todos quieren ser jefes; muchos prefieren estabilidad.",0],
+ [9,"Estabilidad del salario","Cobrar una nómina regular distingue a la clase media de los pobres.","En el Pakistán urbano, el 74 % de los muy pobres con trabajo cobra semanal o mensual, frente al 90 % de quienes ganan de 6 a 10 dólares.","Saber cuánto cobrarás el mes que viene cambia cómo decides.",0],
+ [9,"El papel del Estado en el empleo","Hace falta crédito para empresas medianas y leyes laborales equilibradas.","Si la legislación laboral es demasiado exigente, nadie contrata. Los autores aceptan avales públicos a empresas medianas, como en China y Corea del Sur.","Una norma que protege demasiado puede acabar sin dejar nadie que contrate.",1],
+
+ [10,"El dinero que no llega","Gran parte de los fondos públicos se queda por el camino.","En Uganda solo el 13 % del dinero asignado a las escuelas llegaba a ellas, y más de la mitad no recibió nada.","Pagas una entrada de cien y al escenario llegan trece.",1],
+ [10,"Informar y vigilar","Publicar datos y auditar ya reduce la corrupción.","Una campaña de prensa de Uganda tuvo éxito extraordinario. Las auditorías en Brasil y la publicación del historial de gobernantes en Delhi también cambiaron cosas.","Un examen sorpresa te hace estudiar antes.",1],
+ [10,"Cambios en el margen","No hace falta una reforma total para mejorar.","En la China rural, las elecciones locales hicieron que los alcaldes suavizaran políticas impopulares, como la del hijo único.","Arreglar el grifo que gotea sin esperar a reformar toda la casa.",1],
+ [10,"Contra la economía política","La política no lo determina todo: hay buenas políticas en malos contextos y viceversa.","Bajo el dictador Suharto, Indonesia usó el dinero del petróleo para construir escuelas.","Un mal jefe a veces toma una buena decisión, y un buen jefe una mala.",1],
+ [10,"Las tres íes","Muchos fracasos vienen de ignorancia, ideología e inercia, no de una conspiración.","Un funcionario indio dijo que los comités de educación incluían al padre del mejor y del peor alumno, aunque no había exámenes hasta cuarto curso.","Se sigue una norma absurda porque siempre se hizo así.",1],
+ [10,"Las expectativas cambian","Ver a una mujer en el poder cambió prejuicios en las aldeas.","Después de ver a una mujer pradhan en su pueblo, los vecinos pensaron que su hija también podría serlo.","Cuando ves a alguien como tú lograrlo, tu techo se mueve.",1]
+];
+
+var CHAIN=[
+ [1,"Piénsalo bien","Se deja el debate grande y se pasa a probar problemas concretos con experimentos al azar."],
+ [2,"Hambre","El problema es la calidad de la dieta y la salud de los niños, no solo las calorías."],
+ [3,"Salud","Lo barato se usa poco por el sesgo del presente y la poca información; incentivos y opciones por defecto ayudan."],
+ [4,"Educación","Ir a la escuela no basta: hay que enseñar lo básico a cada niño, y las expectativas importan."],
+ [5,"Familia","Los hijos son un seguro de vejez; la protección social baja la natalidad."],
+ [6,"Riesgo","Sin seguros, la vida de los pobres es una apuesta; el Estado puede ayudar a que el mercado exista."],
+ [7,"Crédito","El microcrédito ayuda, pero no es un trampolín hacia la empresa mediana."],
+ [8,"Ahorro","Ahorrar es difícil por el autocontrol y la falta de esperanza; un buen diseño lo facilita."],
+ [9,"Empleo","El buen empleo estable, no el negocio por necesidad, es lo que cambia vidas."],
+ [10,"Política","Las políticas fallan por diseño y ejecución, y se corrigen informando, vigilando y rindiendo cuentas."]
+];
+
+var TABLE=[
+ [1,"Piénsalo bien","Debates abstractos sin evidencia","Falta de datos fiables","Ensayos aleatorios (ECA)"],
+ [2,"Hambre","Mala nutrición infantil","Falta de micronutrientes, no de calorías","Alimentos enriquecidos y desparasitación"],
+ [3,"Salud","Poco uso de lo barato","Información incompleta y sesgo del presente","Incentivos, opciones por defecto, gratuidad"],
+ [4,"Educación","Niños que no aprenden","Currículo para élites y bajas expectativas","Refuerzo básico, ritmo propio, computadoras"],
+ [5,"Familia","Familias muy numerosas","Los hijos son el seguro de vejez","Pensiones, seguros y ahorro"],
+ [6,"Riesgo","Vulnerabilidad ante cosechas y enfermedad","El mercado de seguros no funciona","Subvención de primas"],
+ [7,"Crédito","Falta de crédito","Costes altos de prestar poco","Microcrédito más financiación a la empresa mediana"],
+ [8,"Ahorro","Poco ahorro","Autocontrol, gastos urgentes y metas lejanas","Vales tras la cosecha y cuentas fáciles de usar"],
+ [9,"Empleo","Falta de buenos empleos","Falta de crédito a empresas medianas","Empleo estable, avales públicos"],
+ [10,"Política","Fondos que no llegan","Ignorancia, ideología e inercia","Información, vigilancia, auditorías"]
+];
+
+var LESSONS=[
+ ["Los pobres a menudo carecen de información clave.","Una campaña funciona si dice algo nuevo, es sencilla y viene de una fuente creíble."],
+ ["Sobre los pobres recae demasiada responsabilidad.","Las opciones por defecto y los pequeños empujones les quitan carga."],
+ ["Faltan mercados o son desfavorables para los pobres.","A veces el Estado debe apoyar el mercado o dar el servicio gratis."],
+ ["Los países pobres no están condenados al fracaso.","Muchos fallos vienen de las tres íes: ignorancia, ideología e inercia."],
+ ["Las expectativas se convierten en profecías autocumplidas.","Cambiarlas es difícil, pero posible, y el éxito se retroalimenta."]
+];
+
+var QUIZ=[
+ ["¿Qué indica una curva en forma de S en el libro?",["Que hay una trampa de la pobreza","Que no hay trampa de la pobreza","Que todos crecen al mismo ritmo","Que la ayuda siempre funciona"],0,"En la curva en S, los más pobres crecen menos que quienes tienen un poco más, y por eso quedan atrapados."],
+ ["¿Qué hace un ensayo controlado aleatorizado?",["Pregunta a expertos qué piensan","Asigna al azar quién recibe el programa y compara los grupos","Compara países ricos con países pobres","Recoge casos de éxito"],1,"El azar hace comparables los grupos, así que la diferencia posterior es el efecto del programa."],
+ ["¿Qué pasó con la demanda de mosquiteros al precio de PSI (unos 0,75 dólares PPC)?",["Aumentó mucho","No cambió","Cayó casi a cero","Solo la compraron los más ricos"],2,"Casi todos se llevaban mosquiteros gratis, pero con precio la demanda se desplomó."],
+ ["¿Qué incentivo multiplicó por siete la vacunación completa en Udaipur?",["Una multa a los padres","Dinero en efectivo","Un kilo de dal por vacuna y platos de acero al completar","Una campaña en la radio"],2,"Un incentivo pequeño llevó la vacunación completa hasta el 38 % y bajó el coste por vacuna."],
+ ["¿Por qué los libros de texto no mejoraron las notas medias en Kenia?",["Eran muy caros","Estaban en inglés, tercera lengua de los niños","Los maestros no querían usarlos","Se perdieron"],1,"Solo mejoraron los mejores alumnos; para la mayoría el libro era demasiado difícil."],
+ ["¿Por qué Pak Sudarno quería tantos hijos?",["Por falta de anticonceptivos","Por tradición religiosa","Como seguro para su vejez","Para trabajar el campo"],2,"El libro lo ve como una decisión económica: tener hijos asegura que alguien lo cuide."],
+ ["¿Qué logró el programa SAFI con el fertilizante?",["Bajó su precio a la mitad","Vendió vales tras la cosecha y subió el uso más de un 50 %","Regaló fertilizante gratis","Enseñó a usar menos"],1,"Cuando hay dinero tras la cosecha, comprar por adelantado ayuda a que lo ahorrado no se gaste."],
+ ["¿Qué mostró el estudio del microcrédito en Hyderabad?",["Un cambio radical en las mujeres","Que había que cancelarlo","Un efecto modesto: más negocios, sin revolución","Que subió mucho el gasto en educación"],2,"Hubo un 5-7 % más de familias con negocio nuevo, pero no cambios claros en poder femenino, educación o salud."],
+ ["¿Qué proporción de los fondos asignados a las escuelas llegaba en Uganda?",["El 13 %","El 50 %","El 87 %","El 100 %"],0,"Más de la mitad de los colegios no recibió nada; luego una campaña de prensa mejoró la situación."],
+ ["¿Cuáles son las «tres íes» del fracaso de muchas políticas?",["Inversión, impuestos e inflación","Ignorancia, ideología e inercia","Información, iniciativa e innovación","Incentivos, instituciones e ingresos"],1,"Los autores creen que no es una conspiración, sino fallos evitables de diseño y de hábito."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver los 10 capítulos</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Capítulo '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Capítulo '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Caso del libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Capítulo</th><th>Problema</th><th>Qué lo frena</th><th>Qué funcionó o se propone</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · capítulo '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Capítulo '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a los capítulos y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
