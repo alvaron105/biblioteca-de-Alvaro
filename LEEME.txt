@@ -7,7 +7,6 @@ EL LIBRERO DE ALVARO - cómo ponerlo en internet
 Estructura:
   index.html            -> portada con la estantería de libros
   notas/index.html      -> rutas de lectura y apuntes
-  sobre-mi/index.html   -> presentación personal
   filosofia/index.html  -> guía de "El libro de la filosofía"
   psicologia/index.html -> guía visual de "El libro de la psicología"
 
