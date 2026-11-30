@@ -12,6 +12,7 @@ Estructura:
   pobreza/index.html    -> guía de "Repensar la pobreza"
   ciencia/index.html    -> guía de "Historia de las ideas científicas" (Moledo y Olszevicki)
   historia/index.html   -> guía de "El libro de la historia" (DK)
+  sisifo/index.html     -> guía de "El mito de Sísifo" (Camus)
 
 Para añadir un libro nuevo: crea una carpeta (por ejemplo "economia") con su index.html
 y agrega una tarjeta <a class="book" ...> en la portada.

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de El mito de Sísifo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de psicología. Nueve secciones, cada una con su color; tarjetas con idea, pasaje del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de El mito de Sísifo</h1>
+    <p class="lede">El ensayo de Albert Camus (1942) en nueve secciones, explicadas con una pregunta, una idea por tema, el pasaje del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una sección en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, el pasaje y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Si la vida no tiene un sentido dado, ¿hay que dejar de vivirla? Camus responde que no.</div>
+    <div><b>El método</b>Razonar con lógica y sin trampas, y rechazar los «saltos» que ocultan la contradicción.</div>
+    <div><b>La respuesta</b>Rebelión, libertad y pasión: vivir con lucidez, sin esperanza, y aun así imaginar a Sísifo dichoso.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones del libro"></nav>
+  <p class="tlnote">Las secciones 1 a 4 son la Parte I, «Un razonamiento absurdo». La 5 es «El hombre absurdo»; la 6 y la 7, «La creación absurda»; la 8, «El mito de Sísifo»; la 9, el apéndice sobre Kafka.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: salto, libertad, Kafka)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las secciones</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada parte, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>El mito de Sísifo</i> (Albert Camus; Alianza Editorial, trad. Luis Echávarri). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas ligados a libertad, norma, culpa o procesos.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Lo absurdo y el suicidio",s:"La pregunta que abre el libro",g:"Parte I · Un razonamiento absurdo",c:"var(--p1)",
+  q:"Si la vida no tiene un sentido dado, ¿hay que dejar de vivirla?",
+  r:"Camus propone que el único problema filosófico serio es el suicidio, y que hay que responderlo con lógica hasta el final, sin consuelos.",
+  f:[["Pregunta","¿Obliga lo absurdo a morir?"],["Método","Razonar con honestidad: lo que se cree verdadero debe gobernar la conducta."],["Para recordar","Negar el sentido no es lo mismo que negar el valor de vivir."]]},
+ {id:2,t:"Los muros absurdos",s:"Cómo aparece lo absurdo",g:"Parte I · Un razonamiento absurdo",c:"var(--p2)",
+  q:"¿Cómo se siente y qué es exactamente lo absurdo?",
+  r:"Aparece en la rutina que se rompe, en el tiempo, en la extrañeza del mundo y de los demás, y en la muerte. Nace del choque entre nuestro deseo de claridad y un mundo que calla.",
+  f:[["Pregunta","¿Dónde está lo absurdo: en el mundo o en nosotros?"],["Método","Enumerar sensaciones y luego pasar al plano de la inteligencia."],["Para recordar","Lo absurdo es una relación entre dos términos, no una cosa."]]},
+ {id:3,t:"El suicidio filosófico",s:"Los saltos de los demás pensadores",g:"Parte I · Un razonamiento absurdo",c:"var(--p3)",
+  q:"¿Qué hacen otros filósofos cuando llegan al mismo desierto?",
+  r:"Kierkegaard, Chestov, Husserl, Jaspers y Heidegger describen bien la crisis, pero dan un salto hacia Dios o hacia lo eterno. Camus lo llama suicidio filosófico.",
+  f:[["Pregunta","¿Se puede describir lo absurdo y luego huir de él?"],["Método","Examinar a cada autor y ver dónde abandona la tensión."],["Para recordar","Saltar es suprimir uno de los dos términos de la contradicción."]]},
+ {id:4,t:"La libertad absurda",s:"Rebelión, libertad y pasión",g:"Parte I · Un razonamiento absurdo",c:"var(--p4)",
+  q:"Si no hay salto ni suicidio, ¿qué queda?",
+  r:"Queda mantener la conciencia: rebelarse sin resignarse, ser libre en la acción sin ilusiones metafísicas y vivir lo más posible.",
+  f:[["Pregunta","¿Se puede vivir sin apelación, sin esperanza?"],["Método","Sacar tres consecuencias: rebelión, libertad y pasión."],["Para recordar","No se trata de vivir mejor, sino de vivir más y con lucidez."]]},
+ {id:5,t:"El hombre absurdo",s:"Don Juan, el actor y el conquistador",g:"Parte II · Las figuras de lo absurdo",c:"var(--p5)",
+  q:"¿Cómo vive alguien que no espera nada de la eternidad?",
+  r:"Camus dibuja tres figuras: el seductor, el comediante y el conquistador. No son modelos morales, sino estilos de vida sin esperanza.",
+  f:[["Pregunta","¿Qué significa vivir con intensidad sin consuelo?"],["Método","Ilustrar con figuras en vez de dar reglas."],["Para recordar","Lo único que se exige es no ocultar nada."]]},
+ {id:6,t:"La creación absurda",s:"Filosofía y novela",g:"Parte III · La creación absurda",c:"var(--p6)",
+  q:"¿Qué papel tiene el arte en un mundo sin sentido dado?",
+  r:"Crear es vivir dos veces y mantener la conciencia. Camus rechaza la novela de tesis y defiende la obra que da imagen concreta a un pensamiento lúcido.",
+  f:[["Pregunta","¿Para qué crear si todo perece?"],["Método","Describir la actitud del creador absurdo."],["Para recordar","Crear «para nada» es una disciplina y una rebelión."]]},
+ {id:7,t:"Kirilov y la creación sin mañana",s:"Dostoievski, Kirilov y la respuesta de la fe",g:"Parte III · La creación absurda",c:"var(--p7)",
+  q:"¿Qué muestra el caso del suicida lógico de Dostoievski?",
+  r:"Kirilov lleva la lógica absurda hasta la muerte, pero su autor termina respondiendo con la inmortalidad. Plantea el problema sin ser una obra absurda.",
+  f:[["Pregunta","¿Puede un creador sostener hasta el final la tensión absurda?"],["Método","Analizar personajes de Los poseídos y Los hermanos Karamázov."],["Para recordar","Dostoievski elige contra sus personajes."]]},
+ {id:8,t:"El mito de Sísifo",s:"La roca y la conciencia",g:"Parte IV · El mito",c:"var(--p8)",
+  q:"¿Puede ser feliz alguien condenado a un esfuerzo inútil?",
+  r:"Sísifo es el héroe absurdo: lúcido, rebelde y apasionado por la vida. Su victoria es la conciencia, y por eso hay que imaginarlo dichoso.",
+  f:[["Pregunta","¿Qué hace trágico y qué hace feliz al destino de Sísifo?"],["Método","Releer el mito centrándose en el descenso."],["Para recordar","La conciencia convierte el castigo en destino propio."]]},
+ {id:9,t:"Esperanza y absurdo en Kafka",s:"Apéndice: la puerta que se abre",g:"Apéndice",c:"var(--p9)",
+  q:"¿Es absurda la obra de Kafka?",
+  r:"Kafka plantea lo absurdo de forma admirable, pero según Camus termina dejando entrar la esperanza. Por eso es universal, aunque no del todo absurdo.",
+  f:[["Pregunta","¿Dónde se detiene Kafka en el camino absurdo?"],["Método","Leer El proceso y El castillo como símbolos."],["Para recordar","Una obra puede mostrar lo absurdo y aun así consolar."]]}
+];
+
+/* [parte, tema, idea, caso del libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"El único problema serio","Juzgar si la vida vale la pena es la pregunta fundamental; las demás vienen después.","Galileo abjuró de su verdad científica con facilidad porque no valía la hoguera, pero muchas personas mueren porque creen que la vida no vale la pena.","Discutir si el Sol gira alrededor de la Tierra no cambia cómo vives mañana; decidir para qué sigues adelante, sí.",0],
+ [1,"Un asunto del corazón individual","El suicidio no es solo un fenómeno social: se prepara en el silencio de cada persona.","Camus busca la relación entre el pensamiento individual y el acto. Dice que comenzar a pensar es comenzar a estar «minado».","A veces una frase indiferente de un amigo pesa más que una gran causa.",0],
+ [1,"La costumbre de vivir","Vivimos por costumbre antes que por reflexión, y el cuerpo conserva una ventaja sobre el pensamiento.","El hombre adquiere el hábito de vivir antes que el de pensar, y por eso el cuerpo retrocede ante el aniquilamiento.","Hacer la misma rutina cada día sin preguntarte por qué.",0],
+ [1,"Sentido y valor no son lo mismo","Negar que la vida tenga sentido no obliga a decir que no vale la pena vivirla.","Camus señala que quienes dicen que no al suicidio suelen actuar como si dijeran que sí, y que muchos suicidas parecen seguros del sentido de la vida.","Puedes no saber para qué existes y aun así disfrutar una tarde de sol.",0],
+ [1,"La esperanza como evasión","La esperanza de otra vida o de una gran idea es la evasión mortal, porque traiciona la vida presente.","Camus la describe como esperanza de otra vida que hay que «merecer» o de vivir para una idea que supera la vida.","Posponer vivir hasta «cuando tenga una posición».",0],
+ [1,"Lógica hasta el final","Para un hombre que no hace trampas, lo que cree verdadero debe regir su acción.","Camus pide ser lógico hasta el final y no quedarse en las respuestas fáciles de «sí» o «no».","Quien dice que la vida no tiene sentido pero actúa como si lo tuviera, vive en contradicción.",0],
+
+ [2,"Cuando surge el por qué","Un día la rutina maquinal se rompe y comienza la conciencia.","Camus describe la cadena de levantarse, tranvía, oficina, comida, tranvía, cena y sueño, hasta que surge el «por qué» con una lasitud teñida de asombro.","Un lunes cualquiera te preguntas de repente para qué haces todo esto.",0],
+ [2,"El tiempo como enemigo","Vivimos del mañana, pero el mañana nos acerca a la muerte.","Llega un día en que el hombre comprueba que tiene treinta años, se sitúa en una curva y reconoce en el tiempo a su peor enemigo.","El cumpleaños que ya no te ilusiona, sino que te hace contar.",0],
+ [2,"El mundo espeso","La naturaleza puede volverse extraña, inhumana e inasible.","Una piedra se vuelve irreductible y esas colinas, el cielo y los árboles pierden el sentido ilusorio con que los vestíamos.","Repetir una palabra tantas veces que deja de sonar a nada.",0],
+ [2,"Los otros y el espejo","Los gestos de los demás, y los propios, pueden volverse mecánicos y extraños.","Un hombre habla por teléfono tras un tabique de vidrio: no se le oye, se ve su mímica sin sentido. También el extraño que aparece en el espejo.","Ver una foto tuya y no reconocerte del todo.",0],
+ [2,"La muerte como evidencia","No hay experiencia de la propia muerte, pero su evidencia quita fundamento previo a cualquier esfuerzo.","Camus habla de las «sangrientas matemáticas» que ordenan nuestra condición, y de que todo el mundo vive como si nadie lo supiese.","Planear a largo plazo sabiendo que no hay garantía.",0],
+ [2,"Razón y nostalgia de unidad","Comprender es unificar, pero el mundo no se deja unificar.","La ciencia termina en hipótesis y metáforas: del átomo al sistema planetario de electrones, y Camus siente que ha ido a parar a la poesía.","Un mapa que se hace cada vez más detallado y nunca coincide con el terreno.",0],
+ [2,"Los tres personajes del drama","Lo absurdo depende tanto del hombre como del mundo: nace de su confrontación.","Lo irracional, la nostalgia humana y lo absurdo que surge del choque son los tres personajes del drama.","Preguntarle a un oráculo que siempre calla.",0],
+
+ [3,"Kierkegaard y Chestov","Describen la crisis, pero salen de ella con un salto hacia Dios.","Kierkegaard vive lo absurdo, pero termina suprimiendo la nostalgia de claridad. Chestov muestra las contradicciones del racionalismo.","Reconocer la pared y luego pintar una puerta en ella.",0],
+ [3,"Husserl y las esencias","Niega el poder de la razón pero reintroduce lo eterno con las esencias.","Para Husserl, que todo sea privilegiado significa que todo tiene su esencia. Camus ve en eso un salto abstracto hacia una Razón eterna.","Decir que todo es relativo y luego declarar eterna una ley.",0],
+ [3,"Heidegger y Jaspers","Ven la angustia y la finitud, pero buscan una salida trascendente.","Heidegger toma la angustia como clima del hombre lúcido. Jaspers busca el hilo de Ariadna hacia los secretos divinos.","Describir muy bien una enfermedad y recetar un milagro.",0],
+ [3,"El salto como trampa","Saltar es eludir: suprime uno de los dos términos de la contradicción.","Camus dice que el peligro no está en el salto, sino en el instante sutil que lo precede; la honestidad es mantenerse en ese borde.","Cerrar un debate difícil con «es cuestión de fe».",0],
+ [3,"Fiel a la evidencia","El hombre absurdo no quiere predicación ni consuelo; quiere vivir con los desgarramientos.","No le interesa el suicidio filosófico, sino el suicidio a secas, para conocer su lógica y su honestidad.","Preferir un diagnóstico duro a una tranquilidad falsa.",0],
+
+ [4,"La rebelión consciente","Vivir es hacer que viva lo absurdo, mirándolo de frente; no es resignación.","El modelo es el condenado a muerte que, al borde de su caída, aún divisa un cordón de zapato a algunos metros. Lo contrario del suicida.","Seguir pensando con claridad aunque el resultado no te guste.",0],
+ [4,"El suicidio no es la salida","El suicidio no es el resultado lógico de lo absurdo, sino su contrario, porque resuelve la tensión.","Camus lo describe como consentimiento: el hombre se precipita en su único y terrible porvenir.","Rendirte en una discusión no la resuelve, solo la termina.",0],
+ [4,"Libertad sin metafísica","No importa saber si el hombre es libre en sí; sí su libertad concreta de pensar y actuar.","Camus dice que la libertad dada por un ser superior no tiene sentido para él, y que ante Dios surge el problema del mal.","Importa más qué puedes hacer hoy que si todo está escrito.",1],
+ [4,"Sin mañana, más disponibles","La falta de porvenir garantizado libera: se pierden las ilusiones de libertad ligadas a metas.","El hombre cotidiano vive con finalidades y se convierte en esclavo de su propia libertad. Después de lo absurdo, dice Camus, ya no hay mañana.","Soltar el plan rígido de tu vida y ver qué cambia.",1],
+ [4,"La divina disponibilidad","La muerte y lo absurdo son principios de la única libertad razonable.","Camus compara la libertad con la del esclavo antiguo que no se siente responsable, y con la del condenado al que una madrugada se le abren las puertas de la prisión.","La ligereza de quien ya no tiene nada que demostrar.",1],
+ [4,"Vivir más, no mejor","Lo que cuenta no es vivir lo mejor posible, sino lo más posible.","La cantidad de experiencias reemplaza a la calidad. Los griegos tenían la moral de sus ocios, como nosotros la de nuestras jornadas de ocho horas.","Elegir más vivencias distintas antes que perfeccionar una sola.",0],
+
+ [5,"Don Juan: el amor sin eternidad","Ama con entrega total cada vez, sin buscar un amor absoluto.","Camus cuenta que Don Juan no se pregunta si por fin lo encontró: dice que no, que es una vez más. Su «castigo» legendario es una invención.","Disfrutar cada encuentro sin pedirle que dure para siempre.",0],
+ [5,"El final de Don Juan","La estatua del Comendador simboliza las potencias que él negó; el convento sería su final lógico.","Camus cree que Don Juan esperó al Comendador y este no llegó, y que debió sentir la amargura de quienes han tenido razón.","Tener razón y que nadie te lo reconozca.",0],
+ [5,"El actor y la gloria efímera","El actor vive muchas vidas en pocas horas y elige la gloria más perecedera, pero la menos engañosa.","Un actor tiene tres horas para ser Yago o Alcestes. Adriana Lecouvreur se negó a renunciar a su arte antes de morir, y la Iglesia condenaba a los comediantes.","Dar todo en una función que nadie recordará.",0],
+ [5,"Parecer y ser","No hay frontera nítida entre lo que un hombre quiere ser y lo que es.","El actor lleva consigo a sus personajes, y a veces repite el gesto de Hamlet al tomar su vaso.","Ponerte el traje de trabajo y empezar a sentirte parte del oficio.",0],
+ [5,"El conquistador","Elige la historia y la acción, sabiendo que no hay victoria definitiva.","Camus ve la grandeza del conquistador en la protesta y en el sacrificio sin porvenir, solidario con el individuo humillado.","Luchar por una causa sabiendo que quizá no ganes.",1],
+ [5,"Las pantallas","El salto, la idea y las ilusiones de lo cotidiano son pantallas que ocultan lo absurdo.","En los museos italianos hay pequeñas pantallas pintadas que el sacerdote mantenía ante los condenados para ocultarles el cadalso.","Una distracción más para no mirar de frente lo que duele.",0],
+ [5,"Diseños, no moralejas","Las figuras absurdas no son modelos morales: solo basta con saber y no ocultar nada.","Camus dice que también podrían encarnar lo absurdo el casto, el funcionario o el presidente de la república.","Lo importante es la lucidez, no la profesión.",0],
+
+ [6,"El creador, el más absurdo","Crear es vivir dos veces y la mejor manera de sostener la propia conciencia.","Camus menciona la búsqueda de Proust, con su colección de flores, de tapices y de angustias.","Escribir un diario para ver qué piensas de verdad.",0],
+ [6,"Crear para nada","Trabajar sabiendo que la obra perecerá es la sabiduría difícil del pensamiento absurdo.","Camus habla de esculpir en arcilla sabiendo que la obra se destruirá y que eso no importa más que construir para los siglos.","Cocinar con esmero aunque se coma en diez minutos.",0],
+ [6,"Contra la novela de tesis","Las ideas puestas en marcha para probar algo son lo contrario del pensamiento.","Camus llama a esos creadores «filósofos vergonzantes» y prefiere pensadores lúcidos que dan imagen concreta a un pensamiento limitado.","Un cuento con moraleja subrayada aburre más que uno que te deja pensando.",0],
+ [6,"La obra como conjunto","Cada obra completa, corrige o contradice a las demás; solo la muerte del creador la cierra.","Camus distingue creadores que desarrollan un mismo pensamiento y otros que proceden por yuxtaposición.","Un libro tuyo viejo que ahora corregirías.",0],
+ [6,"Diversidad y disciplina","El pensamiento que renuncia a la unidad exalta la diversidad, que es el lugar del arte.","Crear es una escuela de paciencia y lucidez, y exige un esfuerzo cotidiano. Nietzsche: tenemos el arte para no morir de la verdad.","Practicar cada día un oficio sin ver el resultado final.",0],
+ [6,"Liberarse también de la obra","El último paso es admitir que la obra puede no existir.","Camus dice que ese desprendimiento da más facilidad para realizarla.","Trabajar sin necesitar el aplauso.",0],
+
+ [7,"Si Dios no existe, soy dios","Para Kirilov, ser dios es ser independiente y asumir todas las consecuencias de esa libertad.","Kirilov hace gimnasia cada mañana, se alegra con la dicha de Chatov y quiere dejar un papel con una figura que saque la lengua.","Asumir toda la responsabilidad de tus decisiones, sin excusas externas.",1],
+ [7,"Un suicidio pedagógico","Kirilov se mata para mostrar a los demás el camino de la libertad.","Camus lo describe como un hombre-dios sin consuelo, empapado de melancolía evangélica, que dice «todo está bien» antes de morir.","Dar un ejemplo extremo para despertar al resto.",0],
+ [7,"Todo está permitido","Stavroguin e Iván Karamázov viven en la práctica las verdades absurdas.","Stavroguin se vuelve zar en la indiferencia («no he podido detestar nada»). Iván Karamázov sostiene que todo está permitido.","Si nada tiene sentido, ¿por qué iba a importar la norma?",1],
+ [7,"La respuesta de Dostoievski","Al final, el creador elige contra sus personajes y responde con la fe.","Aliocha dice a unos niños que volverán a verse. Camus ve ahí un salto conmovedor, pero un salto.","Despedirte de alguien diciendo «nos volveremos a ver».",0],
+ [7,"Cristiano y absurdo","Lo que contradice a lo absurdo no es ser cristiano, sino anunciar la vida futura.","Camus aclara que se puede ser cristiano y absurdo, y que hay cristianos que no creen en la vida futura.","Creer sin necesitar la promesa de un premio.",0],
+
+ [8,"El castigo de Sísifo","Los dioses lo condenan a subir una roca que vuelve a caer: el trabajo inútil y sin esperanza.","Subir la roca por una pendiente cien veces recorrida, con el rostro crispado y las manos llenas de tierra.","Hacer tareas repetitivas que nunca terminan.",0],
+ [8,"Por qué lo castigaron","Sísifo es héroe absurdo por sus pasiones y por su desprecio de los dioses y de la muerte.","Reveló un secreto de los dioses a cambio de agua para Corinto, encadenó a la Muerte, y al volver a la tierra no quiso regresar al infierno.","Elegir el agua, el sol y el mar antes que el cielo.",0],
+ [8,"La hora de la conciencia","El descenso es el momento clave: Sísifo es superior a su destino porque lo sabe.","Camus se interesa por la pausa en que Sísifo baja a buscar su roca, y dice que en ese instante es más fuerte que ella.","Los minutos en que comprendes lo que haces, aunque no lo puedas cambiar.",0],
+ [8,"Trágico porque es consciente","Si lo sostuviera la esperanza, no sería trágico.","Camus lo compara con el obrero actual: su destino es igual de absurdo, pero solo es trágico cuando se hace consciente.","El empleado que un día entiende que trabaja para pagar el tiempo que no vive.",0],
+ [8,"Edipo y el «todo está bien»","Al reconocer su destino, Edipo declara que todo está bien: fórmula de la victoria absurda.","Camus la compara con el Kirilov de Dostoievski y con la sabiduría antigua y el heroísmo moderno.","Aceptar sin resignarte.",0],
+ [8,"El destino le pertenece","La roca es su cosa: ya no hay dios que imponga el destino, y pasa a ser un asunto humano.","Camus dice que cada grano de la piedra forma por sí solo un mundo, y que el esfuerzo basta para llenar un corazón humano.","Hacer algo difícil porque quieres, no porque te lo imponen.",0],
+ [8,"Felicidad y absurdo","La felicidad y lo absurdo son hijos de la misma tierra y son inseparables.","Camus añade que la sensación de absurdo también puede nacer de la dicha.","Sentir de pronto que todo es hermoso y a la vez pasajero.",0],
+ [8,"Imaginar a Sísifo dichoso","La conciencia convierte el castigo en victoria y no hay destino que no se venza con el desprecio.","Es la conclusión del ensayo.","Reír de lo que no puedes cambiar.",0],
+
+ [9,"Leer a Kafka dos veces","Su arte obliga a releer; un símbolo supera a quien lo emplea.","Camus pide leer con espíritu no prevenido, sin buscar las corrientes secretas.","Ver otra vez una película y entender el final.",0],
+ [9,"El proceso","José K. es acusado sin saber de qué; se defiende sin saber por qué y es ejecutado.","Antes de morir dice solamente «como un perro». Lo natural del relato es lo que lo vuelve inquietante.","Un trámite al que te citan sin explicarte el motivo.",1],
+ [9,"Lo natural y lo extraordinario","Cuanto más extraordinarias son las aventuras, más natural es el tono del relato.","Camus señala que en Kafka es el personaje quien encuentra natural lo que le sucede.","Una pesadilla en la que nada sorprende.",0],
+ [9,"El castillo","El agrimensor K. busca ser aceptado; aquí la esperanza empieza a entrar.","Camus ve en la obra de Kafka el paso de la sensatez desesperada a la obcecación voluntaria, y de El proceso a El castillo una apertura hacia lo divino.","Insistir en que alguien te reconozca aunque no te escuche.",0],
+ [9,"Culpa difícil de probar","En La colonia penitenciaria la culpa del hombre nunca es dudosa; en El castillo es difícil de probar.","Camus lo muestra en una nota al pie como señal de los dos polos de Kafka.","Una acusación que se da por cierta sin pruebas contra otra que se debe demostrar.",1],
+ [9,"Universal, pero no absurda","Una obra verdaderamente absurda no sería universal; Kafka lo es porque tiene inspiración religiosa.","Camus no busca lo universal, sino lo verdadero, y dice que ambos pueden no coincidir.","Un consuelo que sirve a todos puede no ser verdadero.",0],
+ [9,"Los topos que esperan","El veredicto de Kafka absolvería a este mundo horrible, donde hasta los topos esperan.","Camus lo dice al cerrar el apéndice.","Esperar contra toda evidencia.",0]
+];
+
+var CHAIN=[
+ [1,"Pregunta","El único problema serio es si la vida vale la pena; hay que responderlo con lógica hasta el final."],
+ [2,"Experiencia","Lo absurdo aparece en la rutina, el tiempo, el mundo extraño, los otros y la muerte, y nace del choque entre deseo de claridad y silencio del mundo."],
+ [3,"Críticas","Otros pensadores ven lo absurdo, pero dan un salto que lo suprime."],
+ [4,"Consecuencias","Rebelión, libertad y pasión: vivir lo más posible, con lucidez."],
+ [5,"Figuras","Don Juan, el actor y el conquistador viven sin esperanza, sin lecciones morales."],
+ [6,"Arte","Crear sin mañana es una disciplina y una rebelión."],
+ [7,"Prueba literaria","Kirilov lleva la lógica hasta la muerte, pero Dostoievski responde con la fe."],
+ [8,"Mito","Sísifo, consciente de su roca, es superior a su destino y debe imaginarse dichoso."],
+ [9,"Contraejemplo","Kafka muestra lo absurdo, pero deja entrar la esperanza."]
+];
+
+var TABLE=[
+ [1,"Absurdo y suicidio","¿Debe uno morir si la vida no tiene sentido?","La costumbre y la esperanza","Razonar con lógica y sin trampas"],
+ [2,"Muros absurdos","Rutina, tiempo y muerte","Mundo que no responde","Mantener la conciencia"],
+ [3,"Suicidio filosófico","Saltos de otros pensadores","Nostalgia de consuelo","Quedarse en el borde del salto"],
+ [4,"Libertad absurda","Falta de esperanza","Ilusiones de metas y de libertad metafísica","Rebelión, libertad y pasión"],
+ [5,"Hombre absurdo","¿Cómo vivir sin eternidad?","Pantallas que ocultan la muerte","Don Juan, actor y conquistador"],
+ [6,"Creación absurda","¿Para qué crear?","Novela de tesis","Crear sin mañana y con diversidad"],
+ [7,"Kirilov","Suicidio lógico","Respuesta de la fe","Plantear sin resolver"],
+ [8,"Sísifo","Trabajo inútil","Tristeza y esperanza","Alegría lúcida"],
+ [9,"Kafka","Mundo opaco","Esperanza que se cuela","Mirar de frente"]
+];
+
+var LESSONS=[
+ ["Lo absurdo es una relación, no una cosa.","Nace del choque entre el deseo humano de sentido y el silencio del mundo."],
+ ["Hay tres salidas posibles: el suicidio, el salto y la rebelión.","Camus rechaza las dos primeras y elige la tercera."],
+ ["Libertad sin metafísica.","Sin mañana garantizado queda una libertad real de acción y pensamiento."],
+ ["Vivir con lucidez.","No se trata de vivir mejor, sino de vivir más y sin engaños."],
+ ["Hay que imaginar a Sísifo dichoso.","La conciencia convierte el castigo en destino propio."]
+];
+
+var QUIZ=[
+ ["Según Camus, ¿cuál es el único problema filosófico realmente serio?",["La existencia de Dios","El suicidio","La libertad de la voluntad","El origen del universo"],1,"Juzgar si la vida vale la pena de ser vivida es responder a la pregunta fundamental."],
+ ["¿Cómo nace lo absurdo?",["Solo del mundo caótico","Solo del hombre irracional","Del choque entre el deseo humano de sentido y el silencio del mundo","De la ciencia moderna"],2,"Lo absurdo depende tanto del hombre como del mundo; es su único lazo."],
+ ["¿Qué critica Camus a Kierkegaard y a Husserl?",["Que no vieron lo absurdo","Que dieron un salto que suprime la tensión","Que escribían mal","Que eran ateos"],1,"El salto, a Dios o a esencias eternas, es el suicidio filosófico."],
+ ["¿Cuál es la regla de vida del hombre absurdo?",["Vivir lo mejor posible","Vivir lo más posible","Vivir según la moral común","Vivir esperando la eternidad"],1,"La cantidad de experiencias reemplaza a la calidad."],
+ ["¿Quién es lo contrario del suicida, según Camus?",["El creyente","El revolucionario","El condenado a muerte","El filósofo"],2,"El condenado sigue mirando hasta el último instante: conciencia y rechazo de la muerte."],
+ ["¿Cómo responde Don Juan a la pregunta de si por fin ha encontrado el amor?",["Sí, esta vez sí","No, es una vez más","No lo sé","Prefiere no responder"],1,"Ama con entrega total cada vez, sin buscar un amor absoluto."],
+ ["¿Por qué Kirilov no encarna del todo lo absurdo?",["Porque era religioso","Porque su salida y la respuesta de Dostoievski cierran la tensión","Porque no existe","Porque no era lógico"],1,"Plantea el problema, pero el autor termina con la inmortalidad."],
+ ["¿Qué momento del mito le interesa a Camus?",["Cuando sube la roca","Cuando es castigado","Cuando baja a buscar la roca","Cuando se rebela contra Zeus"],2,"El descenso es «la hora de la conciencia»."],
+ ["¿Por qué lo trágico de Sísifo es su conciencia?",["Porque se lamenta","Porque si lo sostuviera la esperanza no sería trágico","Porque es un dios","Porque se cansa"],1,"La clarividencia que constituye su tormento consuma su victoria."],
+ ["¿Qué reprocha Camus a Kafka?",["Que no vio lo absurdo","Que dejó entrar la esperanza","Que escribía en alemán","Que era demasiado optimista en El proceso"],1,"Por eso su obra es universal, pero no plenamente absurda."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las 9 secciones</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Pasaje del libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Sección</th><th>Qué plantea</th><th>Qué obstáculo hay</th><th>Qué propone Camus</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las secciones y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
