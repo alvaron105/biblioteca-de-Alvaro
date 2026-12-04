@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Mujeres filósofas en la historia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que las demás guías. Nueve secciones (épocas), cada una con su color; tarjetas con idea, dato del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Mujeres filósofas en la historia</h1>
+    <p class="lede">El libro de Ingeborg Gleichauf en nueve secciones, de la Antigüedad al siglo XXI: 44 pensadoras explicadas con su idea central, un dato del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una época en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, el dato y el ejemplo de cada pensadora.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Las historias de la filosofía hablan casi solo de hombres. ¿Es que las mujeres no filosofaron?</div>
+    <div><b>El método</b>Recorrer la historia por épocas: biografía, contexto, ideas y un fragmento de cada pensadora.</div>
+    <div><b>La respuesta</b>Filosofaron siempre y en el centro de los debates de su tiempo; las borraron la falta de acceso a la educación, la pérdida de sus textos y el prejuicio.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones del libro"></nav>
+  <p class="tlnote">Las secciones 1 a 8 siguen los capítulos I a VIII del libro. La 9 reúne la introducción y el capítulo final, «Una mirada al futuro».</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar pensadora o palabra (por ejemplo: Arendt, empatía, voto)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las épocas</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada época, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el nombre, intenta recordar su idea central y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 12 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>Mujeres filósofas en la historia. Desde la Antigüedad hasta el siglo XXI</i> (Ingeborg Gleichauf; Icaria, 2010, trad. Kàtia Pago Cabanes). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas ligados a derechos, ley, justicia, pena, responsabilidad o procesos.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Antigüedad",s:"Altamente veneradas y ridiculizadas",g:"Capítulo I · Grecia y Alejandría",c:"var(--p1)",
+  q:"¿Filosofaron las mujeres desde el principio de la filosofía?",
+  r:"Sí. Desde el círculo de Pitágoras hasta la Alejandría de Hipatia, se plantearon las mismas preguntas que sus colegas: la esencia de las cosas, el bien y la vida buena. Muchas las conocemos solo por lo que contaron otros.",
+  f:[["Contexto","Las mujeres no tenían derechos civiles en Atenas; solo las heteras eran cultas y libres."],["Fuentes","Casi no hay textos propios; Platón es el testigo principal de Aspasia y Diotima."],["Para recordar","La filosofía es «peligrosa» para el poder porque nada queda fuera de examen."]]},
+ {id:2,t:"Edad Media",s:"Las filósofas cristianas",g:"Capítulo II · La estupidez se complace en sí misma",c:"var(--p2)",
+  q:"¿Dónde pudieron pensar las mujeres cuando la filosofía era sierva de la teología?",
+  r:"En la mística y en los conventos. Excluidas de la escolástica, pensaron desde las visiones, la escritura y la acción pública, uniendo fe, conocimiento y responsabilidad.",
+  f:[["Contexto","La Iglesia ve a la mujer como inferior y le prohíbe predicar; Tomás de Aquino y Alberto Magno lo afirman."],["Fuentes","Visiones, cartas, diálogos con Dios, alegorías."],["Para recordar","Ética práctica y principio de responsabilidad, incluso en las místicas."]]},
+ {id:3,t:"Renacimiento",s:"El descubrimiento del mundo interior",g:"Capítulo III · 1350–1650",c:"var(--p3)",
+  q:"¿Qué ocurre cuando el ser humano empieza a mirarse por dentro?",
+  r:"Se descubre un mundo interior sin límites y el individuo pasa al centro. Las mujeres toman conciencia de su autonomía para pensar y denuncian por primera vez con claridad la discriminación de su sexo.",
+  f:[["Contexto","Auge de la formación y del platonismo de Ficino, pero también caza de brujas."],["Fuentes","Diálogos, autobiografías, tratados."],["Para recordar","Si el infinito está en el alma de todos, ¿por qué el orden del mundo sería solo a medida del hombre?"]]},
+ {id:4,t:"Siglo XVII",s:"Un conocimiento claro y distinto",g:"Capítulo IV · La era de Descartes",c:"var(--p4)",
+  q:"¿Es la naturaleza una máquina que el ser humano debe dominar?",
+  r:"Frente al dualismo de Descartes, estas pensadoras proponen una naturaleza viva y animada. Confían en la razón, pero marcan sus límites: el ser humano es parte del universo, no su señor.",
+  f:[["Contexto","Revolución científica, guerras civiles en Inglaterra, scientific ladies."],["Fuentes","Tratados de filosofía natural, cartas, poemas."],["Para recordar","Moderación en plena euforia del poder humano."]]},
+ {id:5,t:"Ilustración",s:"El placer de conocer",g:"Capítulo V · Siglo XVIII",c:"var(--p5)",
+  q:"Si la razón es de todos, ¿por qué se excluye a las mujeres?",
+  r:"La Ilustración proclama la razón universal, pero Rousseau y Kant reservan a la mujer el hogar. Las filósofas responden reclamando educación, derechos e igualdad ante la ley.",
+  f:[["Contexto","Revolución francesa, Declaración de 1789, separación estricta entre lo público y lo privado."],["Fuentes","Declaraciones, vindicaciones, discursos y compendios didácticos."],["Para recordar","La igualdad de sexos pasa a ser la demanda central."]]},
+ {id:6,t:"Romanticismo",s:"La filosofía es la belleza del pensamiento",g:"Capítulo VI · Fines del XVIII e inicios del XIX",c:"var(--p6)",
+  q:"¿Basta la luz de la razón para iluminar toda la vida?",
+  r:"Las románticas reivindican el sentimiento, el sueño, la amistad y la conversación. Filosofan en salones, cartas y aforismos, y critican los sistemas cerrados del idealismo alemán.",
+  f:[["Contexto","Culto a la amistad y a los salones; reacción contra la Ilustración."],["Fuentes","Cartas, diarios, aforismos, novelas filosóficas."],["Para recordar","La comunicación es el concepto central de todas ellas."]]},
+ {id:7,t:"Siglo XIX",s:"Mirar hacia el interior y alrededor de uno mismo",g:"Capítulo VII · Siglo XIX y fin de siglo",c:"var(--p7)",
+  q:"¿Qué lugar tienen las mujeres en el mundo de la industria y la ciencia?",
+  r:"Nace el feminismo organizado. Las filósofas discuten la «naturaleza femenina», el voto, la educación y la cuestión social, y se dividen frente a la metafísica. Ninguna hace filosofía puramente teórica.",
+  f:[["Contexto","Revolución industrial, pobreza urbana, universidades cerradas a las mujeres (Zúrich abre en 1865, España en 1888)."],["Fuentes","Ensayos, periodismo, artículos y asociaciones de mujeres."],["Para recordar","Pensar la persona, su conciencia y su papel en la sociedad."]]},
+ {id:8,t:"Siglo XX",s:"Pensar y actuar",g:"Capítulo VIII · Del siglo XX al XXI",c:"var(--p8)",
+  q:"¿Qué puede la filosofía después de las guerras mundiales y del Holocausto?",
+  r:"Las pensadoras del siglo XX ponen en el centro las relaciones humanas, la acción y la ética. Comunidad y pluralidad son sus palabras clave; algunas conservan la pregunta por Dios, otras la abandonan.",
+  f:[["Contexto","Guerras mundiales, nazismo, estalinismo, guerra fría y giro hacia el lenguaje."],["Fuentes","Tesis, tratados, reportajes, autobiografías y ensayos."],["Para recordar","La ética no es una rama de la filosofía: es su centro."]]},
+ {id:9,t:"Introducción y futuro",s:"Por qué este libro",g:"Introducción · Capítulo IX",c:"var(--p9)",
+  q:"¿Por qué no aparecen mujeres en las historias de la filosofía y qué cambia al rescatarlas?",
+  r:"La autora sostiene que filosofar es una necesidad humana y que las mujeres fueron borradas, no ausentes. Al final afirma que estuvieron en el centro de los debates y que cualquiera puede filosofar.",
+  f:[["Tesis","Historia de la filosofía no debería significar historia de filósofos."],["Guía","Hannah Arendt: quien niega la necesidad de pensar vive como un «sonámbulo»."],["Para recordar","Su lucha fue también por el reconocimiento de sus aportes."]]}
+];
+
+/* [sección, pensadora o tema, idea, dato del libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"Teano de Crotona (desde c. 550 a. C.)","Las cosas no nacen del número, pero están en armonía con él: el número ordena el mundo y la vida debe guardar medida.","Discípula y esposa de Pitágoras, dirigió su escuela tras su muerte. Se le atribuye la proporción áurea y se conserva un fragmento de Sobre la piedad.","Una canción suena bien porque sus notas guardan proporciones; una vida, también.",0],
+ [1,"Aspasia (c. 460–401 a. C.)","Filosofar es conversar en público: la retórica educa y tiene efecto social.","Hetera culta de Mileto y compañera de Pericles. Sócrates la llama su maestra en el Menéxeno, donde repite una oración fúnebre atribuida a ella. Fue acusada por su conducta.","Un buen discurso en un velorio ayuda a que no se olvide a quien murió.",0],
+ [1,"Diotima de Mantinea (c. 400 a. C.)","Eros está entre lo divino y lo humano, y nos impulsa hacia lo bello y lo bueno; el filósofo está entre el sabio y el ignorante.","Solo la conocemos por El Banquete de Platón. Su discurso plantea dos mundos: el sensible y el eterno. La autora advierte que no se sabe cuánto es suyo y cuánto de Platón.","Quien ama aprender no lo sabe todo, pero sabe que le falta algo.",0],
+ [1,"Fintis (c. 400 a. C.)","Hay cosas propias del hombre, otras de la mujer y otras comunes a ambos, y filosofar es una de las comunes.","Pitagórica de Esparta e hija de un general. Escribió sobre la moral de la mujer y la moderación. Valentía, justicia y comprensión valen para los dos sexos.","Que a alguien no lo dejen hablar en la asamblea no significa que no pueda pensar.",0],
+ [1,"Perictione (siglos IV–III a. C.)","La sabiduría consiste en mirar la naturaleza como un todo y comprender la finalidad de las cosas.","Vivió en Atenas y escribió Sobre la sabiduría. La autora la usa para desmentir que las mujeres solo hagan filosofía práctica.","Filosofar empieza cuando paras la rutina y te preguntas para qué es todo.",0],
+ [1,"Hipatia de Alejandría (c. 370–413)","Neoplatónica: la verdad está en lo que no se ve, como en la matemática y en el cielo.","Primera matemática conocida y astrónoma; inventó instrumentos. No era cristiana y un grupo de fanáticos la asesinó. Se recordó su muerte y se olvidó su filosofía.","Quien pregunta demasiado incomoda a quien manda.",0],
+
+ [2,"La mística como refugio","Excluidas de la escolástica, las mujeres encontraron su sitio en la mística: escuchar a Dios más que razonar sobre Él.","La escolástica buscaba fundamentar los dogmas con la razón; a las mujeres no se les permitía tratar esos temas, por eso no hay mujeres escolásticas.","Si no te dejan entrar por la puerta principal, entras por otra.",0],
+ [2,"Hildegard von Bingen (1098–1179)","El ser humano está en el centro de un cosmos ordenado por Dios y es responsable de restablecer la armonía; alma y cuerpo se necesitan.","Abadesa, fundadora de monasterios, compositora y sanadora. Obras: Scivias, Libro de la vida meritoria y Libro de las obras divinas. Predicaba aunque a las mujeres no se les permitía.","Cuidar el cuerpo también es cuidar el alma.",0],
+ [2,"Mechthild von Magdeburg (c. 1212–1283)","El espíritu se mueve como en un baile, a saltos, para pasar los límites fijados; el mal se disfraza y hay que ver tras sus máscaras.","Beguina, autora de La luz rutilante de la Divinidad. Criticó la hipocresía de la Iglesia y escribió en muchos géneros a la vez.","El engaño rara vez se presenta como engaño.",0],
+ [2,"Marguerite Porète (1255–1310)","El alma puede llegar a la plena libertad y vivir el amor divino sin intermediarios, incluso sin las normas de la Iglesia.","Su libro El espejo de las almas simples fue quemado. Siguió leyéndolo en público, no se retractó y murió en la hoguera por hereje.","Defender lo que crees verdadero aunque te cueste caro.",1],
+ [2,"Catalina de Siena (c. 1347–1380)","Quien ama a Dios debe amar al prójimo: el libre albedrío obliga a practicar las virtudes, no basta la humildad.","Convenció al papa Gregorio XI de volver de Aviñón a Roma. La autora critica su visión absoluta, que la llevó a defender las cruzadas.","Tener convicciones firmes ayuda a convencer, pero también a equivocarse.",0],
+ [2,"Christine de Pizan (1365–1429)","En La ciudad de las damas, Razón, Rectitud y Justicia ayudan a construir una ciudad para mujeres virtuosas frente a la misoginia.","Primera mujer conocida que vivió de escribir. Viuda con hijos, criticó el Roman de la Rose y escribió sobre la paz y la guerra civil.","Responder a un insulto colectivo construyendo algo mejor.",1],
+
+ [3,"Tullia d'Aragona (c. 1508–1556)","El amor más alto es el infinito, guiado por la razón, que no busca poseer y por eso no se agota.","Escribió el Diálogo sobre la infinitud del amor (1547), donde a veces parece la maestra. Murió pobre y acusada de bruja y prostituta.","El que solo quiere conseguir algo deja de quererlo cuando lo tiene.",0],
+ [3,"Isabel de Villena (1430–1490)","Contar la vida de Cristo desde la mirada de una mujer, con mujeres virtuosas y protagonistas.","Abadesa en Valencia y primera escritora conocida de la cultura catalana. Su Vita Christi contradice la misoginia de su época.","Volver a contar una historia conocida desde otra perspectiva.",0],
+ [3,"Teresa de Ávila (1515–1582)","Sin conocerse a uno mismo no hay conocimiento de Dios: el alma es un castillo interior con Dios en el centro.","Las Moradas describe siete estancias del alma. Reformó el Carmelo y la Inquisición la procesó. La autora la acerca a Montaigne.","Antes de decidir qué hacer con tu vida, pregúntate quién eres.",0],
+ [3,"Marie Le Jars de Gournay (1565–1645)","Hombres y mujeres difieren en el cuerpo, pero sus almas son iguales; la desigualdad viene de la falta de educación.","Autodidacta e «hija adoptiva espiritual» de Montaigne. Escribió Sobre la igualdad de hombres y mujeres (1622) y Quejas de las mujeres. Influyó en Poulain de la Barre.","Un gato y una gata en una repisa se parecen muchísimo.",1],
+
+ [4,"Margaret Cavendish (1623–1673)","La materia es viva e inteligente; el ser humano es parte de la naturaleza y no tiene derecho a dominarla.","Duquesa de Newcastle, primera mujer en asistir a una reunión de la Royal Society. Criticó a Descartes. La autora la ve como precursora de una ética ecológica.","Tratar un río como algo vivo y no como una tubería.",0],
+ [4,"Anne Finch Conway (1631–1679)","Cuerpo y espíritu son la misma sustancia; en todo lo vivo actúa una mónada, y la primera es Dios.","Su única obra es Principios de la más antigua y más moderna filosofía. Leibniz conoció su idea de mónada por Van Helmont, pero la historia le atribuye el concepto solo a él.","Que tu idea termine con el nombre de otro.",0],
+ [4,"Mary Astell (1666–1731)","Sin experiencia no hay conocimiento, y la experiencia enseña que hombre y mujer tienen la misma razón; sin uso, se atrofia.","A Serious Proposal to the Ladies (1694) pide educación para las mujeres. Sigue a Locke y a Descartes, pero en lo público era tradicional.","Un músculo que no se usa se debilita, y la mente también.",0],
+ [4,"Sor Juana Inés de la Cruz (1651–1695)","El conocimiento es un camino hacia Dios, el alma no tiene sexo y la educación debe estar al alcance de todos.","Entró al convento para poder estudiar. En El Sueño el alma intenta comprenderlo todo y choca con los límites humanos.","Buscar el silencio necesario para estudiar.",0],
+
+ [5,"Rousseau y Kant contra las mujeres","La Ilustración promete razón para todos, pero sus grandes autores reservan a la mujer el hogar y la llaman eterna menor.","Rousseau ve a la mujer pasiva y destinada a agradar; Kant las llama «niños grandes» en clase y pide cultivar solo su vida afectiva.","Una regla que dice ser para todos pero tiene excepciones convenientes.",1],
+ [5,"Émilie du Châtelet (1706–1749)","La felicidad puede planificarse: las pasiones deben ser guiadas por la inteligencia, sin vivir de arrepentimientos.","Tradujo y comentó los Principia de Newton y escribió el Discurso sobre la felicidad. Pedía ser tratada como individuo y no como accesorio.","Decidir qué quieres ser antes de dejarte arrastrar por el día.",0],
+ [5,"Olympe de Gouges (1748–1793)","La mujer nace libre e igual al hombre en derechos; las diferencias sociales solo se justifican por el bien común.","Escribió la Declaración de los derechos de la mujer y de la ciudadana (1791) contra la exclusión de 1789. Defendió la abolición de la esclavitud. Fue guillotinada.","Una constitución que habla de «todos» y deja fuera a la mitad.",1],
+ [5,"Mary Wollstonecraft (1759–1797)","La razón está en ambos sexos; la mujer solo es inferior en fuerza física, y la virtud no debe confundirse con sumisión.","Vindicación de los derechos de la mujer (1792) es un texto fundador del feminismo. Antes respondió a Burke defendiendo la Revolución francesa.","Si a alguien nunca se le da la oportunidad, no se puede decir que no sabe.",1],
+ [5,"Johanna Charlotte Unzer (1725–1782)","La filosofía debe llegar a todos con palabras sencillas y ejemplos cotidianos; hay que cuidar el significado de las palabras.","Compendio de sabiduría universal para la mujer (1751). Cambiaba «psicología» por «ciencia del alma». Su mérito fue pedagógico.","Explicar algo difícil con ejemplos de la cocina o del mercado.",0],
+ [5,"Harriet Taylor-Mill (1807–1858)","Lo que es igual por naturaleza no debe separarse en la sociedad; cada persona tiene derecho a decidir su vida.","Influyó en John Stuart Mill, quien al casarse renunció por contrato a sus derechos legales sobre ella. Escribió sobre la emancipación de la mujer, el matrimonio y el divorcio.","Un contrato que corrige una ley injusta.",1],
+
+ [6,"Bettine von Arnim (1785–1859)","Todo está en movimiento: la verdad no se alcanza por erudición y la individualidad es el impulso más auténtico.","Pidió al rey de Prusia un «ministerio de los pobres», defendió a los tejedores de Silesia, criticó las cárceles y la pena de muerte. Fue procesada y vigilada.","Ayudar a un pobre está bien; cambiar lo que lo empobrece es más.",1],
+ [6,"Karoline von Günderrode (1780–1806)","Lectora crítica de Fichte: las leyes que creemos ver en el mundo están en nuestro propio pensamiento.","Publicó con el seudónimo masculino Tian. Vivió el conflicto entre lo que deseaba y lo que se esperaba de una mujer. Para ella el arte une los opuestos.","Querer algo grande y que te digan que no es para ti.",0],
+ [6,"Rahel Varnhagen (1771–1833)","Lo importante es pensar por uno mismo; pensar es cavar y sondear en lo profundo, y hace falta coraje.","Mujer judía de Berlín, dirigió un salón donde se reunían escritores, políticos y filósofos. Escribió diarios, cartas y aforismos.","Una buena conversación te obliga a pensar más que un libro.",0],
+ [6,"Madame de Staël (1766–1817)","El sentimiento nos une a los demás y a la naturaleza; un yo abstracto y aislado, como el de Fichte, nos deja solos.","Napoleón la exilió. En Alemania criticó los sistemas cerrados de Hegel y Fichte y defendió el divorcio y la libertad de elegir pareja.","Una teoría perfecta que no sirve para querer a nadie.",0],
+
+ [7,"Hedwig Dohm (1831–1919)","Lo que se dice sobre «la esencia de la mujer» es metafísica; la mujer se muestra en la vida diaria y necesita derechos y educación.","La naturaleza y el derecho de las mujeres defiende el voto. Denunció que se equiparara políticamente a la mujer con el incapaz y que se le exigiera más que al hombre para votar.","¿Por qué tengo que demostrar primero que merezco un derecho que otros tienen por nacer?",1],
+ [7,"Concepción Arenal (1820–1893)","La sociedad no puede prohibir a la mitad del género humano el ejercicio honrado de sus facultades; toda persona presa conserva su dignidad.","Se vistió de hombre para asistir a la universidad en Madrid. Refutó a Gall sobre la inferioridad intelectual de la mujer. Fue visitadora de prisiones; sus estudios penitenciarios son su obra más conocida. Se opuso al voto femenino.","Un sistema penitenciario se juzga por cómo trata a quien cometió el peor delito.",1],
+ [7,"Helene Stöcker (1869–1943)","Convierte el «sé el que eres» de Nietzsche en «sé la que eres»: autonomía para pensar y actuar.","Fundó la Liga para la protección de la madre y la reforma sexual, se opuso a penalizar la homosexualidad femenina y fue pacifista. Los nazis le quitaron la nacionalidad.","Pedir no solo poder ser abogada, sino poder vivir una vida plena.",1],
+ [7,"Leonore Kühn (1878–1955)","Los valores no vienen de un más allá: cambian con la historia y hay que reelaborarlos; quien crea vive el sentido en lugar de buscarlo.","Discípula del neokantiano Rickert, escribió La autonomía de los valores. La autora señala que simpatizó con el nazismo.","Quien está ocupado haciendo algo valioso no se pregunta para qué vive.",0],
+ [7,"Helene von Druskowitz (1856–1918)","Si somos libres, somos responsables; hay que hallar los principios morales sin apoyo externo.","Segunda doctora de Zúrich. Nietzsche la elogió y ella lo criticó. Escribió sobre la responsabilidad y la libre voluntad, y terminó en un pesimismo radical contra los hombres.","No puedes culpar al destino de lo que tú decidiste.",1],
+ [7,"Hedwig Bender (1854–1928)","Filosofía y ciencias parten de la experiencia y se necesitan; la metafísica es posible porque lo invisible deja señales en lo visible.","Cuidaba a sus padres y leía a Kant y Spinoza en sus horas libres. Defendió el trabajo profesional de las mujeres, pero no el voto.","Uno mira la montaña desde la cima y el otro sube desde la base: ven lo mismo.",0],
+ [7,"Rosa Mayreder (1858–1938)","Lo «femenino» y lo «masculino» son normas culturales; el desarrollo de la persona importa más que el sexo.","Escribió Crítica de la feminidad y Género y cultura, y se opuso a Weininger. La autora la ve como antecedente de Beauvoir.","Decir «eso no es de mujeres» es repetir una costumbre, no describir la naturaleza.",0],
+ [7,"Harriet Martineau (1802–1876)","El discernimiento es la capacidad más importante: viajar y observar otras culturas quita prejuicios.","Sorda desde niña, escribió unos 1600 artículos para el Daily News. Fue abolicionista y en sus ilustraciones de economía política vinculó la falta de educación con el crimen.","Conocer otro país te hace dudar de lo que creías «normal».",1],
+ [7,"Mary Whiton Calkins (1863–1930)","El centro de la filosofía es el yo: cada yo individual y libre forma parte de un yo absoluto.","No la dejaron doctorarse, pero fue la primera mujer en presidir la American Philosophical Association. Escribió The Persistent Problems of Philosophy.","Ser tú mismo sin olvidar que formas parte de algo mayor.",0],
+
+ [8,"Hedwig Conrad-Martius (1888–1966)","Todo lo que existe tiene una esencia propia; el presente es el lugar donde se encuentran el pasado y el futuro.","Discípula de Husserl y su fenomenología («a las cosas mismas»). Los nazis le impidieron enseñar; obras: El ser, El espacio, El tiempo.","Intentar ver algo sin los prejuicios que traes.",0],
+ [8,"Edith Stein (1891–1942)","La empatía nos permite conocer a los otros; en la sociedad el otro es objeto, en la comunidad es sujeto.","Doctora con Husserl sobre la empatía. Se convirtió al catolicismo y entró al Carmelo. Fue asesinada en Auschwitz. Escribió Ser finito y ser eterno.","Notar que alguien se avergüenza aunque no lo diga.",0],
+ [8,"Simone Weil (1909–1943)","Los trabajadores sufren desarraigo; contra él sirven el pensamiento, la atención y un nuevo arraigo.","Trabajó en fábricas, luchó con los anarquistas en la guerra civil española y escribió Echar raíces. La autora dice que vida y obra fueron en ella una sola cosa.","Un trabajo que te deja sin fuerzas para pensar te quita algo más que tiempo.",1],
+ [8,"Hannah Arendt (1906–1975)","El mal puede ser banal: nace de no pensar. Pensar es un diálogo con uno mismo; natalidad y pluralidad definen lo humano.","Estudió con Heidegger y Jaspers. Escribió Los orígenes del totalitarismo y, tras cubrir el juicio a Eichmann, Eichmann en Jerusalén.","Cumplir órdenes sin preguntarte qué estás haciendo.",1],
+ [8,"Simone de Beauvoir (1908–1986)","No se nace mujer: se llega a serlo. El ser humano se hace con sus actos y es responsable ante todos.","Escribió Para una moral de la ambigüedad y El segundo sexo (1949), uno de los libros que más influyó en el feminismo moderno.","La etiqueta de «femenino» te la ponen; no viene contigo.",1],
+ [8,"G. E. M. Anscombe (1919–2001)","La intención se muestra en la acción: actuar con intención es saber prácticamente por qué se hace algo.","Discípula y traductora de Wittgenstein. Escribió Intención y Modern Moral Philosophy; se opuso a las armas nucleares.","Decir «voy a caminar» y salir a caminar porque sabes que te hace bien.",1],
+ [8,"Agnes Heller (1929–2019)","La vida cotidiana es el lugar donde nos formamos; hay necesidades naturales y necesidades radicales ligadas a la libertad.","Sobrevivió al Holocausto, fue expulsada del Partido Comunista húngaro y emigró. Socialista no ortodoxa, defiende la pluralidad.","Levantarte, trabajar y cocinar también es el escenario de tu libertad.",0],
+ [8,"Sarah Kofman (1934–1994)","Después de Auschwitz hay que desconfiar de los sistemas cerrados y leer sin violentar los textos.","Su padre, rabino, murió en Auschwitz. Especialista en Nietzsche, Freud y Derrida. Pidió escribir dejando espacio al silencio de las víctimas.","Leer un texto sin hacerle decir lo que tú quieres.",0],
+ [8,"Martha C. Nussbaum (n. 1947)","La ética necesita de la literatura; una teoría moral debe protegernos del egoísmo sin alejarse de la vida.","Profesora de derecho y ética en la Universidad de Chicago. Defiende que la filosofía forme buenos ciudadanos con la crítica socrática.","Una novela te enseña más sobre la injusticia que una definición.",1],
+ [8,"María Zambrano (1904–1991)","La razón poética: un conocimiento que no separa al ser humano de la realidad y la recibe como revelación.","Discípula de Ortega y Gasset, vivió casi 45 años en el exilio. Obras: Claros del bosque, El hombre y lo divino.","Entender algo de verdad cuando dejas de forzarlo.",0],
+
+ [9,"Historia de filósofos","Las historias de la filosofía cuentan casi solo hombres, como si las mujeres no hubieran filosofado.","La autora empezó buscando una pensadora «reconocida» en el siglo XX y encontró a Hannah Arendt.","Un álbum de familia donde falta la mitad de las fotos.",0],
+ [9,"Por qué se perdieron","Menos tiempo, menos educación, textos descuidados, destruidos o falsificados, y más interés en su vida privada que en sus ideas.","Muchas filósofas solo se conocen por relatos de otros; la autora habla de un trabajo «arqueológico».","Recordar el chisme sobre alguien y olvidar lo que dijo.",0],
+ [9,"Filosofar es para todos","Siguiendo a Arendt, filosofar es una necesidad humana y no un privilegio de especialistas.","Arendt desconfiaba de los «pensadores profesionales».","Pararte un momento a pensar en lo que haces también es filosofía.",0],
+ [9,"Una mirada al futuro","Las mujeres filósofas no fueron casos marginales: estuvieron en el centro de los debates y dialogaron con sus colegas.","El capítulo final señala que hoy hay más jóvenes que nunca en las aulas de filosofía.","Cualquiera puede empezar a filosofar, en cualquier momento y lugar.",0]
+];
+
+var CHAIN=[
+ [9,"Tesis","Las mujeres filosofaron siempre, pero fueron borradas de la historia."],
+ [1,"Antigüedad","Se plantean las preguntas fundamentales al mismo nivel que los hombres; muchas sobreviven solo por Platón."],
+ [2,"Edad Media","Excluidas de la escolástica, piensan desde la mística, unen fe y responsabilidad, y algunas lo pagan con la vida."],
+ [3,"Renacimiento","Descubren el mundo interior y denuncian por primera vez la discriminación de su sexo."],
+ [4,"Siglo XVII","Critican el dualismo de Descartes y defienden una naturaleza viva que no debe dominarse."],
+ [5,"Ilustración","Exigen que la razón universal incluya a las mujeres: educación y derechos."],
+ [6,"Romanticismo","Reivindican el sentimiento, la amistad y la conversación frente a la razón fría."],
+ [7,"Siglo XIX","Nace el feminismo organizado; se discuten voto, educación, cuestión social y metafísica."],
+ [8,"Siglo XX","Pensar y actuar: empatía, arraigo, banalidad del mal, género como construcción y razón poética."]
+];
+
+var TABLE=[
+ [1,"Antigüedad","Sin derechos civiles; solo las heteras eran cultas","Textos perdidos; conocidas por otros","Las grandes preguntas: esencia, bien y vida buena"],
+ [2,"Edad Media","Inferioridad según la Iglesia; prohibido predicar","Excluidas de la escolástica; herejía","Mística, ética práctica y responsabilidad"],
+ [3,"Renacimiento","Formación que termina con el matrimonio","Caza de brujas y burlas","Mundo interior e igualdad de las almas"],
+ [4,"Siglo XVII","Scientific ladies marginadas","Mecanicismo dominante","Naturaleza viva y límites de la razón"],
+ [5,"Ilustración","Encierro en el hogar; «niños grandes»","Exclusión de los derechos de 1789","Educación e igualdad ante la ley"],
+ [6,"Romanticismo","Se las asocia solo al sentimiento","Sistemas filosóficos cerrados","Sentimiento, amistad, conversación"],
+ [7,"Siglo XIX","Universidad cerrada; papel de ama de casa","Teorías de inferioridad biológica","Voto, educación, cuestión social"],
+ [8,"Siglo XX","Guerras, exilio y persecución","Totalitarismo y pensamiento único","Ética, comunidad, pluralidad y acción"]
+];
+
+var LESSONS=[
+ ["Las mujeres siempre filosofaron.","No estuvieron ausentes: fueron borradas por falta de educación, pérdida de textos y prejuicio."],
+ ["La ética está en el centro.","Casi todas unen pensar y actuar, y defienden la responsabilidad."],
+ ["Formas abiertas.","Cartas, diálogos, poemas, aforismos y periodismo en lugar de sistemas cerrados."],
+ ["La desigualdad es social, no natural.","De Gournay a Beauvoir: la diferencia de capacidad viene de la educación y la cultura."],
+ ["Relación antes que aislamiento.","Empatía, arraigo, pluralidad y comunidad frente al yo solitario."]
+];
+
+var QUIZ=[
+ ["¿De qué escuela formó parte Teano de Crotona?",["Los sofistas","Los pitagóricos","Los estoicos","Los epicúreos"],1,"Fue discípula y esposa de Pitágoras y dirigió su escuela después de su muerte."],
+ ["¿Por qué conocemos a Diotima y a Aspasia?",["Por sus propios libros","Por las obras de Platón","Por inscripciones","Por Aristóteles"],1,"Platón es casi el único testigo de ambas (El Banquete y Menéxeno)."],
+ ["¿En qué corriente encontraron su espacio las filósofas medievales?",["La escolástica","La mística","El nominalismo","El humanismo"],1,"A las mujeres no se les permitía la escolástica; la mística sí les dio lugar."],
+ ["¿Qué le ocurrió a Marguerite Porète?",["Fue canonizada","Fue quemada en la hoguera por hereje","Fue exiliada","Fue nombrada abadesa"],1,"No se retractó de El espejo de las almas simples y murió en 1310."],
+ ["¿Cuál es la tesis central de Marie de Gournay?",["Las mujeres son superiores","Los cuerpos difieren, pero las almas son iguales","Las mujeres deben quedarse en casa","El alma no existe"],1,"La desigualdad, según ella, viene de la falta de educación."],
+ ["¿A quién critican Cavendish y Conway?",["A Platón","A Descartes","A Kant","A Nietzsche"],1,"Rechazan su dualismo y su visión de la naturaleza como máquina."],
+ ["¿Qué concepto de Conway terminó atribuyéndose solo a Leibniz?",["La mónada","El cogito","El imperativo categórico","La voluntad de poder"],0,"Leibniz conoció su idea por Van Helmont y la reconoció, pero la historia olvidó a Conway."],
+ ["¿Qué escribió Olympe de Gouges en 1791?",["El segundo sexo","Vindicación de los derechos de la mujer","Declaración de los derechos de la mujer y de la ciudadana","La sujeción de las mujeres"],2,"Respondía a la Declaración de 1789, que excluía a las mujeres."],
+ ["¿Por qué es más conocida Concepción Arenal?",["Por sus novelas","Por sus estudios penitenciarios","Por defender el voto femenino","Por su obra metafísica"],1,"Defendió la dignidad de toda persona presa; curiosamente se oponía al voto femenino."],
+ ["¿Qué tema investigó Edith Stein en su tesis con Husserl?",["El tiempo","La empatía","El lenguaje","La intención"],1,"Se preguntó cómo conocemos a los otros y a nosotros mismos."],
+ ["¿Qué quiere decir Arendt con la «banalidad del mal»?",["Que el mal no importa","Que quienes hacen el mal pueden ser personas irreflexivas y banales","Que el mal es natural","Que Eichmann era un demonio"],1,"El mal surge de no pensar; pensar es un diálogo con uno mismo."],
+ ["¿Qué es la «razón poética» de María Zambrano?",["Una métrica para versos","Un conocimiento que no separa al ser humano de la realidad","Un método lógico formal","Una teoría del Estado"],1,"Recibe la realidad como revelación, no como conquista."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las 9 épocas</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.charAt(0).toLowerCase()+p.s.slice(1))+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>En el libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Época</th><th>Situación de las mujeres</th><th>Obstáculo</th><th>Aporte común</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=11?"Dominas lo esencial.":score>=7?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las épocas y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
