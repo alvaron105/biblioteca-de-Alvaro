@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Entre Sartre y Camus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de El mito de Sísifo. Once secciones (los artículos del libro en orden), tarjetas con idea, qué dice el libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66; --p11:#4a6b1f;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6; --p11:#a9d27a;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Entre Sartre y Camus</h1>
+    <p class="lede">Los artículos de Mario Vargas Llosa (1962–1981) sobre Sartre, Camus y Simone de Beauvoir, en once secciones: una pregunta, una idea por tema, lo que dice el libro y un ejemplo cotidiano. El hilo es su paso de Sartre a Camus.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una sección en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, lo que dice el libro y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>La polémica</b>En 1952 Sartre y Camus rompen: ¿la Historia lo es todo, o la moral está por encima de la política?</div>
+    <div><b>Sartre</b>No hay escapatoria de la Historia: hay que tomar partido por el socialismo, aun criticando sus crímenes desde dentro.</div>
+    <div><b>Camus</b>No hay terror bueno: los medios justifican los fines y la persona nunca es instrumento. Es la moral de los límites.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones del libro"></nav>
+  <p class="tlnote">Las secciones siguen el orden del libro, que es cronológico: de 1962, cuando Vargas Llosa era sartreano, a 1975, cuando da la razón a Camus, y al balance tras la muerte de Sartre (1980). Las secciones 3, 5 y 6 agrupan dos artículos cada una.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: medios, Argelia, compromiso)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las secciones</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada parte, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>Entre Sartre y Camus</i> (Mario Vargas Llosa, 1981), recopilación de 13 artículos publicados entre 1962 y 1981. Lo que se atribuye al libro está resumido con palabras propias; los ejemplos cotidianos son ilustraciones para entender la idea y no son citas. La etiqueta «derecho» marca temas ligados a libertad, garantías, prueba, culpa o límites del poder.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"La polémica de 1952",s:"El prólogo del libro",g:"Prólogo · Lima, 1981",c:"var(--p1)",
+  q:"¿Qué estaba realmente en juego entre Sartre y Camus?",
+  r:"Si la Historia lo es todo o solo una parte del destino humano, y si la moral es autónoma o depende de la política. Vargas Llosa cuenta que empezó dándole la razón a Sartre y terminó dándosela a Camus.",
+  f:[["Detonante","Una reseña crítica de Francis Jeanson sobre El hombre rebelde en Les Temps Modernes."],["El fondo","La reacción opuesta de ambos ante los campos de trabajo forzado en la URSS."],["Para recordar","El debate sigue abierto: reforma o revolución, sociedad o individuo."]]},
+ {id:2,t:"Revisión de Albert Camus",s:"El joven sartreano contra Camus",g:"París, 1962",c:"var(--p2)",
+  q:"¿Por qué cayó la fama de Camus?",
+  r:"Según el joven Vargas Llosa, porque se le leyó como filósofo cuando era un artista: brillante en la novela y el paisaje, vago en el ensayo. Años después se retractará.",
+  f:[["Fuente","El primer tomo de los Carnets (1935–1942)."],["Tesis","La gloria de Camus reposaba en un malentendido."],["Ojo","Es el juicio que el autor desmentirá en 1975."]]},
+ {id:3,t:"Sartre bajo fuego",s:"Los otros contra Sartre y el Nobel",g:"París, 1964",c:"var(--p3)",
+  q:"¿Sirve la literatura en un mundo que tiene hambre?",
+  r:"Sartre dijo que, frente a un niño que muere, La náusea no vale nada, y aconsejó a los escritores africanos dejar de escribir para enseñar. Vargas Llosa lo admira, pero no le da la razón. Meses después, Sartre rechaza el Nobel y llueven los insultos.",
+  f:[["Detonante","Una entrevista de Sartre en Le Monde (1964)."],["Respuesta","La literatura cambia la vida de forma gradual e indirecta."],["Nobel","Sartre lo rechaza en octubre de 1964."]]},
+ {id:4,t:"Camus y la literatura",s:"Pensar con palabras",g:"París, 1965",c:"var(--p4)",
+  q:"¿Qué diferencia a un pensador de un artista?",
+  r:"Con el segundo tomo de los Carnets, Vargas Llosa insiste: Camus se veía como artista. El pensador tiene su verdad antes de escribir; el artista la descubre escribiendo.",
+  f:[["Fuente","Carnets II (1942–1951), los años de La peste y El hombre rebelde."],["Clave","La Belleza, que Camus escribe con mayúscula."],["Pérdida","Los paisajes van desapareciendo de sus cuadernos."]]},
+ {id:5,t:"Sartre: marxismo y teatro",s:"Situations y Los secuestrados de Altona",g:"París, 1965",c:"var(--p5)",
+  q:"¿Qué envejeció y qué sigue vivo en el Sartre político y dramaturgo?",
+  r:"Sus profecías fallaron, pero su crítica de la democracia formal y de la violencia de la miseria sigue vigente. Su mejor obra de teatro lo es porque el soñador le ganó al pensador.",
+  f:[["Libros","Situations (ensayos de 1950–1954) y Los secuestrados de Altona (1959)."],["Acierto","La violencia invisible del hambre y el desempleo."],["Error","Predijo un colapso económico de Francia que no llegó."]]},
+ {id:6,t:"Simone de Beauvoir",s:"Una muerte muy dulce y Las bellas imágenes",g:"1964 y Londres, 1967",c:"var(--p6)",
+  q:"¿Puede la literatura volver universal lo íntimo y lo cotidiano?",
+  r:"Vargas Llosa elogia dos libros de Beauvoir: el relato de la agonía de su madre y una novela sobre una mujer vaciada por la sociedad de consumo.",
+  f:[["Una muerte muy dulce","Testimonio, no ficción, contado con sequedad casi clínica."],["Las bellas imágenes","Técnicas del nouveau roman al servicio de una crítica."],["Fin de época","Los mandarines (1954), canto del cisne de la novela existencialista."]]},
+ {id:7,t:"Flaubert, Sartre y la nueva novela",s:"El idiota de la familia",g:"Lima, 1974",c:"var(--p7)",
+  q:"¿Cómo terminó Sartre reconciliándose con Flaubert, al que había condenado?",
+  r:"Vargas Llosa corrige a Nathalie Sarraute (Flaubert no quería libros sin historia) y juzga El idiota de la familia: un fracaso admirable que desarma la teoría del compromiso.",
+  f:[["Contexto","Los años sesenta redescubren a Flaubert."],["Libro","El idiota de la familia, tres tomos inconclusos."],["Paralelo","Bouvard y Pécuchet, otro fracaso por querer abarcarlo todo."]]},
+ {id:8,t:"La moral de los límites",s:"La retractación: Camus tenía razón",g:"Lima, 1975",c:"var(--p8)",
+  q:"¿Qué descubrió Vargas Llosa al releer El hombre rebelde?",
+  r:"Tras un atentado en Lima, relee a Camus y cambia de juicio. Lo explica por tres rasgos: provinciano, hombre de frontera y miembro de una minoría. Su gran aporte: la moral de los límites.",
+  f:[["Retractación","Le sonrojan sus artículos de 1962 a 1965."],["Idea central","Los medios justifican los fines, no al revés."],["Obras clave","Calígula, La peste, Los justos y El hombre rebelde."]]},
+ {id:9,t:"Sartre, veinte años después",s:"Relectura de ¿Qué es la literatura?",g:"Lima, 1978",c:"var(--p9)",
+  q:"¿Resiste la teoría del compromiso una segunda lectura?",
+  r:"El libro que lo llevó a aprender francés, y que glosó durante diez años, le parece ahora brillante pero arbitrario. La propia ficción de Sartre contradice su teoría.",
+  f:[["Libro","Situations II, traducido como ¿Qué es la literatura? (1948)."],["Virtud","Una «máquina de pensar» que hechiza."],["Defecto","Deja fuera la poesía y todo lo irracional."]]},
+ {id:10,t:"El mandarín",s:"Balance a la muerte de Sartre",g:"Washington, 1980",c:"var(--p10)",
+  q:"¿Qué le debe Vargas Llosa a Sartre y qué no le perdona?",
+  r:"Fue uno de sus dos maestros, junto con Faulkner. Le debe haber salido del regionalismo y la seriedad del oficio; no le perdona haber vestido de razón un acto de fe política.",
+  f:[["Lo que dura","Sus ensayos: Baudelaire, Genet, la cuestión judía."],["Lo que envejeció","Sus novelas y su teatro."],["Ruptura","La entrevista de 1964 sobre el niño que muere."]]},
+ {id:11,t:"Calígula, «punk»",s:"Una reseña de teatro",g:"París, 1981",c:"var(--p11)",
+  q:"¿Sigue vigente la primera obra de Camus sobre el poder?",
+  r:"Sí: Calígula muestra lo que pasa cuando el poder absoluto y la locura coinciden. Pero el montaje «punk» del Odéon le parece un fracaso que caricaturiza al tirano.",
+  f:[["Obra","Calígula, escrita en 1939, estrenada con Gérard Philipe en 1945."],["Tema","Poder, locura y terror ideológico."],["Juicio","Una relectura vale por sus resultados, no por su audacia."]]}
+];
+
+/* [sección, tema, idea, qué dice el libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"Lo que los unía","Ninguno era conservador: ambos eran ateos, se decían socialistas sin militar en un partido y los indignaban la pobreza y el colonialismo.","Vargas Llosa subraya que el abismo entre ellos se abrió pese a compartir casi todos los fines.","Dos vecinos que quieren el mismo barrio seguro y se pelean sobre si se puede castigar sin juicio.",0],
+ [1,"La piscina de Sartre","No se puede escapar de la Historia: estamos metidos en ella aunque el agua esté sucia de barro y sangre, y hay que tomar partido.","Sartre condena los campos soviéticos, pero sostiene que al socialismo solo se le critica desde una solidaridad previa con él.","«Mi partido tiene defectos, pero el otro es peor, así que no lo critico en público».",0],
+ [1,"No hay terror bueno","El terror descalifica a quien lo usa, venga del bando que venga. El socialismo que mata pierde su crédito moral.","Para Camus, el «realismo» de Sartre abre la puerta al cinismo: la verdad pasa a decidirla el éxito.","Una tortura no se vuelve aceptable porque la haga «el lado correcto».",1],
+ [1,"Lo que la Historia no explica","El ser humano es también contemplación, pasión y goce. Las utopías causaron tanto sufrimiento por olvidarlo.","Para Camus la lucha contra la injusticia es moral antes que política, y hay que darla aunque pueda fracasar.","Defender a un inocente aunque sepas que el caso está casi perdido.",1],
+ [1,"Un debate tan viejo como la Historia","¿Reforma o revolución? ¿La sociedad es la reina o el individuo es el rey? Sartre y Camus fueron rivales brillantes de una disputa permanente.","El autor dice que su libro empieza dándole el triunfo a Sartre y termina quitándoselo.","La misma discusión reaparece hoy cada vez que se debate seguridad frente a derechos.",1],
+
+ [2,"Artista, no pensador","Los Carnets muestran a un narrador y paisajista, no a un filósofo. El público, y luego el propio Camus, se equivocaron sobre él.","El joven Vargas Llosa juzga vagos y repetitivos el Discurso de Suecia, las Cartas a un amigo alemán y El hombre rebelde.","Un gran cantante al que de pronto todos le piden opiniones sobre economía.",0],
+ [2,"El paisaje argelino","Su prosa se vuelve intensa y tierna cuando habla del sol, el mar, los cipreses y las calles de Argelia.","Vargas Llosa trata sus notas sobre el cementerio de El Kettar como poesía pura.","Alguien que describe el lago Titicaca mejor que su propia vida.",0],
+ [2,"El reproche de esteticismo","Le reprocha mirar a los cabilas pobres como parte del paisaje y no como un problema social.","Le asombra que se haya tomado por guía política a un «poeta puro».","Fotografiar la pobreza solo porque sale pintoresca.",0],
+ [2,"El extranjero, gran novela","Incluso en este artículo crítico, El extranjero aparece como una de las mejores novelas modernas.","Camus sería admirable cuando se guía por la intuición y mediocre en la reflexión pura.","Quien acierta por instinto y se enreda cuando quiere teorizar.",0],
+ [2,"La «filosofía del justo» como retórica","El silencio de Camus sobre Argelia probaría que su doctrina sirve para no elegir.","Vargas Llosa pronostica que se le leerá como a Flaubert o Gide, no como a Diderot o Sartre.","Quien predica principios y calla cuando le toca decidir.",1],
+
+ [3,"El niño que muere","Sartre pone en la misma balanza un niño muerto y una novela. Vargas Llosa cree que el problema no puede plantearse así.","Recuerda a Frantz Fanon y a tantos jóvenes que aprendieron libertad y responsabilidad leyendo a Sartre.","Decir que no tiene sentido estudiar derecho mientras haya hambre.",0],
+ [3,"La respuesta de Claude Simon","Si el novelista africano deja de escribir para alfabetizar, ¿qué leerán después sus alumnos?","Vargas Llosa, escritor de un país pobre viviendo en París, le da la razón a Simon en esto, pero no en reducir la literatura al lenguaje.","El único médico del pueblo que deja la medicina para construir la escuela.",0],
+ [3,"Dos generaciones","La generación de 1940 se dividió por la política; la siguiente, la del nouveau roman, por la estética, y separó literatura y política.","Robbe-Grillet e Yves Berger proclaman que la literatura no sirve socialmente para nada.","Padres que discutían de política e hijos que solo discuten de estilo.",0],
+ [3,"Insultos en vez de argumentos","Tras el Nobel rechazado, la prensa francesa ataca a la persona; solo Raymond Aron discute ideas.","Gabriel Marcel lo llama corruptor de la juventud y un psiquiatra lo «diagnostica» a distancia.","Responder a un argumento atacando la vida de quien lo dice: falacia ad hominem.",1],
+ [3,"El francotirador inclasificable","Lo atacan porque nadie puede encasillarlo: apoya al FLN argelino y critica a la URSS por Budapest.","Aragón, militante del Partido, es elogiado por todos; Sartre, sin carnet, por nadie.","El juez que incomoda a todos porque no responde a ningún grupo.",1],
+
+ [4,"Palabras, no ideas","Camus decía ser artista porque pensaba según las palabras y no según las ideas.","Vargas Llosa señala aforismos que suenan profundos más por su forma que por su contenido.","Una frase brillante en un alegato que en realidad no prueba nada.",0],
+ [4,"Razón y belleza","Para Camus la belleza escapa al cálculo de la razón. Por eso al artista le cuesta ser revolucionario, aunque sea rebelde.","Camus critica a quienes creen dominarlo todo con la razón, incluida la naturaleza.","Un plan urbano perfecto en el papel que borra la plaza donde se reunía el barrio.",0],
+ [4,"Crear es ordenar","El arte impone orden a un desorden interior, y la forma es lo que da unidad a la obra.","Camus copia en sus cuadernos a E. M. Forster: el arte sería el único producto ordenado de una especie desordenada.","Redactar un escrito para poner en orden tus propias ideas.",0],
+ [4,"La obsesión del estilo","Cada tema pide su estilo, y en la novela el estilo debe someterse a la materia.","Sus anécdotas callejeras valen por lo pintoresco, como el campesino que no lloró en el sermón porque no era de esa parroquia.","Contar la misma historia con palabras distintas según quién te escucha.",0],
+ [4,"El cáncer moderno","En 1947 Camus nota que los paisajes desaparecen de sus cuadernos: la política lo está devorando.","Vargas Llosa lamenta que eso privara a Francia de un gran escritor «impresionista».","Quien entra a la política y deja de leer novelas.",0],
+
+ [5,"Profecías fallidas","El cisma de Tito no renovó el marxismo occidental, y Francia no colapsó en los años cincuenta.","Vargas Llosa valora que Sartre reedite estos textos sin esconder sus errores.","Publicar tus apuntes antiguos aunque se vea en qué te equivocaste.",0],
+ [5,"Derechos iguales, disfrute desigual","En la democracia liberal todos tienen los mismos derechos, pero no la misma posibilidad de ejercerlos.","Para Sartre, el voto se vacía si las bases de la vida nacional están viciadas.","El derecho a la defensa vale poco si no puedes pagar un abogado.",1],
+ [5,"La violencia que no se ve","La sociedad condena huelgas y motines, pero no ve la violencia constante del hambre, el analfabetismo y el desempleo.","Vargas Llosa considera este análisis de Sartre «extraordinariamente certero».","Castigar el bloqueo de una carretera sin preguntar por qué se bloquea.",1],
+ [5,"Clase y masa","La clase se forma con una acción común que une a las personas; si esa acción se detiene, vuelven a ser masa inerte.","Sartre critica a los sociólogos que tratan al proletariado como una especie zoológica.","Un gremio que se activa en una huelga y se disuelve cuando termina.",0],
+ [5,"Frantz y la tortura","Los secuestrados de Altona habla de la tortura en Argelia, trasladada a la Alemania de posguerra, y apunta a quienes dan las órdenes.","Sartre dirá luego que todos hemos sido cómplices de alguna política que hoy desaprobaríamos.","El funcionario que se escuda en que «solo cumplía órdenes».",1],
+ [5,"El soñador vence al pensador","La obra dura porque sus personajes viven por sí mismos, alimentados por obsesiones del autor como los cangrejos o el incesto entre hermanos.","Vargas Llosa ve casi todas las demás ficciones de Sartre como ensayos disfrazados.","Un alegato memorable no por su tesis, sino por el caso humano que cuenta.",0],
+
+ [6,"La distancia que conmueve","El relato de la muerte de su madre tiene la sequedad de un informe clínico, y la emoción nace precisamente de esa distancia.","Beauvoir sostiene que, aunque todos somos mortales, para cada persona su propia muerte es una violencia indebida.","Un testimonio sobrio en un juicio impresiona más que uno teatral.",1],
+ [6,"Un oficio impúdico","A quienes acusan a Beauvoir de exhibicionismo, Vargas Llosa responde que todo escritor trabaja con su propia experiencia.","La única diferencia es que aquí no hay disfraz de ficción: es testimonio.","Toda novela lleva pedazos de la vida de quien la escribe.",0],
+ [6,"Auge y caída de la novela existencialista","Va de La náusea (1938) a Los mandarines (1954); después llegan los novelistas formalistas.","La guerra fría, Corea y Suez desmintieron la ilusión de una literatura con efecto político inmediato.","Una generación que creyó cambiar el país a punta de artículos.",0],
+ [6,"Técnica nueva, contenido comprometido","Beauvoir usa el presente, las frases breves y los diálogos de doble fondo de Robbe-Grillet, Duras y Sarraute, pero para criticar y no para jugar.","Para Vargas Llosa ese es el mayor mérito de Las bellas imágenes.","Usar un formato de moda para explicar algo serio.",0],
+ [6,"Laurence y las bellas imágenes","Una publicista con todo resuelto se siente vacía; ni el adulterio, ni su padre, ni un viaje a Grecia la sacan del malestar.","Al final decide educar distinto a sus hijas, sin saber bien cómo.","Tener trabajo, casa y familia y preguntarte por qué no eres feliz.",0],
+ [6,"Progreso completo o nada","El progreso debe ser material, intelectual y moral a la vez.","Vargas Llosa admite que para América Latina este peligro parece lejano frente a males más básicos.","Un país que crece en cifras económicas, pero no en confianza ni en justicia.",1],
+
+ [7,"El verdadero Patrón","En los años sesenta Flaubert pasa del olvido a la moda en Francia, y Vargas Llosa lo vive como un homenaje a alguien de la familia.","Celebra el prólogo de Bastide que proclama a Flaubert maestro de todos.","Que de pronto todos citen al autor que tú leías solo.",0],
+ [7,"¿Un libro sobre nada?","Sarraute saca de contexto una carta para presentar a Flaubert como precursor de la novela sin historia.","Vargas Llosa muestra otra carta en la que Flaubert dice que el efecto del estilo depende «exclusivamente» del plan de la historia.","Citar una sola frase de una sentencia para hacerle decir lo contrario.",1],
+ [7,"Cada autor crea a sus precursores","Siguiendo a Borges, cada lector encuentra en un autor lo que él mismo pone.","Un académico soviético convierte a Flaubert en padre del realismo crítico, a la inversa de Sarraute.","Cada partido reclama al mismo prócer como suyo.",0],
+ [7,"Del desprecio al respeto","Sartre, que culpó a Flaubert de no condenar la represión de la Comuna, acaba dedicándole veinte años y reconociéndolo fundador de la sensibilidad moderna.","Vargas Llosa lo ve como una monumental autocrítica.","El profesor que te desaprobó y años después te cita.",0],
+ [7,"Un fracaso admirable","El idiota de la familia es más psicoanálisis que crítica, se repite y nunca llega a estudiar la primera novela de Flaubert.","Lo compara con Bouvard y Pécuchet: ambos fracasan por querer explicarlo todo, y por eso suben el listón.","Un expediente que quiere probarlo todo y se pierde en los anexos.",0],
+
+ [8,"El provinciano y la naturaleza","Camus creció frente al sol y el mar de Argelia; su ateísmo es casi una religión pagana de este mundo.","Vargas Llosa lo compara con José María Arguedas.","Quien encuentra en el paisaje del altiplano una razón para vivir.",0],
+ [8,"Contra la idolatría de la historia","Toda su generación creía que el destino humano se decide solo en la historia; Camus no.","Para Camus, la historia no explica ni la naturaleza ni la belleza.","Explicar a una persona solo por su clase social.",0],
+ [8,"Meursault, mártir de la verdad","En El extranjero lo condenan menos por el crimen que por no fingir tristeza en el entierro de su madre.","Vargas Llosa la relee como un alegato contra las convenciones y la mentira social.","Un acusado juzgado por su actitud en la audiencia y no por los hechos.",1],
+ [8,"Honor y amistad","Honor es que coincidan palabras y actos y no justificar nunca la mentira ni el crimen. La amistad es el remedio contra la soledad moderna.","Camus tradujo a Lope y a Calderón; sus personajes parecen tan solos porque no tienen amigos.","Cumplir tu palabra aunque nadie te obligue.",0],
+ [8,"El hombre de frontera","Entre Europa y África, defendió una Europa «griega»: mesura, tolerancia, belleza y libertad. Rechazó el cristianismo y el marxismo.","A quienes lo llamaban pesimista les respondió que él no había inventado la condena de los niños sin bautismo.","Quien vive en la frontera ve antes los riesgos de su país.",0],
+ [8,"El otro puede tener razón","La moral de los límites empieza por dejar hablar al adversario y pensar en sus argumentos.","Camus reconoció en público que Mauriac tenía razón sobre los excesos de la depuración de posguerra.","El abogado que concede un punto a la otra parte cuando es justo.",1],
+ [8,"Los medios justifican los fines","La persona viva es siempre fin y nunca instrumento. Los medios indignos corrompen los fines más hermosos.","En Combat, Camus escribe que todos coinciden en los fines y discrepan en los medios.","Una confesión obtenida con tortura no vale, aunque el acusado sea culpable.",1],
+ [8,"Matar en nombre de una idea","La tragedia política moderna empieza cuando se acepta que una idea vale más que las personas de carne y hueso.","Los terroristas de Los justos pagaban con su propia vida; los «verdugos filósofos» modernos matan por encargo.","Justificar una masacre porque traerá un futuro mejor.",1],
+ [8,"Rebelde frente a revolucionario","El revolucionario sacrifica al hombre de hoy por el de mañana y se cree con derecho a matar; el rebelde sabe que no tiene ese derecho.","Vargas Llosa rechaza la acusación de Gaëtan Picón de que Camus predicaba la no intervención.","Protestar contra un abuso sin aceptar que todo vale.",1],
+ [8,"La libertad aprendida en la miseria","Hijo de un obrero y de una sirvienta, Camus conoció la pobreza en carne propia y denunció la de los cabilas.","La miseria le impidió creer que todo estaba bien; el sol le enseñó que la historia no lo es todo.","Quien conoce un problema porque lo vivió y no por los libros.",0],
+ [8,"Argelia y las minorías","Propuso una federación que nadie aceptó y terminó callando. Eso lo volvió sensible a los derechos de las minorías.","Vargas Llosa cree que Camus intuía que la independencia era justa, pero dejaba sin patria a los pieds noirs pobres.","Una medida justa que igual deja sin casa a una familia humilde.",1],
+ [8,"El creador frente al poder","Todo poder tiende a perpetuarse; el artista, que necesita la libertad para existir, debe recordarle sus límites.","Vargas Llosa extiende ese deber a los escritores de América Latina y del Perú.","El periodista que rechaza un cargo para no perder su independencia.",1],
+
+ [9,"Un libro de juventud","Lo leyó en 1953 al entrar a la universidad y lo usaba en las discusiones con sus camaradas comunistas de Cahuide.","Fue su primer libro en francés, leído con diccionarios mientras estudiaba en la Alianza Francesa.","El manual que te marcó en el primer ciclo.",0],
+ [9,"Blitzkrieg intelectual","La demostración avanza aplastando a todos sus rivales, aunque se sospeche que esconde sofismas.","Sus análisis de la literatura medieval o del clasicismo son casi construcciones poéticas.","Un alegato tan bien armado que convence aunque tenga trampas.",1],
+ [9,"Lo que deja fuera","Excluye la poesía, casi ignora el teatro y, sobre todo, supone que todo en la literatura es deliberado.","Ese sería el talón de Aquiles de Sartre: todo lo que no es ensayo envejeció rápido.","Explicar un enamoramiento con una tabla de ventajas.",0],
+ [9,"Cerca del realismo socialista","Salvo por su crítica al Partido Comunista, el compromiso pide a la literatura una utilidad política, como un periodismo mejor escrito.","Sartre llega a llamar al reportaje el género literario de su tiempo.","Exigir que toda novela tenga una moraleja política.",0],
+ [9,"Ideas que se contradicen","El mismo libro dice que la literatura es herejía y que vale más que sus ideas, lo que desarma su teoría.","Vargas Llosa rescata también la idea de que todo realismo es ilusorio.","Un reglamento cuyo último artículo anula los primeros.",0],
+ [9,"Autocrítica silenciosa","Sartre deja la novela casi al publicar el libro; su propia ficción no cumple el compromiso que exige.","Con esas ideas, concluye Vargas Llosa, era imposible hacer gran literatura.","Quien predica una dieta y no la sigue.",0],
+
+ [10,"Faulkner y Sartre","De sus dos grandes maestros, Faulkner estaba bien elegido; Sartre, menos.","Lo descubrió en 1952, a los quince años, con El muro prestado por un amigo tras una noche de periodismo.","Darte cuenta de que uno de tus ídolos de juventud envejeció mal.",0],
+ [10,"Salir de la provincia","Sartre enseñó a muchos jóvenes latinoamericanos la narrativa moderna y que escribir era lo más serio del mundo.","Los salvó del costumbrismo de Gallegos o Icaza y del escepticismo de los imitadores de Borges.","El primer autor que te hizo ver que tu oficio era serio.",0],
+ [10,"Ficción sin misterio","Sus personajes son ideas con piernas; no hay humor ni poesía, y las ideas devoran la vida.","Lo que los salva es su lado oscuro: vicios, obsesiones, una acidez enfermiza.","Una película con muy buen guion y ningún personaje que recuerdes.",0],
+ [10,"Libertad y situación","Siempre se elige (abstenerse también es elegir) y se responde por ello. No hay naturaleza humana, solo situaciones.","El antisemita crea al judío; «el infierno son los otros».","Decir «no tuve opción» para no responsabilizarse: Sartre lo llamaría mala fe.",1],
+ [10,"Compromiso: todo o nada","En sentido amplio, el compromiso abarca a cualquier escritor; en sentido estricto, deja fuera a Proust, Joyce o Faulkner.","El caso Flaubert desarmó la teoría desde dentro.","Una norma tan amplia que no sirve, o tan estrecha que deja fuera lo esencial.",1],
+ [10,"Necesario e imposible","Para Sartre colaborar con el Partido Comunista era necesario e imposible. Nunca militó y criticó a la URSS por Checoslovaquia.","Acertó en el anticolonialismo y en defender dos Estados para israelíes y palestinos.","Apoyar a una institución mientras denuncias sus abusos.",0],
+ [10,"Otra Iglesia, otra Roma","Lo que Vargas Llosa no le perdona: convencer con razones de algo que era un acto de fe, una verdad única fuera de la cual no había salvación.","Recuerda su frase de que todo anticomunista es un perro.","Seguir a un líder porque, aunque falle, «es el único camino».",1],
+ [10,"El hechizo roto","La entrevista de 1964 lo liberó de Sartre. Vargas Llosa se pregunta con ironía cuántos niños muertos vale la teoría cuántica.","El efecto de la literatura es indirecto e imposible de medir, pero real: su vida habría sido peor sin esos libros.","No puedes medir cuántas vidas cambió un libro, pero sabes que cambió la tuya.",0],
+
+ [11,"Poder y locura","Tras la muerte de Drusila, Calígula descubre que los hombres mueren y no son felices, y se lanza a un delirio destructor.","Quiere lo imposible: poseer la luna.","El poderoso que convierte su frustración personal en política.",0],
+ [11,"Una tiranía ideológica","Como las dictaduras modernas, impone una idea a la realidad a sangre y fuego; todos son culpables por ser súbditos.","Su meta es acabar con los que lo contradicen y con las contradicciones.","Un régimen que trata a todo ciudadano como sospechoso.",1],
+ [11,"Releer sí, caricaturizar no","Cada generación puede releer una obra a su manera, pero el resultado se juzga por su coherencia.","Con pelo violeta y luces de neón, la crueldad del tirano queda reducida a un desplante estético.","Una interpretación tan original que ya no dice lo que dice el texto.",0]
+];
+
+var CHAIN=[
+ [1,"Planteamiento","La polémica de 1952: ¿Historia o moral? El autor anuncia que cambiará de bando."],
+ [2,"Sartreano (1962)","Camus sería un buen artista y un mal pensador; su moral, pura retórica."],
+ [3,"Primera grieta (1964)","Sartre dice que la literatura no vale frente al hambre; el autor lo admira, pero discrepa."],
+ [4,"Camus artista (1965)","Los Carnets confirman al Camus estilista, devorado luego por la política."],
+ [5,"Sartre político (1965)","Profecías fallidas, pero gran crítica de la violencia de la miseria."],
+ [6,"Beauvoir (1964–1967)","La literatura vuelve universal lo íntimo y critica el consumo."],
+ [7,"Flaubert (1974)","Sartre se reconcilia con Flaubert y desarma su propia teoría."],
+ [8,"El giro (1975)","Retractación: la moral de los límites de Camus es la enseñanza más fértil."],
+ [9,"Relectura (1978)","¿Qué es la literatura? resulta brillante pero arbitrario."],
+ [10,"Balance (1980)","Gratitud a Sartre, pero sin perdonarle la fe política disfrazada de razón."],
+ [11,"Epílogo (1981)","Calígula, la obra de Camus sobre el poder absoluto, sigue vigente."]
+];
+
+var TABLE=[
+ [1,"La polémica","¿La Historia lo es todo?","Hay que tomar partido","La moral está por encima de la política"],
+ [2,"Revisión de Camus","¿Por qué cayó Camus?","Maestro admirado","Artista valioso, pensador vacío"],
+ [3,"Otros contra Sartre / Nobel","¿Sirve la literatura?","Gran escritor que exagera; víctima de insultos","—"],
+ [4,"Camus y la literatura","¿Pensador o artista?","—","Estilista al que la política le quitó el paisaje"],
+ [5,"Marxismo y Altona","¿Qué sigue vivo?","Lúcido sobre la violencia social; mejor cuando sueña","—"],
+ [6,"Beauvoir","¿Lo íntimo es literatura?","Su compañera mantiene vivo el compromiso","—"],
+ [7,"Flaubert","¿Libros sin historia?","Fracaso admirable y autocrítica","—"],
+ [8,"Moral de los límites","¿Qué enseña Camus?","Cómplice de la «idolatría de la historia»","Lúcido, profético, necesario"],
+ [9,"Sartre, 20 años","¿Vale el compromiso?","Brillante y arbitrario","—"],
+ [10,"El mandarín","¿Qué deja Sartre?","Maestro honesto que erró más de lo que acertó","Su lección política fue desoída"],
+ [11,"Calígula","¿Sigue vigente?","—","Su retrato del tirano ideológico perdura"]
+];
+
+var LESSONS=[
+ ["¿Historia o moral?","Es la pregunta de fondo: si todo se decide en la política o si hay un límite humano que la política no puede cruzar."],
+ ["Los medios justifican los fines.","Es el núcleo de la moral de los límites de Camus: la persona es siempre fin, nunca instrumento."],
+ ["La literatura sirve, aunque no se pueda medir.","Cambia la vida de forma lenta e indirecta, a través de cada lector."],
+ ["Desconfía de la verdad única.","Aunque venga del pensador más inteligente, una fe vestida de razón sigue siendo fe."],
+ ["Rectificar es una virtud.","El libro vale porque muestra a su autor cambiando de opinión en público."]
+];
+
+var QUIZ=[
+ ["¿En qué revista se libró la polémica de 1952?",["Combat","Les Temps Modernes","Le Figaro Littéraire","Sur"],1,"Fue en Les Temps Modernes, la revista de Sartre, tras la reseña de Francis Jeanson sobre El hombre rebelde."],
+ ["¿Cuál era, según el prólogo, el núcleo del debate?",["Si Dios existe","Si la Historia lo es todo y si la moral es autónoma","Si el arte debe ser realista","Si Francia debía salir de la OTAN"],1,"Ambos compartían fines; los separaba el lugar de la moral frente a la Historia."],
+ ["¿Qué sostenía el joven Vargas Llosa sobre Camus en 1962?",["Que era el mejor filósofo de su tiempo","Que era un buen artista y un pensador vago","Que su prosa era mala","Que debía militar en el Partido"],1,"Luego, en 1975, se retracta de ese juicio."],
+ ["¿Qué declaración de Sartre en 1964 decepcionó a Vargas Llosa?",["Que rechazaba el Nobel","Que frente a un niño que muere La náusea no vale nada","Que dejaba la filosofía","Que apoyaba a la URSS sin reservas"],1,"Esa idea de la literatura como lujo de países ricos rompió el «hechizo»."],
+ ["¿Por qué, según Vargas Llosa, atacaban tanto a Sartre tras el Nobel?",["Por ser militante comunista","Porque era inclasificable e independiente","Por plagio","Por apoyar el colonialismo"],1,"Ni la derecha ni la izquierda podían encasillarlo."],
+ ["¿Qué le reprocha Vargas Llosa a El idiota de la familia?",["Que es demasiado corto","Que nunca llega a estudiar la obra madura de Flaubert","Que defiende a Sarraute","Que es marxista ortodoxo"],1,"Es un fracaso admirable, como Bouvard y Pécuchet."],
+ ["¿Qué provocó la relectura de Camus en 1975?",["Un viaje a Argelia","Un atentado terrorista en Lima","La muerte de Sartre","Una película"],1,"Releyó El hombre rebelde y lo vio lúcido y actual."],
+ ["En la moral de los límites, ¿qué justifica a qué?",["El fin justifica los medios","Los medios justifican los fines","La historia justifica la moral","El éxito justifica la verdad"],1,"La persona viva es fin, nunca instrumento."],
+ ["Para Camus, ¿qué diferencia al rebelde del revolucionario?",["El rebelde no usa nunca la violencia","El rebelde sabe que no tiene derecho a matar","El revolucionario es más moral","No hay diferencia"],1,"El revolucionario sacrifica al hombre de hoy por el de mañana; el rebelde no se concede ese derecho."],
+ ["¿Qué fórmula de Sartre resume su relación con el Partido Comunista?",["Colaborar era necesario e imposible","El Partido siempre tiene razón","Todo comunista es un traidor","El Partido es una iglesia"],0,"Nunca militó, pero creía que no se podía estar contra él."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las '+PARTS.length+' secciones</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Qué dice el libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Sección</th><th>Pregunta</th><th>Sobre Sartre</th><th>Sobre Camus</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las secciones y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
