@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Lexicografía (Denegri)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que las demás guías. Diez secciones temáticas que agrupan los 150 capítulos; tarjetas con idea, qué dice el libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66; --p11:#4a6b1f;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6; --p11:#a9d27a;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Lexicografía</h1>
+    <p class="lede">Los 150 capítulos de Marco Aurelio Denegri (San Marcos, 2011) ordenados en diez temas: una pregunta, una idea por palabra, lo que dice el libro y un ejemplo cotidiano. El hilo: toda palabra, incluso la más vetada, tiene historia y merece precisión.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una sección en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, lo que dice el libro y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>Qué es</b>Una colección de artículos lexicográficos: historia, etimología y uso de palabras, sobre todo peruanas, con mucha documentación.</div>
+    <div><b>Contra qué</b>Contra la «ignorancia atrevida», el tabú, la censura y los errores del Diccionario de la Academia.</div>
+    <div><b>A favor de qué</b>De la precisión, de los neologismos bien formados y de estudiar sin miedo incluso las lisuras.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones del libro"></nav>
+  <p class="tlnote">El libro no tiene partes: son 150 capítulos sueltos. Aquí se agrupan por tema; cada sección indica los números de capítulo que reúne.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar palabra o tema (por ejemplo: tabú, cojudo, Palma, RAE)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las secciones</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada parte, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>Lexicografía</i> (Marco Aurelio Denegri, Editorial San Marcos, 2011), 150 capítulos agrupados aquí por tema. Lo que se atribuye al libro está resumido con palabras propias; los ejemplos cotidianos son ilustraciones para entender la idea y no son citas. La etiqueta «derecho» marca palabras ligadas a la ley, la prueba, la propiedad, el poder o el delito. El libro trata con franqueza el léxico obsceno.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"Léxico obsceno",s:"Las lisuras peruanas, en serio",g:"Caps. I, LXXII, LXXVIII–LXXIX, CXLVI",c:"var(--p1)",
+  q:"¿Se pueden estudiar las lisuras con el mismo rigor que cualquier otra palabra?",
+  r:"Denegri abre el libro con diez voces «sórdidas» del habla peruana (cachar, carajo, chucha, cojudez, cojudo, conchetumadre, papa, pinga, polvo, putamadre) y las trata como un filólogo: fecha, autor que las usa, etimología y evolución de su sentido.",
+  f:[["Método","Documentar: quién la usó primero, en qué texto y con qué sentido."],["Tesis","Una palabra no es indecente en sí: lo es el tabú que pesa sobre ella."],["Ojo","«Carajo» está documentado desde hace unos mil años."]]},
+ {id:2,t:"Tabú, magia y eufemismo",s:"El miedo a las palabras",g:"Caps. II, III, XXXVII, XL, XLII, XLV, XCIII",c:"var(--p2)",
+  q:"¿Por qué hay palabras que no se pueden decir?",
+  r:"Porque seguimos pensando como los pueblos primitivos: creemos que la palabra tiene poder mágico. De ahí el tabú, el eufemismo y la censura, que Denegri llama «la estupidez en acción».",
+  f:[["Tabú","Prohibición sin porqué: «sagrado» y «prohibido» a la vez."],["Eufemismo","Nace del tabú: decir otra cosa para no nombrar lo temido."],["Conclusión","En lo sexual, la función mágica de la palabra aún vence a la semántica."]]},
+ {id:3,t:"El escritor ante la gramática",s:"Errores de los grandes",g:"Caps. IV–VIII, XXIV, XXVI, CXLII, CXLVII",c:"var(--p3)",
+  q:"¿Un gran escritor puede escribir mal?",
+  r:"Sí. Denegri revisa a Vargas Llosa, Ribeyro, Valdelomar, Palma, Miguel Gutiérrez y García Márquez y encuentra galicismos, preposiciones mal puestas e imágenes absurdas. Un error no invalida una obra, pero despreciar la gramática sin dominarla es imperdonable.",
+  f:[["Negligencia prosaica","Desatino en ideas, imágenes o gramática, más mala información."],["Ejemplo","La «vizcacha grande como un conejo» (la vizcacha es más grande)."],["Barbarismo clásico","«Espúreo» por espurio, desde Lope hasta Ortega."]]},
+ {id:4,t:"Pleito con la Academia",s:"Críticas al Diccionario de la RAE",g:"Caps. XXXI, XXXIII, XXXIV, LXXIV, LXXXV, CXXV, CXLV",c:"var(--p4)",
+  q:"¿El diccionario oficial siempre tiene razón?",
+  r:"No. Denegri le encuentra erratas, definiciones absurdas, omisiones y prejuicios. Aun así, con Cuervo, reconoce que sigue siendo «el mejor que tenemos». Critica para mejorarlo, no para tirarlo.",
+  f:[["Lentitud","La RAE tiene «pies plúmbeos»: admite las palabras décadas tarde."],["Prejuicios","Definiciones moralistas, frases de negrero, teología del sexo."],["Mejor ejemplo","Llamar «autopsia» al examen de un cadáver."]]},
+ {id:5,t:"Neologismos",s:"Cómo nace una palabra nueva",g:"Caps. XII, XXIII, XLVIII, XLIX, LV, LVII, CXLV",c:"var(--p5)",
+  q:"¿Cuándo es legítimo inventar una palabra?",
+  r:"Cuando está bien formada, es necesaria, se entiende y la usan buenos escritores. Denegri se coloca en el justo medio: ni el purismo que rechaza todo ni la manga ancha que acepta disparates.",
+  f:[["Criterio","Las condiciones de Hartzenbusch para admitir un neologismo."],["Aceptables","Aperturar, gallística, machez, artisticidad, insiliado."],["Rechazables","Surrealismo, «unikini», politología."]]},
+ {id:6,t:"Historia de las palabras",s:"Etimologías que cambian el sentido",g:"Caps. XVIII, XXIX, LIV, LXIV, LXVII, XC, CXI, CXV, CXXXIV",c:"var(--p6)",
+  q:"¿Qué ganamos al saber de dónde viene una palabra?",
+  r:"Entender por qué significa lo que significa y descubrir que muchas palabras cambiaron de sentido: insolente era «inusual», exterminar era «desterrar», idiota era «particular, lego» y sofisticado era «adulterado».",
+  f:[["Regla","El origen no decide el uso, pero lo ilumina."],["Mitos","Condom, sine nobilitate, el carajo del barco: etimologías inventadas."],["Hábito","Ante una etimología curiosa, pedir la documentación."]]},
+ {id:7,t:"Habla peruana",s:"Peruanismos, criollismo y gallística",g:"Caps. XX, XXI, XLVI, LIX, LXXVI, CXXIX–CXXXIII, CXL",c:"var(--p7)",
+  q:"¿Qué dicen las palabras sobre lo que somos los peruanos?",
+  r:"Denegri rescata voces que se pierden (amarcigado, chicago, cazilí), corrige usos (Plaza Mayor, no de Armas) y fecha creaciones recientes (ayayero, rayarse, hacer el avión). Reclama que la RAE registre peruanismos como peruanidad.",
+  f:[["Archivo vivo","Muchas voces solo se conservan en Palma, Gamarra, Yerovi y Gálvez."],["Gallística","Un vocabulario técnico entero: ajiseco, carmelo, traba."],["Política","«Ayayero» nace con Velasco, en 1968–1975."]]},
+ {id:8,t:"Sexo, mujer y cuerpo",s:"El léxico del erotismo",g:"Caps. XLVII, LX, LXII, LXIII, LXXX–LXXXII, CXLIII, CXLIX",c:"var(--p8)",
+  q:"¿Por qué el vocabulario sexual es tan pobre o tan hipócrita?",
+  r:"Porque sobre el sexo pesan el tabú y la moral teológica. Denegri defiende que el erotismo es lo más humano de nuestra sexualidad y que hay que «deseucaliptizar» el tema: sacarlo de lo cubierto y hablar de él con precisión.",
+  f:[["Virgografía","Negar o aguar el sexo, más dañino que la pornografía (Seguín)."],["Neologismos","Tetamenta, nalgamenta, piernamenta."],["Derecho","La prostitución es legal en el Perú; el rufián y el proxeneta, no."]]},
+ {id:9,t:"Palabras para pensar",s:"Conceptos que iluminan la vida",g:"Caps. XIII, XXXVIII, XXXIX, LXX, LXXXIV, LXXXVIII, CII, CXXVI, CXXXVII",c:"var(--p9)",
+  q:"¿Puede una palabra bien entendida cambiar cómo pensamos?",
+  r:"Sí. Solitariedad, alienación, hibris, kairós, rencor o entropía son palabras-concepto: al precisarlas, Denegri hace filosofía, psicología y crítica social a la vez.",
+  f:[["Ejemplo","Soledad no es lo mismo que solitariedad."],["Fuentes","Ortega, Fromm, Jung, Scheler, Nietzsche."],["Tono","Pesimista sobre la sociedad actual: alienación y pobreza interior."]]},
+ {id:10,t:"Dichos, autores y anécdotas",s:"El idioma en boca de otros",g:"Caps. XXV, XXXII, XLIV, CXIV–CXXIV, CXXXV, CL",c:"var(--p10)",
+  q:"¿Qué se aprende leyendo cómo hablaban y escribían otros?",
+  r:"Denegri lee con fichero en mano: anota las voces raras de Galdós, Gálvez, Delgado, Ingenieros o Gamarra, explica dichos populares y cierra el libro con una lección sobre cuándo una lisura está bien puesta.",
+  f:[["Método","Leer con lápiz: cada libro deja un puñado de palabras."],["Dichos","Ser un as, hacerse el sueco, dar la lata, de la ceca a la meca."],["Cierre","Una grosería repetida pierde filo; bien puesta, da en el blanco."]]}
+];
+
+var E=[
+ [1,"Cachar","Verbo sexual peruano que desplazó a «coger». Pudo venir de «encachar» (encajar) o del inglés «to catch» (coger).","Aparece en 1922 (Valdizán y Maldonado) y Yerovi lo usa 52 veces en su parodia del Tenorio (1909). Palma no lo usa.","Una palabra que hoy oyes en cualquier esquina tiene fecha de nacimiento y un primer testigo escrito.",0],
+ [1,"Carajo, la interjección príncipe","Designa el miembro viril, pero sobre todo es la interjección más rica del castellano: expresa enojo, alegría, miedo o coraje.","Documentada hacia 1400 y en el Cancionero de Baena; la RAE la admitió recién en 1978. Sus formas «adecentadas» (caramba, caray) son insulsas.","«¡Viva el Perú, carajo!» no expresa lo mismo que «¡viva el Perú, caramba!».",0],
+ [1,"Qué chucha","Equivale a «qué mierda»: despreocupación y dejadez. Denegri habla de la «política del quechuchismo».","Lo ilustra con la bisagra asegurada con dos tornillos en vez de seis; ve en la equivalencia chucha = mierda un desquite léxico del varón.","El funcionario que firma sin leer «porque qué chucha»: el quechuchismo hecho gestión pública.",1],
+ [1,"Cojudo y cojudez","Cojudo es, en rigor, el animal macho no castrado (del latín coleus, testículo); en sentido vulgar, el tonto. La cojudez tiene varias acepciones.","Denegri acuña «cojudógeno», «cojudología» y otros; sostiene que el ser humano no será sapiente si no estudia su propia cojudez.","El toro entero es cojudo; el buey castrado solo lo es en sentido figurado.",0],
+ [1,"Polvo","Eyaculación y, por extensión, coito. Denegri prefiere la etimología «mors-pulvis»: polvo eres, y el orgasmo es una pequeña muerte.","Refuta la creencia de que cada hombre nace con un número fijo de «polvos contados»: el sistema nervioso es un condensador, no una ametralladora.","Una creencia popular puede sobrevivir siglos sin un solo dato que la respalde.",0],
+ [1,"Putamadre","Junta dos imágenes opuestas (la madre y la puta); por eso «de putamadre» llegó a significar «estupendo».","Defiende que el erotismo es actividad sexual sin fin procreativo, lo más humano de nuestra sexualidad.","«Está de putamadre» elogia; «tu putamadre» insulta: la misma palabra, dos polos.",0],
+ [1,"Conchetumadre lexicalizado","En su origen incitaba al incesto; hoy es solo un insulto mayor, sin esa carga, y por eso también lo dicen las mujeres.","Es un ejemplo de lexicalización: el sentido literal se pierde y queda solo la fuerza del insulto.","Pocos piensan en ninguna «concha» cuando lo gritan en la cancha.",0],
+ [1,"Huevonez","Neologismo de Denegri: el abstracto de huevón, equivalente a cojudez. En el Perú huevón no significa pusilánime, sino lerdo o imbécil.","Contra Martha Hildebrandt. Documenta «tío huevas» en 1919 y dice que la huevonez es «difluente»: se esparce por todas partes.","«Hacerlo por las puras huevas»: hacerlo sin ningún provecho.",0],
+ [1,"Cojudo no es apócope","Vargas Llosa dijo que «cojudo» era apócope de «cojonudo»: falso. La apócope suprime el final y daría «cojonud».","Es al revés: cojonudo deriva de cojudo, y este del latín coleus.","Antes de explicar una palabra, revisa qué significa el término técnico que usas.",0],
+ [2,"Tabú","Del polinesio «tapu», «cosa marcadísima»: significa a la vez sagrado y prohibido. Lo propio del tabú es ser una prohibición sin razón.","Cook oyó la palabra en Tonga en 1777. El plural correcto es «tabúes». La censura es «la estupidez en acción».","Prohibir un libro «porque sí», sin explicar qué daño causa.",1],
+ [2,"Harén","Del árabe «haram»: lo apartado, sagrado y prohibido. En español se dice con picardía, lejos de su sentido original.","No es sinónimo de serrallo: el serrallo es todo el palacio (del italiano serraglio, jaula) y el harén, solo una parte.","Decir «tiene un harén» es una broma; en árabe nombra un espacio sagrado.",0],
+ [2,"La palabra mágica","El eufemismo nace del tabú: se cree que nombrar algo lo atrae. Hay cinco causas del eufemismo según Carnoy.","Discrepa de Cela: no todo eufemismo busca limpiar lo sucio; el nombre de Dios se evita por respeto, no por asco.","Decir «el innombrable» o «aquel» en vez del nombre de quien temes.",0],
+ [2,"Obsceno","Su etimología es incierta. Denegri sostiene que el sentido primitivo de «obscenus» era «ominoso, de mal agüero».","Repasa hipótesis: ob + caenum (cieno), ob + scena (ante la escena), los oscos. Concluye que no se sabe con certeza.","Una palabra que usan jueces y censores sin que nadie sepa bien de dónde viene.",1],
+ [2,"Religión","Viene de «relegere» (releer, diligencia escrupulosa en el culto), según Cicerón; no de «religare» (ligar), según Lactancio.","Con «religare» se habría formado «religatio». La etimología ciceroniana es la más verosímil.","La explicación más bonita («lo que nos liga a Dios») no es necesariamente la verdadera.",0],
+ [2,"Mana","Poder sobrenatural, transmisible, que explica el éxito de una pesca o de un jefe (Melanesia, Polinesia). Hay equivalentes en todo el mundo.","Tesis de Denegri: el mana es poder social, no fuerza natural; una tempestad es «mánica» solo en sentido figurado.","Decir que alguien «tiene ángel» o «tiene buena estrella» es pensar en clave de mana.",0],
+ [2,"La importancia del nombre","Para el primitivo, el nombre es parte de la persona: quien lo conoce puede dañarla. De ahí apodos y nombres secretos.","Los egipcios creían que borrar el nombre de una tumba destruía al difunto.","Por algo los criminales usan alias y los dioses tienen «nombres secretos».",0],
+ [2,"Eufemismo y epéntesis","La «i» de Mérida evita decir «merda»: es una letra epentética, intercalada sin razón etimológica.","La calle cuzqueña «Sucia» fue rebautizada «Suecia».","Cambiar un nombre para que no suene feo es una forma de eufemismo.",0],
+ [2,"El pathos","El halo afectivo que protege una idea favorita de toda crítica. Es enemigo de la verdad y mantiene «falsedades edificantes».","Sumner; el lenguaje técnico expresa el máximo de idea y el mínimo de emoción; la interjección, lo contrario.","Defender una ley «porque protege a la familia» sin mirar sus efectos reales.",1],
+ [3,"Los escritores y la gramática","Un error gramatical no invalida una obra, pero despreciar la gramática sin dominarla es imperdonable.","Sábato llama «adverbios» a sustantivos; en Hombres de caminos (Gutiérrez) halla «pedir disculpas», «diferente a», «treinticinco».","Las disculpas no se piden: se ofrecen o se dan.",0],
+ [3,"Negligencia prosaica","Desatino en ideas, imágenes o gramática: el viejo de Hemingway con ojos jóvenes, el «vapor vibrante» de Valdelomar.","Palma escribe «pluma de ganso u otra ave de rapiña», como si el ganso fuera rapaz; Denegri dice ser el primero en notarlo.","Revisar la lógica de una imagen tanto como su ortografía.",0],
+ [3,"Desaseo de Ribeyro","Los años en Francia llenaron su prosa de galicismos y preposiciones mal puestas.","«Participar a», «me doy cuenta que», «de acuerdo a», «habían tocadiscos».","«Había tocadiscos»: el haber impersonal no se pluraliza.",0],
+ [3,"Vargas Llosa, «rey de la incuria»","Una vizcacha «grande como un conejo» (la vizcacha es mayor) y un cabo Lituma que dice «guapa» y «durmamos».","Denegri le cuestiona tanto la exactitud de los datos como la verosimilitud del habla de sus personajes.","Un policía de la sierra no habla como un académico madrileño.",0],
+ [3,"«Espúreo»","Barbarismo por espurio. Lo cometieron Casares, Marañón, Ortega, González Prada y Vallejo.","Rosenblat lo explica por ultracorrección y por analogía con los adjetivos en -eo (aéreo, óseo).","En un escrito jurídico, «hijo espurio» o «documento espurio»; nunca «espúreo».",1],
+ [3,"Pero, sin embargo","No es redundancia viciosa sino pleonasmo expresivo: se juntó para reforzar el débil «pero».","Uso por lo menos centenario (Yerovi). Distinto de «aterido de frío», que sí es redundancia.","«Lo vi con mis propios ojos» también es un pleonasmo aceptable.",0],
+ [3,"Titulaciones","En títulos de varias líneas no se deja al final de una línea un artículo, preposición o conjunción, ni se parte un grupo de palabras unitario.","Ejemplo: no separar «Partido» de «Demócrata» en «jefe del Partido Demócrata».","Al diagramar la carátula de tu informe, corta las líneas por unidades de sentido.",0],
+ [3,"Escribir como se habla","Contra Martos: L. A. Sánchez no escribía como hablaba. Nadie puede escribir como habla, y menos como actúa.","Con Goethe: lo escrito sustituye a lo hablado, y lo hablado a la «palabra actuada» (gestos, ademanes).","Una buena exposición oral transcrita literalmente suele leerse mal.",0],
+ [4,"Erratas del DRAE","El diccionario oficial (1970) tenía erratas como «dusoso», «réginen», «suceptible» y 63 problemas de fondo.","Con Casares: mejor criticar que callar. Con Cuervo: sigue siendo el mejor que tenemos.","Ni la fuente más autorizada exime de leer con espíritu crítico.",0],
+ [4,"Autopsia","La definición académica es «disparatada»: autopsia es «visión por uno mismo». El examen del cadáver es la necropsia.","«El gran rebuzno lo ha dado la mismísima Academia».","En medicina legal, lo propio es hablar de necropsia.",1],
+ [4,"Estado honesto","El DRAE llama así al estado de soltera: se infiere que la casada vive en estado deshonesto.","Rezago de la teología que llamaba «débito» al coito conyugal y dividía el cuerpo en partes honestas y deshonestas.","Una definición aparentemente neutra puede arrastrar un prejuicio moral.",1],
+ [4,"Esclavo","El DRAE lo define como quien carece de libertad por estar bajo dominio de otro: eso incluiría a presos y secuestrados.","Lo esencial es haber sido comprado y poder ser vendido: el esclavo es tratado como mercancía.","Un preso pierde su libertad, pero no es propiedad de nadie: no es esclavo.",1],
+ [4,"Ambivalencia","Término de Bleuler: dos sentimientos opuestos a la vez. La RAE lo rechazó en 1940 y lo admitió treinta años después.","Error del DRAE: lo contrario del amor no es el odio, sino la indiferencia.","Puedes amar y odiar a la vez a alguien; lo que mata la relación es que te dé igual.",0],
+ [4,"Infertilidad","«Infértil» es lo mismo que estéril: incapaz de concebir. No sirve para la mujer que concibe pero pierde el embarazo.","Propone «gestante semicapaz»: capacidad de concebir con semicapacidad para gestar.","Un término médico mal elegido confunde al paciente y al juez.",0],
+ [4,"Paidofilia y pederastía","Critica la definición académica de paidofilia: se refiere a niños, no a púberes ni adolescentes.","Etimológicamente paidofilia es amor (no sexual) a los niños y pederastía, amor apasionado; el uso reserva pederastía para el abuso.","En derecho penal la precisión del término importa: la edad define el tipo.",1],
+ [4,"Peculado eliminado","Fue «estupefaciente» que el DRAE 2001 eliminara peculado, justo cuando más peculados se cometen.","También señala la omisión de «peruanidad», mientras el DRAE sí admite «argentinidad».","Peculado: apropiación de fondos públicos por quien los administra.",1],
+ [5,"Aperturar","Está bien formado (como figura → figurar) y se distingue de abrir: se «apertura» una cuenta, pero se abre una lata.","Los neologismos tienen sus hados: adolescente, candor y joven fueron barbarismos en el siglo XVII.","«Aperturar un expediente» suena burocrático, pero no es un disparate.",0],
+ [5,"Las condiciones de Hartzenbusch","Un neologismo debe estar bien formado, ser necesario, comprensible, lógico, de raíz grecolatina, bello y usado por buenos escritores.","Aun así nada garantiza su éxito: «hematólatra» fracasó y «banal» triunfó.","Antes de inventar un término jurídico, comprueba si ya existe uno preciso.",0],
+ [5,"Surrealismo","El francés surréalisme debió traducirse superrealismo, sobrerrealismo o suprarrealismo.","Primera documentación de «surrealismo»: una carta de Cortázar de 1940. La RAE lo admitió en 1984.","Un calco mal hecho puede imponerse por puro uso.",0],
+ [5,"El sufijo -ez","Forma sustantivos abstractos desde adjetivos: acidez, cojudez. Defiende errabundez, machez, malditez, mulatez, palurdez.","Cada uno con su autoridad: d'Ors, Américo Castro, Rocío Silva Santisteban, Chirinos Soto, Yerovi.","«Machez» (arrojo temerario) no es lo mismo que machismo (abuso).",0],
+ [5,"Gallística y el sufijo -ística","Defiende «gallística» (arte de criar gallos de pelea) como balística o estilística.","Documenta decenas: criminalística, quechuística, vallejística, valsística…","«Criminalística» sigue el mismo molde que «gallística».",1],
+ [5,"Grado celsio","Propone castellanizar «grado Celsius» como grado celsio, igual que amperio, voltio o vatio.","Desde 1948, centígrado se reserva para ángulos y Celsius para temperatura.","«Hoy hace veinte grados celsios»: más castellano que «Celsius».",0],
+ [5,"Insiliado","Antónimo de exiliado: el que se queda en su patria, «impatriado». Creación del psicólogo José Luis Pinillos.","Exilio viene de exsilire, saltar afuera; el insiliado salta hacia adentro.","Quien vive bajo una dictadura sin salir del país y sin poder hablar es un insiliado.",1],
+ [5,"Artisticidad","Calidad de artístico. Denegri la acuñó en 1991; Lázaro Carreter se burló de ella en 1992 como «memez».","Denegri reivindica con ironía haber merecido la atención del director de la Academia.","Un neologismo puede nacer a la vez en dos sitios y ser objeto de burla.",0],
+ [5,"Tetamenta","Neologismo de García Márquez, de la familia de cornamenta, osamenta y vestimenta. Denegri le añadió nalgamenta y piernamenta.","Fidel Castro lo objetó por no estar en el DRAE: «no figura, pero debiera».","Un buen neologismo se reconoce porque encaja en una familia que ya existe.",0],
+ [6,"Condón","La historia del doctor Condom, médico de Carlos II, es probablemente un invento. Denegri prefiere el origen italiano «guantone».","La RAE lo admitió recién en 1992.","Desconfía de las etimologías que tienen un protagonista con el mismo nombre que la palabra.",0],
+ [6,"A lo mejor","Hoy significa «quizá»; antes significaba «de pronto, inesperadamente».","Hallazgo de Denegri: en el poema de Vallejo «A lo mejor, soy otro», la expresión tiene el sentido antiguo.","Leer un texto viejo con el sentido actual de las palabras lleva a malinterpretarlo.",1],
+ [6,"Insolencia y solencia","«Insolente» significaba originalmente «inusual»; de ahí lo descarado: lo que no se suele hacer.","Lo contrario, lo usual, es la «solencia», voz propuesta por Julián Marías.","«Sólito» es lo común; «insólito», lo raro.",0],
+ [6,"Exterminar","Su primer sentido era «desterrar», echar fuera de los términos del territorio, no matar.","En Cicerón y el Digesto, «exterminatio» es destierro; exterminar herejes era expulsarlos.","Al leer fuentes romanas o canónicas, «exterminar» puede significar desterrar.",1],
+ [6,"Sofisticado","En español significaba solo «adulterado, falsificado». El sentido de «refinado» es un anglicismo.","Las acepciones inglesas entraron al DRAE en 1992 y 2001.","Un «documento sofisticado» en un texto antiguo es un documento falsificado.",1],
+ [6,"Snob","La etimología «sine nobilitate» es una amable invención. En Londres (1781) significaba «zapatero remendón».","Thackeray le dio su sentido actual en 1848. Castellanización: esnob.","Las etimologías de diccionario de bolsillo suelen ser leyendas simpáticas.",0],
+ [6,"Idiota","Del griego idiótes: particular, lego, el que no participa en lo público. El sentido médico es del siglo XIX.","Unamuno lo usa en sentido griego; Sancho es «aquel sublime idiota».","Para los atenienses, el que no se ocupaba de los asuntos públicos era un idiota.",1],
+ [6,"Tentación","En latín «temptare» era tocar, tantear, probar. El sentido de instigación al mal lo dieron los autores eclesiásticos.","El DRAE 2001 quitó la maldad de la definición, aunque la tentación sigue ligada a lo indebido.","La «tentativa» de delito comparte raíz con tentación: intentar, probar.",1],
+ [6,"Abracadabra","Palabra cabalística curativa que se escribía en triángulo. Lo más probable: del hebreo «pronuncia la bendición».","Serenus Sammonicus recetaba llevarla colgada nueve días. Derivado: abracadabrante, en Vallejo y L. A. Sánchez.","Una fórmula mágica que terminó en los shows infantiles de magia.",0],
+ [6,"Rufián","El que trafica con mujeres públicas. Corominas lo deriva de rufus (pelirrojo), por las pelucas rubias de las meretrices romanas.","En América, cabrón también significa rufián.","En el Perú el rufián comete delito; la prostituta, no.",1],
+ [7,"Amarcigado","Tez parda, amarillenta y rojiza, como bronceada. Fue color apreciado; hacia 1925 tomó un matiz despectivo.","Obsoleto desde mediados del siglo XX. San Martín no era negro, como se dijo: era amarcigado.","Las palabras para el color de piel revelan las jerarquías raciales de su época.",0],
+ [7,"Plaza Mayor","Lo correcto es Plaza Mayor: la plaza fundadora. Plaza de Armas es la de los cuarteles.","Palma la llama Plaza Mayor 48 veces y Plaza de Armas solo una.","La plaza principal de Lima es, en rigor, su Plaza Mayor.",0],
+ [7,"Peruanidad","Usual desde 1942 (Víctor Andrés Belaunde): lo que hace del Perú una nación, una patria y un Estado.","El DRAE admite argentinidad, pero no peruanidad: ¿qué hicieron los académicos argentinos que no hicieron los nuestros?","Una identidad que aún no figura en el diccionario oficial.",0],
+ [7,"Flor de la canela","Locución que encarece lo más fino y selecto. Chabuca la usó para Victoria Angulo. No es literal: la canela no tiene flor.","Refuta que fuera un eufemismo para «lo Otro étnico»: es una expresión ponderativa.","Interpretar un texto exige conocer las expresiones de su época.",0],
+ [7,"Ayayero","Creación del gobierno de Velasco: los aduladores que respondían «¡Ayayay, mi General!».","No es documentable antes de 1968 y está en el DRAE desde 2001. Augusto Ferrando fue «uno de los fundadores del ayayerismo».","El funcionario que aplaude todo lo que dice el jefe es un ayayero.",1],
+ [7,"Hacer el avión","Engañar, ensartar. Viene de la llave «El avión» del cachascanista «El Yanqui», en los años 50.","Una expresión popular con origen preciso en la lucha libre limeña.","«Me hicieron el avión con el depa»: me estafaron con el departamento.",1],
+ [7,"Rayarse","Enloquecer. Viene del disco rayado que repite el mismo surco, como el loco su idea fija («la tema»).","No es anterior a 1948, año del disco de vinilo, que sí se rayaba.","La tecnología también crea palabras: el disco de vinilo dio «rayarse».",0],
+ [7,"Gallística: ajiseco, cazilí, carmelo, traba","Un vocabulario técnico completo: plumajes (ajiseco, carmelo, cazilí) y aparejos (la traba).","Carmelo alude al hábito pardo y blanco de los carmelitas; cazilí es negro con tornasoles azules.","Palma: «Para gallo sin traba, todo terreno es cancha».",0],
+ [7,"Chicago y de polendas","«Chicago» era el inodoro hasta mediados del siglo XX; «de polendas», «de gran calidad», quizá del italiano polenta.","Voces que se oyen cada vez menos y que Denegri documenta antes de que se pierdan.","«Una fiesta de polendas» es una fiesta excelente.",0],
+ [8,"La mujer engancha al hombre por delante y por detrás","La mujer permite al varón transgredir dos prohibiciones: la del incesto (la trata como madre) y la de la homosexualidad.","Ensayo sexológico con apoyo en Havelock Ellis y la noción de lo apotropaico (lo que protege del mal de ojo).","Un ensayo provocador que conviene leer como hipótesis, no como dato.",0],
+ [8,"Notas sobre la mujer","Nulípara, sexángula, virago, colchonable, «unikini». El bikini no tiene prefijo «bi-»: es el nombre de un atolón.","Furor uterino y satiriasis son antiguallas que revelan el temor masculino a la lujuria femenina.","«Semibikini» es más correcto que «unikini».",0],
+ [8,"Muliebritá","Significa feminidad (latín muliebritas), no «sexualismo», como tradujo Arona.","Para los teólogos, mujer = carne = pecado: en un índice de Suárez, «Mujer, véase escándalo».","Una mala traducción puede cargar de prejuicio una palabra neutral.",0],
+ [8,"Virgografía","Término de Carlos Alberto Seguín: el afán de negar o aguar el sexo, más dañino que la pornografía.","«Virgo» se emparenta con vir (varón), virere (verdecer) y el griego orgé (de donde orgía y orgasmo).","Una educación sexual que lo esconde todo también hace daño.",0],
+ [8,"Metrosexual","Hombre muy pendiente de su arreglo, sin ser afeminado. Etimológicamente es incongruente: metro- significa «útero».","Creado por Mark Simpson en 1994. Es una muestra de la despolarización de los sexos.","Una palabra mal formada puede imponerse si nombra algo real.",0],
+ [8,"Burdel y casa de tolerancia","Burdel fue eufemismo; hoy es disfemismo. «Casa de tolerancia» es un galicismo inútil.","En el Perú la prostitución es legal; el proxeneta y el rufián son delincuentes. La «casa de cita» alquila cuartos por horas.","Lo «tolerado» en Francia era el proxenetismo, no la prostitución.",1],
+ [8,"Calipigia","Sustantivo: la belleza de las nalgas femeninas. No es un «sobrenombre» de las estatuas de Venus.","Misma raíz que esteatopigia: adiposis exagerada de las nalgas.","Un diccionario de arte puede equivocarse en la categoría gramatical.",0],
+ [8,"Los amantes de Oholibá","En Ezequiel 23:20 no se habla del flujo seminal, sino del miembro «como el de los caballos».","Lo traducen bien la Bover-Cantera y la Biblia de Jerusalén; las demás versiones dicen «flujo».","Comparar traducciones de un mismo texto revela lo que cada una suaviza.",0],
+ [9,"Soledad y solitariedad","El que está solo puede estarlo sin quererlo; el solitario elige y ama la soledad.","Eremofilia (cultura tibetana) frente a eremofobia (Occidente gregario). Con Ortega, la soledad es un «herrero trascendente».","Estar solo en una fiesta no es lo mismo que retirarse a estudiar.",0],
+ [9,"Numquam me alienabis","Alienar es hacer ajeno: transmitir un dominio o sacar a uno de sí. La cosificación es perder la conciencia de la propia alienación.","Hegel, Marx, Fromm; el médico obligado a hacer de torero está alienado; si ya no se da cuenta, está cosificado.","En derecho civil, «enajenar» un bien es transferir su propiedad.",1],
+ [9,"Hibris","Orgullo desmedido, endiosamiento: el gran pecado de Hitler. Para los griegos destruía las virtudes y llevaba a la locura.","No confundirla con la conciencia de la propia valía (Beethoven, Balzac, Unamuno).","El gobernante que se cree por encima de la ley comete hibris.",1],
+ [9,"Rencor","«Enojo retenido» (Scheler), «ira envejecida». A diferencia de la enemistad, se encubre hasta vengarse.","El latín rancor designa a la vez el rencor y lo rancio.","El rencoroso sonríe hoy y cobra la cuenta mañana.",0],
+ [9,"Cronos, Aión, Kairós","Tres tiempos griegos: el que devora, el transcurso indefinido y el momento oportuno de la decisión.","Los hombres se pierden por no reconocer su kairós; en lo secular equivale al timing.","Presentar un recurso en el momento justo es tener kairós.",1],
+ [9,"Pobra y pobreza interior","Pobre no tiene femenino (pobra es la mendiga). Hay pobreza material, espiritual y de vida interior.","Con Nugent: el pensamiento conservador separó el discurso de la pobreza del de la justicia.","Tratar la pobreza solo como caridad, y no como problema de justicia.",1],
+ [9,"Entropía","Medida del desorden de un sistema: el universo tiende al desorden y al frío. Los seres vivos son sistemas abiertos.","Con Mosterín: la energía total se conserva, pero se degrada hasta no poder producir trabajo.","El café se mezcla con la leche y nunca se separa solo.",0],
+ [9,"Virtud y hombría","Virtud viene de vir (varón): fuerza, eficacia, excelencia moral. No es obediencia ni inhibición.","Distingue hombría (entereza), machez (arrojo temerario) y machismo (abuso).","La «mujer virtuosa» no es la sumisa, sino la que obra bien con firmeza.",0],
+ [9,"Cronopios y famas","Categorías lúdicas de Cortázar: los famas, previsores e «infravida»; los cronopios, espontáneos y «supervida».","Denegri comenta el odio de los hijos a los padres (Fromm) y registra 247 usos de «cronopio» en las cartas de Cortázar.","El que planifica todo frente al que improvisa y vive intensamente.",0],
+ [9,"Criptomnesia","Memoria oculta: reproducir sin saberlo algo leído antes (Jung).","Nietzsche copió en el Zaratustra, sin saberlo, un relato que había leído de niño.","Puede haber plagio sin intención: la criptomnesia.",1],
+ [10,"El porqué de los dichos","Dichos con historia: «ser un as» era insulto (de asno), «hablar adefesios» viene de la epístola a los Efesios.","Homenaje a José María Iribarren; «de la ceca a la meca» es una rima sin significado.","Muchos dichos tienen explicaciones inventadas después.",0],
+ [10,"Comentarios gatunos","El original es «buscarle cinco pies al gato» (con el rabo); «haber gato encerrado» alude a una bolsa de dinero de piel de gato.","«Estar pa'l gato» viene de la calle del Gato en Lima, donde había un refugio para curas ancianos.","Un refrán puede deformarse hasta perder la lógica que tenía.",0],
+ [10,"Palma, lexicógrafo","Palma no tenía la formación de Arona, pero sí gracia. Propuso palabras que luego entraron al DRAE: auroral, bebestible.","Comete incongruencias: rechaza «confraternizar» y luego lo usa.","Un escritor puede ser buen lexicógrafo sin ser filólogo de oficio.",0],
+ [10,"Usos de autores","Gálvez (gulusmeador), Delgado (personula), Ingenieros (exitista), Gamarra (presupuestívoro), Galdós (cacoquimio).","Cada libro leído deja un puñado de palabras dignas de fichar.","«Presupuestívoro»: el que vive del presupuesto del Estado.",1],
+ [10,"Antología articulística","González Prada: «conchícola», el que solo vive para sí. Segura: en el Perú descienden los hombres graves y ascienden los leves.","Sobre El artículo periodístico de Pinto Gamboa; «volver a repetir» es redundante.","El conchícola de hoy es el que solo piensa en su beneficio.",0],
+ [10,"Desaristamiento de las verba sordida","Una grosería repetida pierde filo, como piedra que rueda; bien puesta, da en el blanco.","L. A. Sánchez sobre los «jodidos» de Vargas Llosa; la frase de Maúrtua a Cornejo en Londres.","Un insulto en cada frase cansa; uno solo en el momento justo pesa.",0],
+ [10,"La acumulación de nombres","Pablo Diego José Francisco de Paula Juan Nepomuceno… Ruiz Picasso: más nombres, más protección divina.","Origen mágico-religioso: cada santo del nombre era un protector.","Tu partida de nacimiento también guarda creencias de tu familia.",0]
+];
+
+var CHAIN=[
+ [1,"Punto de partida","El libro empieza por lo más vetado: las lisuras peruanas, estudiadas con documentos y fechas."],
+ [2,"La causa","Esas palabras son vetadas por el tabú y la creencia mágica en el poder de la palabra."],
+ [3,"Nadie se salva","Hasta los grandes escritores cometen errores: la lengua exige cuidado constante."],
+ [4,"Ni la Academia","El diccionario oficial también yerra, tarda y moraliza; hay que leerlo críticamente."],
+ [5,"La lengua crece","Por eso hacen falta neologismos bien formados y un criterio para admitirlos."],
+ [6,"Mirar atrás","La etimología muestra cómo cambian los sentidos y desmonta leyendas."],
+ [7,"Lo nuestro","El habla peruana guarda voces, oficios y política que merecen registro."],
+ [8,"El cuerpo","El vocabulario del sexo revela la hipocresía y la moral teológica de una sociedad."],
+ [9,"Pensar","Palabras precisas permiten pensar mejor: soledad, alienación, hibris, kairós."],
+ [10,"Leer como lexicógrafo","Leer con fichero en mano y saber cuándo una palabra, incluso una lisura, está bien puesta."]
+];
+
+var TABLE=[
+ [1,"Léxico obsceno","¿Se pueden estudiar las lisuras?","Carajo, chucha, cojudo, polvo","Lo vulgar también tiene historia"],
+ [2,"Tabú y eufemismo","¿Por qué hay palabras prohibidas?","Tabú, harén, obsceno, mana","La censura es estupidez en acción"],
+ [3,"Errores de escritores","¿Los grandes escriben mal?","Espúreo, pedir disculpas, vizcacha","La gramática no es un adorno"],
+ [4,"Críticas a la RAE","¿El diccionario siempre acierta?","Autopsia, estado honesto, esclavo","Leer la autoridad con crítica"],
+ [5,"Neologismos","¿Cuándo inventar una palabra?","Aperturar, surrealismo, insiliado","Bien formada y necesaria"],
+ [6,"Etimología","¿De dónde vienen las palabras?","Exterminar, idiota, condón, snob","El sentido cambia con los siglos"],
+ [7,"Habla peruana","¿Qué dicen de nosotros?","Ayayero, amarcigado, Plaza Mayor","Registrar antes de que se pierdan"],
+ [8,"Sexo y mujer","¿Por qué tanta hipocresía?","Virgografía, metrosexual, burdel","Nombrar el sexo con precisión"],
+ [9,"Palabras-concepto","¿Una palabra cambia el pensar?","Solitariedad, alienación, hibris","Precisar es pensar"],
+ [10,"Dichos y autores","¿Qué enseñan otros autores?","Ser un as, conchícola, verba sordida","Cada lectura deja palabras"]
+];
+
+var LESSONS=[
+ ["Toda palabra tiene historia.","Incluso las lisuras: se pueden fechar, documentar y explicar con el mismo rigor que cualquier término culto."],
+ ["El tabú no es una razón.","Prohibir una palabra sin explicar por qué es pensamiento mágico; la censura es «la estupidez en acción»."],
+ ["Ni el diccionario oficial es infalible.","La RAE yerra, tarda y moraliza; hay que consultarla, pero con criterio propio."],
+ ["Un neologismo vale si está bien hecho.","Bien formado, necesario, comprensible y usado por buenos escritores: ni purismo ni manga ancha."],
+ ["La precisión es una forma de respeto.","Al lector, a la verdad y a uno mismo: decir «necropsia», «espurio» o «enajenar» con exactitud también es pensar mejor."]
+];
+
+var QUIZ=[
+ ["Según Denegri, ¿qué es lo propio del tabú?",["Ser una prohibición escrita en la ley","Ser una prohibición sin razón que la explique","Ser una costumbre solo polinesia","Ser un castigo religioso"],1,"El tabú es una prohibición inmotivada, «sin porqué», y significa a la vez sagrado y prohibido."],
+ ["¿Qué significa etimológicamente «autopsia»?",["Examen de un cadáver","Visión por uno mismo","Corte del cuerpo","Estudio de los órganos"],1,"Auto- + opsis: verse a sí mismo. El examen del cadáver es la necropsia."],
+ ["¿Cuál era el primer sentido de «exterminar»?",["Matar a todos","Desterrar, echar fuera del territorio","Quemar","Excomulgar"],1,"En Cicerón y el Digesto, exterminatio es destierro."],
+ ["¿Qué critica Denegri del uso de «espúreo»?",["Que es un arcaísmo","Que es un barbarismo por espurio","Que es un galicismo","Que es una palabra obscena"],1,"Se dice espurio. El error se explica por ultracorrección y por analogía con aéreo u óseo."],
+ ["¿Qué es un «insiliado»?",["Un preso político","El que se queda en su patria, opuesto al exiliado","Un extranjero naturalizado","Un desterrado que vuelve"],1,"Neologismo del psicólogo José Luis Pinillos: el exiliado salta afuera; el insiliado, adentro."],
+ ["¿Con qué gobierno nace la palabra «ayayero»?",["El de Leguía","El de Velasco","El de Odría","El de Fujimori"],1,"No es documentable antes de 1968; nace entre los aduladores de Velasco."],
+ ["¿Qué diferencia hay entre soledad y solitariedad?",["Ninguna, son sinónimos","El solitario elige y ama su soledad; el que está solo puede no quererlo","La solitariedad es una enfermedad","La soledad es elegida"],1,"El solitario es eremófilo; muchos solos sufren eremofobia."],
+ ["Según Denegri, ¿qué es lo contrario del amor?",["El odio","La indiferencia","El rencor","El miedo"],1,"Así corrige la definición académica de ambivalencia."],
+ ["¿Por qué critica la definición académica de «esclavo»?",["Porque es demasiado corta","Porque incluiría a presos y secuestrados","Porque usa una palabra en desuso","Porque es un galicismo"],1,"Lo esencial del esclavo es haber sido comprado y poder ser vendido."],
+ ["¿Qué ilustra la frase de Maúrtua a Cornejo al final del libro?",["Que las groserías siempre sobran","Que una grosería bien puesta tiene precisión y fuerza","Que hay que evitar el humor","Que el tartamudeo impide hablar"],1,"Frente al «jodido» repetido, que pierde aristas, una verba sordida oportuna da en el blanco."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las '+PARTS.length+' secciones</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Qué dice el libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Sección</th><th>Pregunta</th><th>Palabras clave</th><th>Lección</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las secciones y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
