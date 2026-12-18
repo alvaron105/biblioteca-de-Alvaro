@@ -19,6 +19,7 @@ Estructura:
   rebelion/index.html   -> guía de "Rebelión en la granja" (George Orwell)
   poder/index.html      -> guía de "El poder" (Bertrand Russell)
   tiempo/index.html     -> guía de "Historia del Tiempo" (Stephen Hawking)
+  caballero/index.html  -> guía de "El caballero de la armadura oxidada" (Robert Fisher)
 
 Para añadir un libro nuevo: crea una carpeta (por ejemplo "economia") con su index.html
 y agrega una tarjeta <a class="book" ...> en la portada.

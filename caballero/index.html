@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de El caballero de la armadura oxidada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de El mito de Sísifo. Diez capítulos, cada uno con su color; tarjetas con idea, pasaje del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de El caballero de la armadura oxidada</h1>
+    <p class="lede">La fábula de Robert Fisher (1993) en siete capítulos, explicada con una pregunta, una idea por tema, la escena del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige un capítulo en la línea de capítulos.</span>
+      <span><b>2.</b> Lee la idea, la escena y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Un caballero que se esconde tras su armadura queda atrapado y pierde a su familia.</div>
+    <div><b>El mecanismo</b>Soledad, silencio, conocimiento de sí, valor y entrega: cada castillo suelta una parte de la armadura.</div>
+    <div><b>La advertencia</b>Solo se ama a otros en la medida en que uno se ama; las lágrimas y la responsabilidad liberan.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Capítulos del libro"></nav>
+  <p class="tlnote">Los capítulos 1 y 2 son el problema y la búsqueda; el 3, la decisión de subir; del 4 al 6, los tres castillos; el 7, la cima.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: Sam, dragón, lágrimas)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan los capítulos</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada capítulo, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>El caballero de la armadura oxidada</i> (Robert Fisher, 1993; traducción de Verónica d’Ornelles Radziwill). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas ligados a responsabilidad, deberes familiares, consentimiento e imparcialidad.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"El dilema del caballero",s:"Una armadura que no se quita",g:"Antes del viaje",c:"var(--p1)",
+  q:"¿Qué le pasa a quien necesita demostrar a cada rato que es bueno?",
+  r:"El caballero se cree bueno, generoso y amoroso, y lo demuestra en cruzadas y rescates. Se enamora de su armadura hasta no quitársela nunca. Su esposa Julieta le exige que se la quite y, cuando lo intenta, el yelmo y la visera no ceden. Sale a buscar ayuda y el bufón le habla de Merlín.",
+  f:[["Qué ocurre","La armadura se atasca y la familia lo amenaza con irse; el caballero parte a buscar a Merlín."],["Armadura","La imagen de caballero ejemplar, que lo aísla y lo adormece."],["Para recordar","Lo que protege puede volverse una cárcel."]]},
+ {id:2,t:"En los bosques de Merlín",s:"Perdido, débil y obligado a escuchar",g:"Antes del viaje",c:"var(--p2)",
+  q:"¿Qué pasa cuando el caballero deja de correr y se detiene a aprender?",
+  r:"Tras meses perdido, el caballero encuentra a Merlín. Los animales lo alimentan, Merlín le da a beber «Vida» con una caña y le hace preguntas que no sabe responder. Empieza a oír a Ardilla y a Rebeca. La carta en blanco de Cristóbal lo hace llorar por primera vez.",
+  f:[["Qué ocurre","Merlín lo cuida, lo cuestiona y le muestra que su hijo no lo conoce."],["Armadura","La mente que lo sabe todo y no escucha."],["Para recordar","No se puede correr y aprender a la vez."]]},
+ {id:3,t:"El Sendero de la Verdad",s:"La decisión de subir",g:"El camino",c:"var(--p3)",
+  q:"¿Por qué elige un camino empinado si podía volver al conocido?",
+  r:"Merlín le enseña dos senderos: el que lo trajo, hecho de miedo, avaricia y celos, y el de la Verdad. El caballero decide subir a pie, sin espada, con Ardilla y Rebeca. Debe cruzar tres castillos con una llave dorada. Una parte de la visera se oxida y cae por sus lágrimas.",
+  f:[["Qué ocurre","Elige el sendero, deja su espada y su caballo, y se oxida parte de la visera."],["Armadura","El hábito de pelear y de esperar que otros llenen sus vacíos."],["Para recordar","La batalla ahora es aprender a amarse."]]},
+ {id:4,t:"El Castillo del Silencio",s:"Estar solo para oírse",g:"Los tres castillos",c:"var(--p4)",
+  q:"¿Qué se descubre cuando se calla el ruido propio?",
+  r:"Es una sucesión de habitaciones cada vez más pequeñas, sin ruido. Un rey que también recorre el sendero le explica que el trabajo debe hacerse en soledad. El caballero reconoce su miedo a estar solo, siente el dolor de Julieta y oye la voz de su yo verdadero, a quien llama Sam. Al salir, ha pasado mucho tiempo y su yelmo se ha oxidado.",
+  f:[["Qué ocurre","Cruza cuatro habitaciones, llora por Julieta y conoce a Sam."],["Armadura","Hablar sin parar y bajar la visera para no oír."],["Para recordar","Las habitaciones se achican porque se acerca a sí mismo."]]},
+ {id:5,t:"El Castillo del Conocimiento",s:"Necesidad, amor y ambición",g:"Los tres castillos",c:"var(--p5)",
+  q:"¿Qué ama el caballero cuando dice que ama?",
+  r:"La luz del castillo crece a medida que el caballero comprende. Descubre que confundió la necesidad con el amor, que culpaba a Julieta por no mirarse a sí mismo y que no se amaba. El espejo le muestra su yo verdadero. Bajo el manzano, Merlín distingue la ambición de la mente de la ambición del corazón.",
+  f:[["Qué ocurre","Tres inscripciones, el espejo y el manzano; sale casi sin armadura."],["Armadura","Necesitar la aprobación y el amor de los demás."],["Para recordar","Solo se ama a otros en la medida en que uno se ama."]]},
+ {id:6,t:"El Castillo de la Voluntad y la Osadía",s:"El dragón del miedo y la duda",g:"Los tres castillos",c:"var(--p6)",
+  q:"¿Cómo se vence un miedo que parece real?",
+  r:"Un dragón gigante, el Dragón del Miedo y la Duda, bloquea la entrada. Merlín no acude y el caballero huye. Comprende que el dragón y su fuego son ilusiones y vuelve cantando que el miedo y la duda son ilusiones. El dragón se encoge hasta desaparecer, pero avisa que volverá. El castillo se esfuma porque ya posee lo que debía aprender allí.",
+  f:[["Qué ocurre","Huye una vez, vuelve, avanza sin retroceder y el dragón se achica."],["Armadura","El miedo y la duda sobre sí mismo."],["Para recordar","El dragón solo existe si se cree en él."]]},
+ {id:7,t:"La cima de la verdad",s:"Soltar para ser libre",g:"La cima",c:"var(--p7)",
+  q:"¿Qué hay que soltar para conocer lo desconocido?",
+  r:"En la última pared, una inscripción dice que quien se aferra a lo conocido no puede conocer lo desconocido. Sam le pide soltarse y confiar. El caballero se deja caer, revisa su vida sin juzgar ni excusarse y asume toda la responsabilidad. Cae hacia arriba, llega a la cima y llora de gratitud. Las lágrimas calientes derriten el peto y se siente uno con el universo.",
+  f:[["Qué ocurre","Se suelta, asume la responsabilidad y la armadura desaparece."],["Armadura","La identidad, las creencias y los juicios a los que se aferraba."],["Para recordar","Es la causa de su vida y no el efecto."]]}
+];
+
+/* [parte, tema, idea, escena del libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"El caballero y su imagen","Se cree bueno, generoso y amoroso, y siente que debe demostrarlo luchando. Su armadura brillante se convierte en su identidad.","Rescata damiselas incluso cuando no querían ser rescatadas y llega a ponerse la armadura para cenar y dormir.","Alguien que solo se siente valioso por su cargo, su título o su fama.",0],
+ [1,"La familia ausente","Mientras él busca batallas y admira su armadura, Julieta y Cristóbal viven con un retrato en lugar de un padre.","Cristóbal pregunta cómo es su padre y su madre le señala el cuadro junto a la chimenea.","Un padre que trabaja todo el día y casi no conoce a sus hijos.",1],
+ [1,"Amar la idea de rescatar","Julieta le dice que él amaba la idea de rescatarla y no a ella. Amar un papel no es amar a la persona.","Ella le pide que se quite la armadura para ver quién es en realidad.","Quien ayuda para sentirse héroe, más que para atender lo que el otro necesita.",0],
+ [1,"El ultimátum","Julieta amenaza con irse con Cristóbal si no se quita la armadura. Solo entonces el caballero decide intentarlo, pero ya no puede.","El yelmo no se mueve y la visera, que abría para comer, está atascada.","Una pareja que pone un límite claro y recién entonces el otro reacciona.",0],
+ [1,"La armadura que no deja sentir","El herrero, el más fuerte del reino, no logra abrirla. El caballero tampoco siente los golpes ni el plato que le lanzan.","Se da cuenta de que lleva tanto tiempo con la armadura que olvidó cómo se sienten las cosas sin ella.","Quien lleva años sin emocionarse y ya no recuerda cómo era.",0],
+ [1,"Bolsalegre y la pista de Merlín","El bufón le dice, en rima, que todos tenemos alguna armadura, que la suya ya la encontró y que debe buscar a Merlín.","Cuando el caballero le estrecha la mano, casi le tritura los dedos con el guantelete.","Un amigo que bromea, pero dice la verdad que nadie más se atreve a decir.",0],
+
+ [2,"Perdido y débil","Sin su caballo ni su fama, el caballero no sabe qué comer ni cómo beber. Descubre cuánto no sabía.","No distingue bayas venenosas y casi se ahoga dos veces al meter la cabeza en un arroyo.","Un directivo que, sin su equipo, no sabe hacer tareas simples.",0],
+ [2,"La Vida con pajita","Merlín le da a beber «Vida», amarga al principio y deliciosa cuando se acepta. La vida mejora cuando se deja de resistirla.","Merlín inventa la pajita con una caña para que beba por un orificio de la visera.","Un problema que pesa menos cuando se acepta que ya ocurrió.",0],
+ [2,"Preguntas con preguntas","Merlín le pregunta por qué tenía que demostrar que era bueno, si realmente lo era. Quien lo es no necesita probarlo.","El caballero se duerme para no pensar en eso, como solía hacer con casi todo.","Alguien que se pasa el día justificándose ante los demás.",0],
+ [2,"La Fuente y la mente","Merlín dice que la mente es limitada y que el origen de todo es la Fuente. La mente inteligente es la que lo atrapó.","Le explica que pasado, presente y futuro son uno cuando se está conectado a la Fuente.","Quien se queda rumiando una idea y no logra sentirla.",0],
+ [2,"Ardilla y Rebeca","Empieza a entender a los animales porque se vuelve sensible a lo que sienten. La gente no los oye porque no escucha.","La ardilla le reprocha haberse sentado sobre su cola y la paloma no soporta su orgullo.","Escuchar de verdad a un amigo, sin interrumpirlo.",0],
+ [2,"Un don debe ser aceptado","Merlín le advierte que volver con su familia solo vale si ellos lo aceptan; si no, el regreso es una carga.","Sugiere que le pregunte a Cristóbal si lo quiere de vuelta.","Querer volver con alguien sin preguntarle si lo desea.",1],
+ [2,"La carta en blanco","La respuesta de Cristóbal es una hoja vacía: el niño no conoce lo suficiente a su padre. Es su primer llanto.","Llora tanto que su yelmo se llena de lágrimas y se duerme.","Un hijo que no sabe qué decir a un padre que casi no ve.",1],
+
+ [3,"Un primer paso: llorar","Merlín le dice que su llanto es el primer paso para liberarse. Las lágrimas auténticas rompen defensas.","Le pide que lo haga por sí mismo y no para recuperar a su familia.","Dejar de ocultar el dolor en lugar de «aguantar».",0],
+ [3,"Dos senderos","El sendero de siempre lleva a la deshonestidad, la avaricia, el odio, los celos, el miedo y la ignorancia. El de la Verdad es empinado.","La gente suele ignorar el sendero por el que transita.","Seguir las costumbres de siempre sin verlas.",0],
+ [3,"La llave y los tres castillos","Merlín le da una llave dorada para tres castillos: Silencio, Conocimiento y Voluntad y Osadía. No hay princesas que rescatar.","Para llegar a la cima no se puede rodear los castillos, hay que atravesarlos.","Un curso con tres exámenes que no se pueden saltar.",0],
+ [3,"Dejar la espada","La batalla es otra: aprender a amarse. No se gana con espada, por eso la deja, y tampoco puede llevar el caballo.","Merlín le dice que lo llame si algo lo supera.","Ir a una negociación sin amenazas, solo con honestidad.",0],
+ [3,"Las lágrimas oxidan","Una parte de la visera se rompe y cae. Sus lágrimas la oxidaron, de modo que sentir lo que siente la deshace.","Rebeca le explica que las lágrimas por la carta en blanco corroyeron el acero.","Una conversación sincera que derrumba una barrera de años.",0],
+ [3,"Aceptar, no esperar","Los animales aceptan; los humanos esperan y por eso se decepcionan. La decepción nace de lo que se esperaba.","Recuerda a su niñera, que decía que tenía una cara que solo una madre podía amar.","Alguien que se frustra porque el día no salió como imaginó.",0],
+ [3,"Entrar solo","Ardilla y Rebeca lo acompañan hasta la puerta, pero cada castillo se recorre en soledad.","Le dicen que se encontrarán «al otro lado».","Un examen oral: el que estudia puede acompañarte, pero no rendirlo por ti.",0],
+
+ [4,"Un castillo sin ruido","El Castillo del Silencio no tiene puertas visibles ni sonidos. Su silencio es más fuerte que cualquier soledad que conocía.","Ni el fuego de la chimenea hace ruido, y solo se oye su armadura.","Un cuarto sin teléfono, donde por primera vez uno se oye pensar.",0],
+ [4,"El rey también está atrapado","El rey regresa una y otra vez al sendero para aprender más de sí mismo. Nadie termina de recorrerlo.","Le explica que acompañado solo mostraba su mejor imagen y por eso no veía la puerta.","Un profesional que sigue estudiando aunque ya sea experto.",0],
+ [4,"El miedo a estar solo","Cuando se calla, admite que siempre tuvo miedo a la soledad. Reconocerlo hace aparecer la puerta.","Canta canciones de batalla una y otra vez hasta quedarse sin voz.","Encender la televisión apenas se queda en casa para no pensar.",0],
+ [4,"Hablar para no sentir","Habló toda la vida para llenar el vacío y se perdió el presente. Cuando se quedó quieto, descubrió que no escuchaba a nadie.","Recuerda su infancia entre libros y cómo hablaba solo cuando no había quién escuchara.","Alguien que habla de lo que hará, sin disfrutar lo que hace.",0],
+ [4,"Escuchar a Julieta","Se da cuenta de que bajaba la visera para no oír la tristeza de su mujer. Siente su dolor y llora por otra persona.","Su llanto inunda la habitación y apaga el fuego de la chimenea.","Reconocer que uno ignoró a quien se lo dijo muchas veces.",1],
+ [4,"Sam, el yo verdadero","Una voz interior se presenta como su verdadero yo, más real que el que él llamaba así. Lo llama Sam.","Sam le dice: «Yo soy tú» y le explica que habla porque por fin hay silencio.","Esa vocecita honesta que solo oímos cuando nada nos distrae.",0],
+ [4,"El tiempo cambia","En el castillo pasó mucho tiempo, aunque para él fue una noche. Su yelmo se oxidó por completo y se afeita la barba.","Ardilla dice que pudo haber recogido más de cinco mil nueces mientras estaba dentro.","Pasar horas absorto en algo y creer que fueron minutos.",0],
+
+ [5,"La luz del conocimiento","El castillo está a oscuras y se ilumina a medida que él comprende. Cuanto más sabe de sí, más luz hay.","La primera inscripción dice que el conocimiento es la luz que ilumina el camino.","Entender un tema difícil y que de golpe todo se aclare.",0],
+ [5,"Necesidad y amor","Él necesitaba a Julieta y a Cristóbal: su belleza, su cuidado, su hijo-heredero. Confundió esa necesidad con amor.","La inscripción pregunta si ha confundido la necesidad con el amor.","Querer a alguien por lo que hace por uno, más que por quien es.",1],
+ [5,"Culpar al otro","Le convenía culpar a Julieta de su bebida para no mirar cómo él la había cargado y abandonado.","Recuerda las mudanzas que ella hacía sola mientras él estaba en torneos.","Responsabilizar a la pareja de algo que se ayudó a causar.",1],
+ [5,"Amarse para amar","No se amaba a sí mismo, por eso necesitaba el amor de todos. Solo se ama a otros en la medida en que uno se ama.","Al admitirlo, aparece una luz hermosa y la mano de Merlín en su hombro.","Pedir cariño constantemente porque uno no se lo da.",0],
+ [5,"El espejo del yo verdadero","El espejo no muestra el aspecto, sino cómo es de verdad. Ve amabilidad, inteligencia y compasión.","El caballero piensa que no debía probar nada, porque ya era bueno, generoso y amoroso.","Descubrir que uno ya tiene las cualidades que busca en otros.",0],
+ [5,"Sin autocompasión","Sam le dice que lamentar una vida «desperdiciada» no ayuda. Necesitaba ese tiempo para aprender lo que aprendió.","Responde a su lamento con una canción burlona sobre las lágrimas de autocompasión.","Dejar de castigarse por el pasado y usarlo para aprender.",0],
+ [5,"El manzano y la ambición","El manzano da frutos a todos y crece con ello. Merlín distingue la ambición de la mente, que compite, de la del corazón, que sirve a todos.","El caballero pregunta si podría tener caballos y castillos y Merlín dice que sí, si separa necesidad y codicia.","Un panadero que vende lo que necesita para vivir y regala el excedente.",0],
+ [5,"Una sola sala","El castillo tiene una única habitación porque el conocimiento verdadero no se divide.","Sam dice que todo conocimiento procede de una única verdad.","Entender que materias distintas se conectan.",0],
+
+ [6,"El Dragón del Miedo y la Duda","Un dragón gigante, con fuego azul, bloquea la entrada. Representa el miedo y la duda sobre uno mismo.","Lanza llamas por boca, ojos y oídos y lee la mente del caballero.","Ese miedo que aparece justo antes de una decisión importante.",0],
+ [6,"Merlín no viene","Merlín no acude: la prueba es solo del caballero. La ayuda externa no reemplaza el propio esfuerzo.","Rebeca cuenta que Merlín está en París, en una conferencia de magos.","Un tutor que no resuelve el examen por ti.",0],
+ [6,"La ilusión que quema","El caballero huye y se quema el trasero. Dice que el fuego era una ilusión, pero lo había hecho real al creer en él.","Ardilla le explica que él mismo le da al fuego el poder de quemar.","Una preocupación que crece tanto que de verdad afecta tu salud.",0],
+ [6,"El segundo intento","Vuelve cantando que el miedo y la duda son ilusiones. El dragón se achica y al final solo lanza semillas de duda.","Cuanto más se acerca, más pequeño se vuelve el dragón.","Hablar en público: los nervios menguan al empezar.",0],
+ [6,"El dragón volverá","El dragón se va con una amenaza: regresará. Pero cada vez será más débil y el caballero más fuerte.","Desaparece con una explosión de humo azul.","Los nervios regresan antes de cada examen, pero uno aprende a manejarlos.",0],
+ [6,"Su propio viaje","Rebeca no interviene porque es el viaje del caballero. El castillo desaparece porque ya posee la voluntad y la osadía.","Sam explica que ya no necesita aprender lo que acaba de demostrar.","Un maestro que deja que el alumno resuelva solo.",0],
+
+ [7,"La inscripción final","Nada se posee de verdad si uno se aferra a lo conocido, porque eso impide conocer lo nuevo.","La roca bloquea el último tramo y debe leer la frase mientras cuelga de la pared.","Quien no cambia de ciudad, de trabajo o de ideas por miedo a perder lo que tiene.",0],
+ [7,"Identidad, creencias y juicios","Lo conocido a lo que se aferraba eran su identidad, sus creencias sobre lo cierto y lo falso, y sus juicios sobre lo bueno y lo malo.","Se da cuenta de que también conoce la roca a la que se agarra para seguir vivo.","Defender una opinión solo porque siempre fue la nuestra.",1],
+ [7,"Dejarse caer","Sam le pide soltarse y confiar en la vida, la fuerza o Dios, «no un quién sino un qué».","Está sangrando y sin fuerzas, y se suelta al abismo.","Delegar y confiar después de intentar todo lo posible.",0],
+ [7,"Asumir la responsabilidad","Al caer repasa a quienes culpó (padres, maestros, esposa, hijo, amigos) y suelta esos juicios. Se vuelve causa y no efecto.","Acepta toda la responsabilidad por su vida y por quienes influyeron en ella.","Dejar de decir «es que ellos...» y preguntarse qué parte me toca.",1],
+ [7,"Caer hacia arriba","Sin miedo, siente calma y empieza a caer hacia arriba, unido a la Tierra y al cielo.","Aparece de pie en la cima de la montaña.","Esa calma que llega cuando se deja de resistir.",0],
+ [7,"Ser uno con el universo","Sus lágrimas, ahora calientes, derriten el peto. Una luz nace de él y se siente uno con el universo: amor.","Ve, oye y siente con claridad el atardecer, el viento y los colores.","Sentir plenitud con algo tan simple como una puesta de sol.",0],
+ [7,"Ayudar sin debilitar","Ardilla y Rebeca quisieron ayudarlo en la roca, pero se contuvieron porque la ayuda puede debilitar.","Solo lo observan cuando se pone de rodillas a llorar de gratitud.","Dejar que un hijo resuelva su tarea en lugar de hacérsela.",0]
+];
+
+var CHAIN=[
+ [1,"Imagen","El caballero vive de su imagen y su armadura se atasca."],
+ [2,"Escucha","Merlín y los animales lo hacen detenerse; la carta en blanco lo quiebra."],
+ [3,"Decisión","Elige el Sendero de la Verdad y deja la espada."],
+ [4,"Soledad","En el silencio descubre su miedo a estar solo y oye a Sam."],
+ [5,"Amor","Descubre que confundió necesidad con amor y se reconoce en el espejo."],
+ [6,"Valor","Enfrenta al dragón del miedo y la duda, que es una ilusión."],
+ [7,"Entrega","Suelta lo conocido, asume la responsabilidad y la armadura se funde."]
+];
+
+var TABLE=[
+ [1,"Dilema","La armadura se atasca","La imagen del caballero perfecto","Lo que protege puede aprisionar"],
+ [2,"Bosques de Merlín","Pierde su fama y empieza a escuchar","El orgullo y la mente que todo lo sabe","Aprender exige detenerse"],
+ [3,"Sendero","Elige subir y deja la espada","El hábito de pelear y esperar","Se empieza por decidir"],
+ [4,"Silencio","Habitaciones cada vez más pequeñas","Hablar para no estar solo","Estar solo para oírse"],
+ [5,"Conocimiento","Necesidad, espejo y manzano","Depender del amor ajeno","Se ama a otros según cuánto uno se ama"],
+ [6,"Voluntad y Osadía","Dragón del miedo y la duda","Dudar de uno mismo","El miedo es una ilusión que se alimenta"],
+ [7,"Cima","Se suelta y cae hacia arriba","Culpar, juzgar y aferrarse","La responsabilidad libera"]
+];
+
+var LESSONS=[
+ ["Las defensas que nos protegen también nos aíslan.","El caballero queda atrapado en la armadura que le servía para destacar."],
+ ["Sin escuchar, no hay vínculo.","No oyó a Julieta ni a Cristóbal hasta que el silencio lo obligó."],
+ ["Necesitar no es amar.","Solo quien se ama puede amar sin necesitar al otro como apoyo."],
+ ["El miedo y la duda son ilusiones que se alimentan al creerlas.","El dragón se achica cuando el caballero avanza."],
+ ["Asumir la responsabilidad libera.","Soltar la culpa y los juicios le devuelve el poder sobre su vida."]
+];
+
+var QUIZ=[
+ ["¿Qué le reprocha primero Julieta al caballero?",["Que no gana batallas","Que ama más a su armadura que a ella","Que no tiene dinero","Que no sabe cocinar"],1,"Le dice que amaba la idea de rescatarla y no a ella."],
+ ["¿Quién le habla por primera vez de Merlín?",["El rey","El herrero","Bolsalegre, el bufón","Rebeca"],2,"Bolsalegre le dice que Merlín puede sacarlo de la armadura."],
+ ["¿Qué bebida le da Merlín con una caña?",["Vida","Vino","Agua de montaña","Poción de fuerza"],0,"La «Vida» es amarga al principio y deliciosa al aceptarla."],
+ ["¿Qué recibe el caballero de Cristóbal?",["Una carta cariñosa","Un dibujo","Una invitación","Una nota en blanco"],3,"El niño no conoce lo suficiente a su padre para responder."],
+ ["¿Cómo se llaman los tres castillos?",["Orgullo, Poder y Gloria","Fe, Esperanza y Caridad","Silencio, Conocimiento y Voluntad y Osadía","Verdad, Justicia y Honor"],2,"Cada uno exige aprender algo distinto."],
+ ["¿Qué descubre en el Castillo del Silencio sobre sí mismo?",["Que es valiente","Que siempre tuvo miedo a estar solo","Que es el mejor caballero","Que necesita su espada"],1,"Hablaba sin parar para no sentirse solo."],
+ ["¿Cómo llama el caballero a su yo verdadero?",["Merlín","Julieta","Sam","Ardilla"],2,"Sam le dice que es él mismo."],
+ ["¿Qué pregunta aparece en una inscripción del Castillo del Conocimiento?",["¿Habéis confundido la necesidad con el amor?","¿Quién es el mejor caballero?","¿Dónde está la puerta?","¿Qué es la verdad?"],0,"Descubre que necesitaba a su familia más de lo que la amaba."],
+ ["¿Cómo derrota al Dragón del Miedo y la Duda?",["Con su espada","Pidiendo ayuda a Merlín","Huyendo del castillo","Comprendiendo que es una ilusión y avanzando"],3,"Cuanto más avanza, más pequeño se vuelve el dragón."],
+ ["¿Qué lo libera definitivamente de la armadura?",["Un martillo","Soltarse, asumir su responsabilidad y llorar de gratitud","La magia de Merlín","El herrero"],1,"Sus lágrimas calientes derriten el peto y se siente uno con el universo."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver los 7 capítulos</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Capítulo '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Capítulo '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Escena del libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Capítulo</th><th>Qué ocurre</th><th>Qué armadura cae</th><th>Qué enseña</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Capítulo '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a los capítulos y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
