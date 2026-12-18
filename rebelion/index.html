@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Rebelión en la granja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de El mito de Sísifo. Diez capítulos, cada uno con su color; tarjetas con idea, pasaje del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Rebelión en la granja</h1>
+    <p class="lede">La fábula de George Orwell (1945) en diez capítulos, explicada con una pregunta, una idea por tema, el pasaje del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige un capítulo en la línea de capítulos.</span>
+      <span><b>2.</b> Lee la idea, el pasaje y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Una revolución nace de una causa justa, pero termina en una tiranía igual a la que derrocó.</div>
+    <div><b>El mecanismo</b>Fuerza, propaganda, miedo, chivo expiatorio y reescritura de la ley y de la historia.</div>
+    <div><b>La advertencia</b>El poder sin controles corrompe el ideal, y la pasividad de los demás lo permite.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Capítulos del libro"></nav>
+  <p class="tlnote">Los capítulos I a IV son la rebelión y su promesa; V a VII, la toma del poder; VIII a X, la nueva tiranía. El prólogo «La libertad de prensa» no tiene sección propia.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: perros, Boxer, mandamiento)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan los capítulos</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el orden del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada capítulo, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>Rebelión en la granja</i> (George Orwell, 1945; edición con prólogo «La libertad de prensa» y nota de Bernard Crick). Los ejemplos cotidianos son ilustraciones para entender la idea; no son citas del libro. La etiqueta «derecho» marca temas ligados a ley, proceso, garantías y límites al poder.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"El discurso del Viejo Mayor",s:"La semilla de la rebelión",g:"Parte I · La rebelión",c:"var(--p1)",
+  q:"¿Quién explota a los animales y qué deben hacer al respecto?",
+  r:"Una noche, el cerdo más respetado de la granja Manor reúne a todos para decirles que su miseria no es natural: se la causa el Hombre, que consume sin producir. Les pide rebelarse y les deja unas reglas y una canción.",
+  f:[["Qué ocurre","Mayor denuncia la explotación, llama a la rebelión y enseña «Bestias de Inglaterra»."],["Poder","El discurso crea un enemigo común y una promesa de igualdad."],["Para recordar","Todo empieza con un ideal justo y compartido."]]},
+ {id:2,t:"La rebelión triunfa",s:"Jones expulsado y la ley en la pared",g:"Parte I · La rebelión",c:"var(--p2)",
+  q:"¿Cómo se produce la revolución y qué reglas se dan los animales?",
+  r:"Mayor muere y tres cerdos convierten sus ideas en el Animalismo. Un día de hambre, los animales expulsan a Jones, destruyen los símbolos de la esclavitud y escriben los Siete Mandamientos. Ya en la primera tarde, la leche desaparece.",
+  f:[["Qué ocurre","Expulsan a Jones, renombran la granja y escriben la ley."],["Poder","Los cerdos asumen la dirección porque saben leer y escribir."],["Para recordar","La ley escrita parece inalterable, pero se puede reescribir."]]},
+ {id:3,t:"La primera cosecha",s:"Entusiasmo, trabajo y primeros privilegios",g:"Parte I · La rebelión",c:"var(--p3)",
+  q:"¿Qué cambia cuando los animales trabajan para sí mismos?",
+  r:"La cosecha es la mejor que se recuerda. Los cerdos no trabajan pero dirigen, Napoleón aparta a los cachorros de los perros para «educarlos» y los cerdos se reservan la leche y las manzanas con el argumento de su salud.",
+  f:[["Qué ocurre","Cosecha récord, comités fracasados, privilegios de los cerdos."],["Poder","Squealer justifica el privilegio con el miedo al regreso de Jones."],["Para recordar","El privilegio se disfraza de necesidad."]]},
+ {id:4,t:"La Batalla del Establo de las Vacas",s:"El mito fundacional",g:"Parte I · La rebelión",c:"var(--p4)",
+  q:"¿Cómo defienden la granja y qué mito nace de la victoria?",
+  r:"Jones y granjeros vecinos intentan recuperar la granja. Snowball organiza una emboscada y los animales ganan. Se crean condecoraciones y se fijan aniversarios: nace la historia oficial de la granja.",
+  f:[["Qué ocurre","Los humanos atacan, caen en la emboscada y huyen."],["Poder","La victoria da prestigio a Snowball y a Boxer, y legitima a los cerdos."],["Para recordar","Más tarde se reescribirá quién fue el héroe."]]},
+ {id:5,t:"Snowball contra Napoleón",s:"El golpe de los perros",g:"Parte II · La toma del poder",c:"var(--p5)",
+  q:"¿Cómo se queda Napoleón con todo el poder?",
+  r:"Los dos cerdos chocan en cada decisión, sobre todo por el molino de viento. Cuando Snowball está por ganar la votación, Napoleón suelta a nueve perros criados en secreto que lo expulsan. Enseguida suprime los debates.",
+  f:[["Qué ocurre","Mollie huye, Snowball es expulsado y se abolen las reuniones."],["Poder","La fuerza sustituye al debate."],["Para recordar","Si el aparato de fuerza es de uno solo, la deliberación termina."]]},
+ {id:6,t:"Trabajo, comercio y reescritura",s:"Los mandamientos se reinterpretan",g:"Parte II · La toma del poder",c:"var(--p6)",
+  q:"¿Cómo se justifican las decisiones que contradicen lo prometido?",
+  r:"Los animales trabajan sesenta horas por semana. Napoleón decide comerciar con los humanos, algo antes prohibido, y los cerdos se mudan a la casa. Squealer convence a todos de que recuerdan mal la ley. El molino se derrumba y Snowball es el culpable.",
+  f:[["Qué ocurre","Más trabajo, comercio con humanos, cerdos en la casa y el molino caído."],["Poder","Se controla la memoria: «¿está escrito en alguna parte?»."],["Para recordar","Quien administra la ley y el recuerdo administra la verdad."]]},
+ {id:7,t:"Terror y confesiones",s:"El chivo expiatorio y las purgas",g:"Parte II · La toma del poder",c:"var(--p7)",
+  q:"¿Qué ocurre cuando alguien resiste o duda?",
+  r:"Con el hambre, Napoleón exige los huevos y las gallinas se rebelan, pero las doblega. Todo lo que sale mal se atribuye a Snowball. Los perros ejecutan a los animales que «confiesan» ser sus cómplices y se prohíbe «Bestias de Inglaterra».",
+  f:[["Qué ocurre","Represión de las gallinas, purgas y ejecuciones públicas."],["Poder","Se usan el miedo, las confesiones forzadas y un enemigo invisible."],["Para recordar","Una confesión sin proceso no prueba nada."]]},
+ {id:8,t:"Culto, propaganda y traición",s:"El mandamiento recortado y la falsa victoria",g:"Parte III · La nueva tiranía",c:"var(--p8)",
+  q:"¿Cómo se sostiene un poder que ya no es creíble?",
+  r:"Napoleón recibe títulos y poemas, y Squealer lee cifras favorables. Vende la madera a Frederick, que paga con billetes falsos, y este vuela el molino. Squealer lo llama victoria. Los cerdos beben whisky y el mandamiento sobre el alcohol cambia.",
+  f:[["Qué ocurre","Culto a Napoleón, estafa de Frederick, batalla del molino."],["Poder","Propaganda, estadísticas inverificables y cambio de la ley."],["Para recordar","La derrota se vende como victoria."]]},
+ {id:9,t:"La traición a Boxer",s:"El trabajador leal es vendido",g:"Parte III · La nueva tiranía",c:"var(--p9)",
+  q:"¿Qué pasa con quien lo da todo por el sistema?",
+  r:"Boxer trabaja hasta caer, esperando una jubilación que nunca llega. Los cerdos lo venden a un matarife de caballos y compran más whisky con el dinero. Squealer inventa un relato de su muerte en el hospital. Napoleón es elegido presidente, único candidato.",
+  f:[["Qué ocurre","Boxer enferma, es llevado al furgón y Squealer miente."],["Poder","La lealtad no protege; el régimen consume a sus defensores."],["Para recordar","La promesa de jubilación era papel mojado."]]},
+ {id:10,t:"El final: más iguales que otros",s:"Cerdos y hombres indistinguibles",g:"Parte III · La nueva tiranía",c:"var(--p10)",
+  q:"¿En qué terminó la revolución?",
+  r:"Pasan los años, casi nadie recuerda el pasado y los cerdos caminan en dos patas con un látigo en la mano. De los mandamientos solo queda uno. Napoleón cena con los granjeros, restaura el nombre «Granja Manor» y, tras una riña por una trampa en las cartas, ya no se distingue quién es quién.",
+  f:[["Qué ocurre","Los cerdos adoptan la vida humana y brindan con los granjeros."],["Poder","La nueva élite ya es igual a la antigua."],["Para recordar","Los animales de fuera miran y no ven diferencia."]]}
+];
+
+/* [parte, tema, idea, caso del libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"Una vida de esclavitud","Los animales viven poco, trabajan hasta no poder más y terminan en el matadero; Mayor dice que no es la naturaleza, sino el Hombre quien se queda con el fruto de su trabajo.","Mayor recuerda a las vacas la leche, a las gallinas los huevos y a Clover los potrillos vendidos, y a Boxer su final en el descuartizador.","Un trabajador que produce mucho y ve que casi todo va al patrón.",0],
+ [1,"El Hombre, único enemigo","El Hombre consume sin producir: no da leche ni huevos, pero es dueño de todos. Quitarlo de escena acabaría con el hambre y el exceso de trabajo.","Mayor afirma que el Hombre es el único enemigo real y que, sin él, el producto del trabajo pertenecería a los animales.","Alguien que vive de lo que producen otros.",0],
+ [1,"Rebelión y unidad","Mayor no sabe cuándo llegará la rebelión, pero pide prepararla y transmitir el mensaje, con perfecta unidad entre los animales.","Dice que tarde o temprano se hará justicia y que ningún argumento debe desviarlos de la lucha.","Un grupo que se organiza antes de que haya una oportunidad concreta.",0],
+ [1,"Reglas contra el vicio del amo","Mayor advierte que no deben imitar al Hombre: ni casa, ni ropa, ni alcohol, ni dinero, ni tiranizar a otros. Todos los animales son iguales.","La asamblea vota que las ratas son camaradas y Mayor fija quiénes son amigos y quiénes enemigos.","Prometer no repetir los errores del jefe que criticabas.",1],
+ [1,"«Bestias de Inglaterra»","La canción enseña la esperanza de un futuro libre y une a todos los animales, hasta que el disparo de Jones interrumpe la reunión.","Mayor recuerda la melodía de su infancia y todos la cantan cinco veces seguidas.","Un himno de hinchada que une a desconocidos.",0],
+
+ [2,"El hambre desata la rebelión","La rebelión estalla sin plan, cuando Jones, borracho, deja a los animales sin comer y ellos rompen el depósito.","Una vaca derriba la puerta, los peones los azotan, y los animales se defienden y los echan a patadas.","Una protesta que estalla cuando se corta un servicio básico.",0],
+ [2,"El Animalismo y los cerdos","Los cerdos, que saben leer, convierten las ideas de Mayor en un sistema llamado Animalismo y asumen la enseñanza y la organización.","Snowball, Napoleón y Squealer dirigen reuniones secretas en el granero y rebaten a Moses y su Monte Azúcar.","El grupo que sabe redactar los estatutos acaba al mando.",0],
+ [2,"Borrar los símbolos del amo","Queman látigos y arneses, arrojan los cuchillos al pozo y renombran la granja «Granja Animal». La casa se conserva como museo.","Snowball arroja al fuego las cintas y Boxer su sombrero de paja.","Un nuevo gobierno cambia los nombres de las calles.",0],
+ [2,"Los Siete Mandamientos","La ley del Animalismo queda escrita en la pared como «inalterable». El último afirma que todos los animales son iguales.","Snowball los pinta con ayuda de Squealer, y los animales más listos los memorizan.","Una constitución colgada en la pared para que todos puedan leerla.",1],
+ [2,"La leche desaparece","El primer privilegio aparece el primer día: Napoleón dice que «eso ya se arreglará» y la leche se esfuma.","Los animales se van a segar el heno y, al volver, los cubos ya no están.","Un fondo común del que solo saca la directiva.",1],
+
+ [3,"Trabajo con orgullo","Los animales trabajan felices porque comen lo que producen y nadie roba. Boxer se vuelve el símbolo del esfuerzo con su lema «Trabajaré más fuerte».","La cosecha supera todas las expectativas y Boxer se despierta antes que el resto para trabajar de más.","Un equipo que rinde más porque trabaja para sí mismo.",0],
+ [3,"Cerdos que dirigen, no trabajan","Los cerdos asumen el mando por sus «conocimientos superiores», mientras los demás tiran, segan y cargan.","Caminan detrás de los caballos diciendo «arre, camarada».","El gerente que supervisa y nunca toca la herramienta.",0],
+ [3,"Eslóganes para no pensar","Snowball resume los mandamientos en «Cuatro patas sí, dos pies no», y las ovejas lo repiten hasta ahogar cualquier debate.","Snowball explica que las alas son patas y que lo que distingue al Hombre es la mano.","Una consigna corta que se repite en vez de discutir el problema.",0],
+ [3,"Los cachorros secuestrados","Napoleón se lleva a nueve cachorros para «educarlos» y los esconde en un desván; luego serán su guardia personal.","Los separa de sus madres Jessie y Bluebell y la granja se olvida de su existencia.","Formar a una guardia personal desde niños para que solo obedezca a un jefe.",1],
+ [3,"El argumento del miedo","Squealer justifica que los cerdos tomen la leche y las manzanas por su salud y por el miedo al regreso de Jones.","Les asegura que la ciencia lo ha demostrado y que sin cerdos que piensen vendría Jones.","«Si no lo hago, vuelve el otro» para tapar un privilegio.",1],
+
+ [4,"Rumores y miedo al vecino","Los granjeros vecinos se asustan de la rebelión y difunden que los animales practican el canibalismo y el amor libre.","Pilkington (Foxwood) y Frederick (Pinchfield) se odian entre sí, pero temen que sus animales imiten a los rebeldes.","Los rumores con que un poder desprestigia a un rival.",0],
+ [4,"La estrategia de Snowball","Snowball, que estudió las campañas de Julio César, prepara una emboscada: simula una retirada y ataca por detrás.","Las palomas, los gansos, las ovejas, Boxer y las vacas cumplen cada una su papel.","Un plan bien ensayado vence a un enemigo más fuerte.",0],
+ [4,"Boxer y la muerte involuntaria","Boxer mata sin querer a un mozo de cuadra y se arrepiente. Snowball responde que la guerra es la guerra.","Boxer dice que no quiso matar a nadie, y luego el mozo resulta estar solo aturdido.","La diferencia entre querer un daño y causarlo sin querer.",1],
+ [4,"Condecoraciones y aniversarios","Los animales crean medallas y celebraciones y disparan la escopeta de Jones dos veces al año: nace la historia oficial.","Snowball y Boxer reciben la condecoración «Héroe Animal, de Primer Grado», y se bautiza la batalla.","El día patrio y las medallas que fijan un relato común.",0],
+
+ [5,"Mollie abandona la granja","Mollie se va con un humano a cambio de azúcar y cintas. Ninguno de los animales vuelve a mencionarla.","Clover la ve conversar con un hombre de Foxwood y encuentra azúcar escondido en su cuadra.","Alguien que se va por comodidades y nadie vuelve a nombrar.",0],
+ [5,"Dos líderes, dos estilos","Snowball gana con discursos; Napoleón, con maniobras fuera de las reuniones. Se oponen en todo, y las ovejas interrumpen en el momento decisivo.","Cada propuesta de uno es combatida por el otro, desde la cebada hasta el molino.","Un político que gana debates y otro que gana pasillos.",0],
+ [5,"El molino de viento","Snowball propone un molino para generar electricidad y aliviar el trabajo. Napoleón se opone con desprecio y orina sobre los planos.","Snowball pinta sus planos con tiza en el suelo del cobertizo de las incubadoras.","El gran proyecto de progreso que divide a dos socios.",0],
+ [5,"Los nueve perros","En el momento de votar, Napoleón suelta a sus perros, que expulsan a Snowball. La fuerza decide un debate que iba a perder.","Snowball escapa por un agujero del seto y los animales miran en silencio.","Un jefe que recurre a su guardia para frenar una votación adversa.",1],
+ [5,"Se abolen los debates","Napoleón suprime las reuniones. Las decisiones las tomará una comisión de cerdos presidida por él.","Cuatro cerdos jóvenes protestan, pero los perros gruñen y las ovejas los ahogan con su balido.","Un órgano que decide sin escuchar a los demás.",1],
+ [5,"La versión que cambia","Napoleón anuncia que el molino se construirá y Squealer dice que siempre fue idea suya: «táctica» es la palabra.","Squealer afirma que Snowball robó los planos de los papeles de Napoleón.","Decir mañana que lo que combatías hoy fue siempre tu plan.",0],
+
+ [6,"Más trabajo, misma ración","Trabajan sesenta horas por semana y también los domingos «voluntariamente»: quien no lo haga verá su ración reducida a la mitad.","El trabajo extra se llama voluntario, pero tiene castigo para quien falte.","Un «voluntariado» obligatorio con sanción.",1],
+ [6,"El comercio que antes se prohibía","Napoleón decide comerciar con los humanos a través del intermediario Whymper, pese a la prohibición inicial.","Los animales creen recordar la prohibición, pero Squealer pregunta si está escrita en alguna parte.","Un gobierno que hace lo que prometió no hacer y niega haberlo prometido.",1],
+ [6,"Los cerdos se mudan a la casa","Los cerdos duermen en camas y comen en la cocina. Squealer explica que el cuarto mandamiento prohibía las sábanas, no las camas.","Clover pide a Muriel que lea la pared y esta lee «con sábanas».","Interpretar una norma hasta vaciarla.",1],
+ [6,"El molino cae y Snowball es culpable","Una tormenta destruye el molino. Napoleón culpa a Snowball sin pruebas y lo condena a muerte.","Napoleón «reconoce» sus huellas en el suelo y ofrece manzanas a quien lo traiga.","Atribuir un fracaso propio a un enemigo ausente.",1],
+
+ [7,"El hambre y los huevos","Las gallinas se rebelan contra la entrega de huevos, pero Napoleón les quita la ración y mueren nueve. Dicen que fue una enfermedad.","Rompen los huevos tirándolos desde las vigas y capitulan a los cinco días.","Una huelga aplastada con hambre y desinformación.",1],
+ [7,"Snowball, el chivo expiatorio","Todo lo que sale mal es culpa de Snowball: una ventana rota, una llave perdida, ratones, la leche.","Napoleón «huele» las huellas de Snowball en cada rincón y los perros gruñen al oír su nombre.","Una fuerza invisible a la que se le echa la culpa de todo.",0],
+ [7,"La historia se reescribe","Squealer dice que Snowball fue agente de Jones desde siempre y convierte al héroe en traidor, apoyado en «documentos secretos».","Narra la batalla con detalles inventados y los animales llegan a «recordarlo» así.","Un régimen que corrige los libros de historia.",1],
+ [7,"Confesiones y ejecuciones","Los perros desgarran la garganta de los animales que confiesan ser cómplices de Snowball, sin juicio ni pruebas.","Cuatro cerdos, tres gallinas, un ganso y varias ovejas confiesan y mueren.","Un juicio sin defensa y con sentencia anunciada.",1],
+ [7,"La duda de Clover y el himno prohibido","Clover comprende que esto no era lo que soñaron, pero no tiene palabras. Squealer prohíbe «Bestias de Inglaterra» porque la revolución ya terminó.","Clover canta con los demás por última vez y Squealer anuncia el decreto.","Cuando el sueño original se declara «cumplido» para callarlo.",0],
+
+ [8,"El mandamiento recortado","Los animales recuerdan que el sexto mandamiento prohibía matar. Al leer la pared, dice «sin motivo».","Nadie lo menciona, pero la sensación de violación es general.","Una norma cambiada después de cometer la infracción.",1],
+ [8,"Culto a la personalidad","Napoleón recibe títulos, poemas y un retrato; come solo y un gallo negro anuncia sus apariciones.","Mínimus compone un poema que se pinta en el granero.","El retrato del líder en cada oficina.",0],
+ [8,"Cifras que embellecen","Squealer lee listas de cifras que prueban que todo mejora, aunque la comida escasee.","Anuncia aumentos de 200, 300 y 500 por ciento que nadie puede verificar.","Estadísticas oficiales que no coinciden con tu plato.",0],
+ [8,"El trato con Frederick","Napoleón dice que nunca venderá a Frederick y luego lo hace. Frederick paga con billetes falsos.","Napoleón exige billetes en vez de cheque, y resultan falsos.","Un negociador «astuto» que cae en la estafa que quiso evitar.",0],
+ [8,"La batalla del molino y la «victoria»","Frederick ataca y dinamita el molino. Los animales pierden el trabajo de años, pero Squealer lo llama victoria.","Boxer, herido, pregunta qué victoria es esa; Squealer dice que reconquistaron el suelo.","Llamar triunfo a lo que fue una pérdida.",0],
+ [8,"Whisky y mandamiento","Los cerdos encuentran whisky y se emborrachan. Primero se prohíbe beber bajo pena de muerte, y luego el mandamiento dice «en exceso».","Squealer se encuentra caído junto a una escalera rota y un tarro de pintura.","Quien cambia la norma justo después de romperla.",1],
+
+ [9,"Boxer trabaja hasta caer","Boxer ignora su cansancio y su casco herido, esperando ver el molino listo antes de jubilarse.","Clover y Benjamín le piden que descanse, pero él responde «trabajaré más fuerte».","El empleado que no se queja y se quema por la empresa.",0],
+ [9,"La jubilación que no llega","Estaban fijadas edades de retiro y pensiones generosas, pero nunca se cumplieron: el campo previsto se siembra con cebada.","Circula el rumor de que cercarán un rincón de la pradera para los jubilados, pero nunca se hace.","Una pensión prometida que se posterga indefinidamente.",1],
+ [9,"Privilegios y jerarquías","Las raciones bajan para todos menos para cerdos y perros. Los demás deben apartarse del camino, y los cerdos usan cintas verdes los domingos.","Squealer llama «reajuste» a la reducción, nunca recorte.","Cambiarle el nombre al recorte para que no suene a recorte.",0],
+ [9,"Napoleón, presidente","La granja se proclama república y Napoleón es elegido por unanimidad, único candidato.","Los animales votan sin alternativa, mientras aparecen nuevos «documentos» contra Snowball.","Una elección con candidato único.",1],
+ [9,"El furgón del matarife","Boxer cae y los cerdos lo envían en un furgón. Benjamín lee el rótulo: «matarife de caballos».","Clover corre tras el furgón y grita a Boxer que salga, pero ya es tarde.","El trabajador leal descartado cuando deja de ser útil.",0],
+ [9,"La mentira sobre su muerte","Squealer afirma que Boxer murió en el hospital elogiando a Napoleón y que el furgón se había comprado al matarife.","Napoleón da una oración fúnebre y se corre la voz de que los cerdos compraron otro cajón de whisky.","Una explicación oficial perfecta que nadie puede comprobar.",0],
+
+ [10,"La memoria se pierde","Pasan los años, casi nadie recuerda antes de la rebelión y Squealer sigue demostrando con cifras que todo va mejor.","Solo Benjamín recuerda y dice que las cosas nunca fueron ni serán mucho mejor ni mucho peor.","Cuando la gente joven no tiene con qué comparar.",0],
+ [10,"Cerdos en dos patas","Los cerdos caminan erguidos, Napoleón sale con un látigo y las ovejas cantan «cuatro patas sí, dos patas mejor».","Clover grita al verlos y las ovejas ahogan cualquier protesta.","Ocupar el lugar del antiguo amo y usar sus símbolos.",0],
+ [10,"El único mandamiento","Clover le pide a Benjamín que lea la pared: queda un solo mandamiento, que dice que algunos son más iguales que otros.","Benjamín rompe su costumbre y lee en voz alta.","Una ley que se contradice a sí misma.",1],
+ [10,"La cena con los granjeros","Pilkington felicita a los cerdos por hacer trabajar más a sus animales con menos comida. Napoleón elimina el «camarada», el cráneo de Mayor y el nombre «Granja Animal».","Pilkington dice que ellos tienen sus «clases inferiores» y los cerdos sus animales inferiores.","La élite nueva que se reconoce en la vieja.",0],
+ [10,"Cerdos y hombres, indistinguibles","Los cerdos y los hombres discuten por un as de espadas y, desde la ventana, los animales ya no pueden distinguirlos.","Pasan la mirada del cerdo al hombre y de vuelta, sin éxito.","Cuando el cambio de poder no cambia nada para el pueblo.",0]
+];
+
+var CHAIN=[
+ [1,"Ideal","Un discurso justo denuncia la explotación y promete igualdad."],
+ [2,"Triunfo","Los animales expulsan a Jones y escriben la ley, pero desaparece la leche."],
+ [3,"Privilegio","Los cerdos se reservan la leche y las manzanas por su «salud»."],
+ [4,"Mito","La victoria sobre Jones crea condecoraciones y una historia oficial."],
+ [5,"Golpe","Napoleón expulsa a Snowball con los perros y suprime los debates."],
+ [6,"Reescritura","Los mandamientos se reinterpretan y el recuerdo se corrige."],
+ [7,"Terror","Chivo expiatorio, confesiones forzadas y ejecuciones."],
+ [8,"Propaganda","Culto al líder, cifras falsas y derrotas vendidas como victorias."],
+ [9,"Traición","Boxer, el trabajador leal, es vendido al matarife."],
+ [10,"Igualación","Los cerdos son indistinguibles de los hombres."]
+];
+
+var TABLE=[
+ [1,"Mayor","Promesa de igualdad y rebelión","Un enemigo externo claro","El ideal revolucionario"],
+ [2,"Revolución","Expulsión de Jones y ley en la pared","La leche desaparece","La ley escrita no basta si la controla una élite"],
+ [3,"Primera cosecha","Éxito y privilegio","Argumento del miedo a Jones","El privilegio se disfraza de necesidad"],
+ [4,"Establo de las Vacas","Victoria militar","Mito fundacional","La historia oficial se fija"],
+ [5,"Golpe de Napoleón","Disputa por el molino","Fuerza armada","La fuerza reemplaza al debate"],
+ [6,"Reescritura","Más trabajo y comercio","Control de la memoria","La ley se reinterpreta"],
+ [7,"Terror","Gallinas, Snowball y confesiones","Chivo expiatorio","Ejecuciones sin proceso"],
+ [8,"Propaganda","Culto, cifras y falsos billetes","Culto al líder","La derrota se vende como victoria"],
+ [9,"Boxer","Trabajo hasta caer","Mentira oficial","La lealtad no protege"],
+ [10,"Final","Cerdos erguidos y cena","Élite igual a la antigua","El poder corrompe el ideal"]
+];
+
+var LESSONS=[
+ ["El poder sin control corrompe el ideal.","Los cerdos pasan de liberar a imitar al amo, porque nadie puede detenerlos."],
+ ["Quien controla la memoria controla la verdad.","Squealer cambia el pasado y los animales no tienen cómo comprobarlo."],
+ ["La ley escrita solo vale si no la modifica quien manda.","Los mandamientos se reescriben después de cada infracción."],
+ ["El miedo y el chivo expiatorio sostienen la tiranía.","Snowball es culpable de todo y los perros ejecutan sin juicio."],
+ ["La pasividad también tiene responsabilidad.","Boxer obedece, Clover calla y Benjamín sabe pero no actúa."]
+];
+
+var QUIZ=[
+ ["¿Qué tipo de censura denuncia Orwell en el prólogo «La libertad de prensa»?",["La que impone la policía","La censura voluntaria por miedo a la opinión pública","La censura de las iglesias","La censura de las bibliotecas"],1,"Para Orwell, el mayor peligro es la cobardía intelectual: la ortodoxia dominante que hace que ciertos temas «no se digan»."],
+ ["¿Quién es, según Mayor, el único enemigo de los animales?",["El zorro","El Hombre","El granjero vecino","El hambre"],1,"El Hombre consume sin producir y se queda con el fruto del trabajo animal."],
+ ["¿Qué hace Napoleón para frenar la votación del molino?",["Convence a los demás con un discurso","Suelta a nueve perros que expulsan a Snowball","Vota en contra","Pide una nueva reunión"],1,"Los perros, criados en secreto, atacan a Snowball y lo hacen huir."],
+ ["¿Qué pregunta usa Squealer para que los animales duden de su memoria?",["¿Quién se lo dijo?","¿Están seguros de que no lo soñaron? ¿Está escrito en alguna parte?","¿Por qué lo recuerdan?","¿Quién lo vio?"],1,"Como no había nada escrito, los animales aceptaban que se equivocaban."],
+ ["¿Qué agrega Squealer al cuarto mandamiento sobre las camas?",["«sin permiso»","«con sábanas»","«de plumas»","«en la casa»"],1,"Dice que la resolución era contra las sábanas, no contra las camas."],
+ ["¿Qué ocurre con las gallinas que se rebelan por los huevos?",["Les suben la ración","Nueve mueren tras quitarles la comida","Las liberan","Las venden"],1,"Napoleón corta sus raciones, y las gallinas capitulan al quinto día."],
+ ["¿Qué lee Benjamín en el furgón que se lleva a Boxer?",["«Hospital veterinario»","«Matarife de caballos»","«Granja Pinchfield»","«Alfredo Simmonds, Veterinario»"],1,"Boxer es vendido al descuartizador."],
+ ["¿Qué figura histórica representa Napoleón?",["Lenin","Stalin","Trotski","El zar"],1,"Napoleón representa a Stalin; Snowball, a Trotski."],
+ ["¿Cómo queda el único mandamiento al final?",["Todos son iguales","Todos los animales son iguales, pero algunos son más iguales que otros","Ningún animal matará a otro","El Hombre es el enemigo"],1,"La igualdad original se convierte en una frase que se contradice."],
+ ["¿Qué sucede en la escena final?",["Jones regresa","Los cerdos y los hombres discuten por un as de espadas y no se distinguen","Snowball es capturado","Los animales se rebelan de nuevo"],1,"Los animales miran por la ventana y ya no distinguen al cerdo del hombre."]
+];
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver los 10 capítulos</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Capítulo '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Capítulo '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>Pasaje del libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Capítulo</th><th>Qué ocurre</th><th>Qué mecanismo aparece</th><th>Qué muestra</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Capítulo '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a los capítulos y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
