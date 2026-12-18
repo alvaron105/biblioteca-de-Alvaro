@@ -18,6 +18,7 @@ Estructura:
   lexicografia/index.html -> guía de "Lexicografía" (Marco Aurelio Denegri)
   rebelion/index.html   -> guía de "Rebelión en la granja" (George Orwell)
   poder/index.html      -> guía de "El poder" (Bertrand Russell)
+  tiempo/index.html     -> guía de "Historia del Tiempo" (Stephen Hawking)
 
 Para añadir un libro nuevo: crea una carpeta (por ejemplo "economia") con su index.html
 y agrega una tarjeta <a class="book" ...> en la portada.

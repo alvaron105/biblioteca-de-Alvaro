@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Historia del Tiempo · Biblioteca de Alvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de El poder. Diez secciones, una por capítulo (los capítulos 10 a 12 van juntos); tarjetas con idea, argumento del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de Historia del Tiempo</h1>
+    <p class="lede">El libro de Stephen Hawking (1988) en diez secciones, explicado con una pregunta, una idea por tema, el argumento del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una sección en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, el argumento y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Cómo empezó el universo, si tendrá fin y por qué el tiempo tiene una dirección, explicado sin matemáticas.</div>
+    <div><b>Las dos teorías</b>La relatividad general explica lo grande y la mecánica cuántica lo pequeño, pero no encajan entre sí.</div>
+    <div><b>La meta</b>Una teoría unificada completa que explique el universo, de los agujeros negros al big bang.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones de la guía"></nav>
+  <p class="tlnote">Las secciones 1 a 3 cubren lo muy grande; 4 y 5, lo muy pequeño; 6 y 7, los agujeros negros; 8 a 10, el origen, el tiempo y la teoría final. Las secciones 1 a 9 son los capítulos 1 a 9 del libro y la 10 reúne los capítulos 10, 11 y 12.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: gravedad, agujero, tiempo)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las secciones</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el argumento del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada sección, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>Historia del Tiempo: del Big Bang a los agujeros negros</i> (Stephen Hawking, 1988), en la edición en español en PDF. Los capítulos 1 a 4 se leyeron completos y los capítulos 5 a 12 se revisaron de forma más ligera, así que conviene contrastar los detalles con tu edición antes de citar. Las explicaciones están parafraseadas, no citadas. Los ejemplos cotidianos son ilustraciones para entender la idea; no son del libro. La etiqueta «derecho» marca temas ligados a causalidad, prueba y determinismo.</p>
+</div>
+
+<script>
+var PARTS=[
+ {"id": 1, "t": "Nuestra imagen del universo", "s": "De la tortuga gigante al big bang", "g": "Parte I · Lo muy grande", "c": "var(--p1)", "q": "¿Qué sabemos del universo y cómo hemos llegado a saberlo?", "r": "Hawking recorre cómo cambió la imagen del cosmos: de la Tierra plana y el modelo de Ptolomeo al Sol en el centro de Copérnico, las elipses de Kepler, el telescopio de Galileo y la gravitación de Newton. Fija cuándo una teoría es buena (simple y refutable) y plantea la meta del libro: unir la relatividad general y la mecánica cuántica.", "f": [["Qué plantea", "Una teoría vale si explica mucho con poco y puede ser refutada."], ["Por qué importa", "Es el criterio con que se juzga todo el libro."], ["Para recordar", "Hay dos teorías parciales incompatibles; falta unirlas."]]},
+ {"id": 2, "t": "Espacio y tiempo", "s": "Adiós al tiempo absoluto", "g": "Parte I · Lo muy grande", "c": "var(--p2)", "q": "¿Por qué no existe un tiempo igual para todos?", "r": "Aristóteles y Newton creían en un tiempo y un espacio absolutos. Con la velocidad constante de la luz, Einstein mostró que cada observador mide su propio tiempo. Espacio y tiempo forman un espacio-tiempo de cuatro dimensiones que, en la relatividad general, la masa curva: eso es la gravedad.", "f": [["Qué plantea", "La luz va siempre a la misma velocidad y el tiempo es relativo."], ["Por qué importa", "Cambia lo que entendemos por espacio, tiempo y gravedad."], ["Para recordar", "La gravedad es curvatura del espacio-tiempo, no una fuerza a distancia."]]},
+ {"id": 3, "t": "El universo en expansión", "s": "Hubble, Friedmann y el big bang", "g": "Parte I · Lo muy grande", "c": "var(--p3)", "q": "Si las galaxias se alejan, ¿qué había al principio?", "r": "Hubble descubrió en 1929 que las galaxias se alejan, y Friedmann ya había previsto modelos de universo en expansión. El fondo de microondas de 1965 confirmó un pasado caliente y denso. Penrose y Hawking demostraron que la relatividad general implica una singularidad inicial, un big bang donde sus propias leyes fallan.", "f": [["Qué plantea", "El universo se expande y tuvo un principio en el tiempo."], ["Por qué importa", "Convierte el origen del universo en un problema científico."], ["Para recordar", "La relatividad general es incompleta: falla en la singularidad."]]},
+ {"id": 4, "t": "El principio de incertidumbre", "s": "El fin del determinismo", "g": "Parte II · Lo muy pequeño", "c": "var(--p4)", "q": "¿Se puede predecir todo si se conoce el estado del universo?", "r": "Planck introdujo los cuantos y Heisenberg demostró que no se pueden conocer a la vez la posición y la velocidad de una partícula. La mecánica cuántica solo predice probabilidades y trata a las partículas como ondas y partículas a la vez. Es la teoría base de la química, la electrónica y la biología modernas.", "f": [["Qué plantea", "Hay un límite fundamental a lo que se puede medir y predecir."], ["Por qué importa", "Termina con el sueño de Laplace de un universo totalmente predecible."], ["Para recordar", "Einstein la rechazó («Dios no juega a los dados») pero los experimentos la confirman."]]},
+ {"id": 5, "t": "Partículas y fuerzas de la naturaleza", "s": "De los quarks a la gran unificación", "g": "Parte II · Lo muy pequeño", "c": "var(--p5)", "q": "¿De qué está hecha la materia y cómo interactúa?", "r": "La materia se compone de quarks y electrones, partículas de espín 1/2 sujetas al principio de exclusión. Las cuatro fuerzas (gravedad, electromagnetismo, nuclear débil y nuclear fuerte) se transmiten por partículas portadoras. Las teorías de gran unificación intentan fundir las tres últimas, pero dejan fuera la gravedad.", "f": [["Qué plantea", "Hay partículas de materia y partículas portadoras de fuerza."], ["Por qué importa", "Muestra cuánto de la naturaleza ya se unificó y cuánto falta."], ["Para recordar", "La gravedad es la más débil y la más difícil de unir con las demás."]]},
+ {"id": 6, "t": "Los agujeros negros", "s": "Cuando una estrella colapsa", "g": "Parte III · Agujeros negros", "c": "var(--p6)", "q": "¿Qué le pasa a una estrella muy masiva cuando se queda sin combustible?", "r": "Una estrella agota su combustible y se contrae. Las pequeñas terminan como enanas blancas o estrellas de neutrones, pero por encima de ciertos límites (Chandrasekhar) colapsa del todo y forma un agujero negro, rodeado por un horizonte de sucesos. Los púlsares, Cygnus X-1 y los centros de galaxias dieron evidencia indirecta.", "f": [["Qué plantea", "El colapso gravitatorio forma regiones de las que nada escapa."], ["Por qué importa", "La teoría llegó antes que las pruebas observacionales."], ["Para recordar", "Un agujero negro queda descrito por muy pocos datos."]]},
+ {"id": 7, "t": "Los agujeros negros no son tan negros", "s": "La radiación de Hawking", "g": "Parte III · Agujeros negros", "c": "var(--p7)", "q": "Si nada escapa de un agujero negro, ¿cómo puede emitir radiación?", "r": "Hawking probó que el área del horizonte nunca disminuye, igual que la entropía. Bekenstein vio que eso implicaba una temperatura, y Hawking mostró que los efectos cuánticos hacen que el agujero emita partículas. Con ello pierde masa y puede evaporarse, y la radiación sale del entorno del horizonte, no de dentro.", "f": [["Qué plantea", "Los agujeros negros emiten radiación térmica y se evaporan."], ["Por qué importa", "Une relatividad general, mecánica cuántica y termodinámica."], ["Para recordar", "Cuanto más masivo es el agujero, más frío está."]]},
+ {"id": 8, "t": "El origen y el destino del universo", "s": "Inflación y universo sin frontera", "g": "Parte IV · Origen, tiempo y teoría final", "c": "var(--p8)", "q": "Si no hay singularidad inicial, ¿cómo empezó el universo?", "r": "El big bang caliente explica muchos hechos pero deja preguntas: por qué es tan uniforme y cómo nacieron las galaxias. La inflación de Guth ofrece una respuesta. Con la suma de historias y el tiempo imaginario, Hawking y Hartle proponen un universo finito sin borde ni singularidad inicial, autosuficiente.", "f": [["Qué plantea", "El universo pudo ser finito y no tener frontera."], ["Por qué importa", "Quita la singularidad y limita el papel de un creador."], ["Para recordar", "Es una propuesta, no una prueba."]]},
+ {"id": 9, "t": "La flecha del tiempo", "s": "Por qué el tiempo tiene dirección", "g": "Parte IV · Origen, tiempo y teoría final", "c": "var(--p9)", "q": "¿Por qué recordamos el pasado y no el futuro?", "r": "Las leyes de la física no distinguen el pasado del futuro, pero hay tres flechas del tiempo que sí: la termodinámica (el desorden aumenta), la psicológica (recordamos el pasado) y la cosmológica (el universo se expande). Hawking explica que apuntan en el mismo sentido por las condiciones sin frontera y el principio antrópico.", "f": [["Qué plantea", "Hay tres flechas del tiempo y apuntan igual."], ["Por qué importa", "Explica por qué el tiempo parece correr solo hacia adelante."], ["Para recordar", "Hawking admitió que se equivocó al creer que el tiempo se invertiría si el universo se contraía."]]},
+ {"id": 10, "t": "Viajes en el tiempo y teoría final", "s": "Agujeros de gusano, cuerdas y conclusión", "g": "Parte IV · Origen, tiempo y teoría final", "c": "var(--p10)", "q": "¿Es posible viajar en el tiempo y existirá una teoría de todo?", "r": "La relatividad general admite en teoría atajos y viajes al pasado, pero las paradojas y los efectos cuánticos sugieren que la naturaleza los impide (conjetura de protección cronológica). Hawking repasa la unificación: la teoría de cuerdas y sus dimensiones extra. Cierra con la esperanza de que, si hay una teoría completa, todos podamos discutir por qué existimos.", "f": [["Qué plantea", "Los viajes al pasado son improbables; la teoría final, quizá posible."], ["Por qué importa", "Cierra el libro con la pregunta de por qué existe un universo."], ["Para recordar", "«Conocer la mente de Dios» sería el triunfo de la razón humana."]]}
+];
+
+/* [sección, tema, idea, en el libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1, "La torre de tortugas", "Una imagen del universo vale solo si se apoya en evidencia; las preguntas de siempre sobre el origen, el tiempo y el fin hoy pueden tratarse con la ciencia.", "Hawking abre con la anécdota de la señora que defendía infinitas tortugas, para preguntar en qué se basa lo que creemos saber.", "Cuando alguien dice «siempre fue así» sin dar pruebas, conviene preguntar en qué se apoya.", 0],
+ [1, "Una Tierra redonda", "Aristóteles dio razones observables: la sombra redonda en los eclipses, la estrella Polar según la latitud y los barcos que aparecen primero por el mástil.", "Desde la Antigüedad se usó la observación para probar la forma de la Tierra.", "Al ver un barco acercarse, se ve primero la vela y después el casco.", 0],
+ [1, "De Ptolomeo a Newton", "El modelo con la Tierra en el centro cedió ante el Sol en el centro (Copérnico), las órbitas elípticas (Kepler), el telescopio (Galileo) y la gravitación universal (Newton).", "Cada paso se apoyó en una observación nueva, no solo en la autoridad.", "Cambiar de opinión cuando aparece un dato nuevo, aunque incomode.", 0],
+ [1, "Qué es una buena teoría", "Debe describir muchas observaciones con pocos supuestos y predecir resultados que podrían salir falsos. Nunca se prueba del todo, pero basta una observación para refutarla.", "Hawking sigue aquí el criterio de Popper.", "«Todos los cuervos son negros» cae con un solo cuervo blanco.", 1],
+ [1, "Dos teorías, un problema", "La relatividad general explica lo grande y la mecánica cuántica lo pequeño, pero no son compatibles; hace falta una teoría cuántica de la gravedad.", "Es el hilo conductor de todo el libro.", "Tener un buen mapa de la ciudad y otro de cada calle que no coinciden en los bordes.", 0],
+ [2, "Sin reposo absoluto", "Galileo y Newton mostraron que no hay un estado de reposo privilegiado: se puede decir que el tren se mueve o que se mueve la Tierra.", "Aristóteles creía en un reposo natural; las leyes de Newton lo eliminan.", "Jugar ping-pong en un tren en marcha funciona igual que en una mesa fija.", 0],
+ [2, "La luz siempre a la misma velocidad", "Todos los observadores miden la misma velocidad de la luz, vayan como vayan. Michelson y Morley no encontraron el éter.", "De ahí parte la relatividad especial de Einstein (1905).", "Aunque corras hacia un rayo de luz, lo ves llegar a la misma velocidad.", 0],
+ [2, "Tiempo propio", "No existe un tiempo absoluto: cada observador tiene su reloj. Dos gemelos que se separan y se reencuentran pueden tener edades distintas.", "La paradoja de los gemelos solo es paradoja si se cree en un tiempo único.", "Dos relojes de precisión a distinta altura no marcan exactamente igual.", 0],
+ [2, "E = mc² y el límite de la luz", "Masa y energía son equivalentes, y ningún objeto con masa puede alcanzar la velocidad de la luz.", "Cuanto más rápido va un objeto, más energía cuesta acelerarlo.", "Es como empujar una moto que cada vez pesa más: llega un punto en que ya no gana velocidad.", 0],
+ [2, "Conos de luz y causalidad", "Un suceso solo puede afectar a lo que cae dentro de su cono de luz futuro y ser afectado por lo que cae en su cono pasado.", "Si el Sol se apagara, lo sabríamos ocho minutos después.", "Ves una estrella que quizá ya no existe, porque su luz salió hace años.", 1],
+ [2, "La gravedad es curvatura", "La masa curva el espacio-tiempo y los cuerpos siguen las trayectorias más rectas posibles en él. Se comprobó con la desviación de la luz en el eclipse de 1919.", "También con la órbita de Mercurio y los relojes de los satélites de navegación.", "Una bola pesada sobre una cama elástica desvía a las canicas cercanas.", 0],
+ [3, "Las galaxias se alejan", "Hubble halló en 1929 que casi todas las galaxias se alejan y que lo hacen más rápido cuanto más lejos están.", "Se mide con el corrimiento al rojo de su luz (efecto Doppler).", "Una sirena suena más grave cuando el vehículo se aleja.", 0],
+ [3, "Un universo sin centro", "Que todo se aleje de nosotros no nos pone en el centro: en una expansión uniforme, cada punto ve alejarse a los demás.", "Hawking usa la imagen de un globo con puntos que se infla.", "Los puntos dibujados en un globo se separan al inflarlo y ninguno es el centro.", 0],
+ [3, "Tres futuros posibles", "Según su densidad, el universo se expandirá siempre, se frenará y colapsará, o estará en el límite. La materia observada sugiere que se expandirá para siempre.", "Son los tres modelos de Friedmann.", "Un cohete lanzado hacia arriba vuelve a caer si no pasa la velocidad crítica.", 0],
+ [3, "Radiación de fondo", "En 1965 Penzias y Wilson detectaron un fondo de microondas igual en todo el cielo, el eco del universo caliente primitivo.", "Confirmó el big bang y desmontó la teoría del estado estacionario.", "Un resplandor que sigue ahí aunque la fogata ya se apagó.", 1],
+ [3, "La singularidad", "Penrose y Hawking demostraron en 1970 que la relatividad general implica un principio con densidad infinita, donde las leyes fallan.", "Hawking aplicó con el tiempo invertido el teorema de Penrose sobre estrellas que colapsan.", "Preguntar qué hubo antes del big bang es como preguntar qué hay al norte del polo norte.", 0],
+ [4, "Los cuantos de Planck", "La energía no se emite en cantidades cualesquiera, sino en paquetes, lo que evita que un cuerpo caliente irradie energía infinita.", "Planck propuso los cuantos en 1900.", "El dinero solo se paga en monedas, no en fracciones infinitas de céntimo.", 0],
+ [4, "Posición o velocidad", "Cuanto mejor se mide la posición de una partícula, peor se conoce su velocidad. No es un defecto del instrumento sino una propiedad del mundo.", "Heisenberg lo formuló en 1926.", "Para ver algo diminuto hay que iluminarlo, y la luz lo empuja.", 0],
+ [4, "Determinismo y azar", "La mecánica cuántica predice probabilidades, no resultados únicos. Eso termina con el sueño de Laplace de predecirlo todo.", "Einstein se resistió: «Dios no juega a los dados».", "Sabemos cuántos átomos de una muestra decaerán, pero no cuál de ellos.", 1],
+ [4, "Onda y partícula", "Electrones y fotones actúan unas veces como ondas y otras como partículas. En el experimento de las dos rendijas, cada electrón parece pasar por ambas.", "Es el experimento clave de la dualidad onda-partícula.", "Las ondas de dos piedras en un estanque se suman en unos puntos y se anulan en otros.", 0],
+ [4, "Suma de historias", "Para ir de A a B, una partícula toma todos los caminos posibles, y sus ondas se suman o se cancelan.", "Es el método de Feynman, que Hawking usará para el origen del universo.", "Es como mirar todas las rutas posibles de un viaje y quedarte con las que más se refuerzan.", 0],
+ [5, "De Aristóteles a los quarks", "De los cuatro elementos se pasó al átomo, luego al protón, el neutrón y los quarks, que no pueden aislarse.", "Hawking se pregunta cuáles son los verdaderos ladrillos de la materia.", "Una cebolla cuyas capas parecían siempre la última.", 0],
+ [5, "Espín y exclusión", "Las partículas de materia tienen espín 1/2 y no pueden ocupar el mismo estado; eso da estructura a los átomos y evita que todo se colapse en una sopa.", "Es el principio de exclusión de Pauli.", "Dos personas no pueden ocupar el mismo asiento del bus.", 0],
+ [5, "Cuatro fuerzas", "Gravedad, electromagnetismo, fuerza nuclear débil y fuerza nuclear fuerte, transmitidas por intercambio de partículas portadoras.", "La gravedad es con mucho la más débil.", "Dos patinadores que se pasan una pelota se separan por el empuje de cada lanzamiento.", 0],
+ [5, "Gran unificación", "A energías muy altas se unifican la fuerza débil y la electromagnética, y se espera lo mismo con la fuerte. Esas teorías predicen que el protón decae, algo que aún no se observa.", "La gravedad queda fuera de esas teorías.", "Dos ríos que parecen distintos y nacen del mismo glaciar.", 0],
+ [5, "Más materia que antimateria", "Una pequeña asimetría entre materia y antimateria permitió que quedara materia en el universo, y por tanto nosotros.", "Las simetrías C, P y T no se cumplen por separado.", "Una elección con millones de votos en la que se gana por un puñado.", 0],
+ [6, "La idea antigua", "En 1783 Michell imaginó una estrella tan masiva que la luz no podría escapar de ella.", "Laplace llegó a una idea parecida.", "Una pelota lanzada con poca fuerza vuelve a caer.", 0],
+ [6, "Cómo muere una estrella", "Una estrella agota su combustible y colapsa. Las más pequeñas acaban como enana blanca o estrella de neutrones; las muy masivas pueden formar un agujero negro.", "El límite de Chandrasekhar ronda 1,5 masas solares.", "Un globo que pierde aire cede bajo su propio peso.", 0],
+ [6, "Horizonte de sucesos", "Es la frontera del agujero negro: lo que la cruza no puede volver, ni siquiera la luz.", "Es un límite, no un objeto sólido.", "El punto de un río desde el que la corriente es tan fuerte que ya no se puede remar contra ella.", 0],
+ [6, "Sin pelo", "Un agujero negro queda definido por pocos datos (masa, rotación y carga) y pierde el resto de la información sobre cómo se formó.", "Lo demostraron Israel, Carter y Hawking, entre otros.", "Dos sopas distintas hervidas hasta dejarlas en el mismo caldo.", 0],
+ [6, "Pruebas indirectas", "Los púlsares de Jocelyn Bell y sistemas como Cygnus X-1 dieron evidencia, y se cree que hay agujeros gigantes en los centros de galaxias.", "En este caso la teoría llegó antes que la observación.", "Se deduce que hay algo por lo que hace a la materia cercana, no por verlo.", 1],
+ [7, "Área y entropía", "Hawking demostró que el área del horizonte nunca disminuye, igual que la entropía, y Bekenstein propuso que eran equivalentes, lo que daba al agujero una temperatura.", "Eso obligaba a que emitiera radiación.", "Una habitación que solo se desordena y nunca se ordena sola.", 0],
+ [7, "Pares de partículas virtuales", "Cerca del horizonte nacen pares de partícula y antipartícula; una cae dentro y la otra escapa, lo que parece una emisión del agujero.", "Es la radiación de Hawking (1974).", "Como una moneda que se parte en dos y una mitad cae a un pozo.", 0],
+ [7, "Se evapora", "Al emitir radiación, el agujero pierde masa, se calienta y puede acabar desapareciendo con una explosión.", "Los agujeros de masa estelar son demasiado fríos para detectar su radiación.", "Un cubito de hielo al sol, que se derrite más rápido cuanto más chico queda.", 0],
+ [7, "Temperatura inversa a la masa", "Cuanto más masivo es el agujero, más frío está; uno de masa solar está apenas por encima del cero absoluto.", "Los agujeros muy pequeños serían los más calientes.", "Una olla enorme de sopa casi no se nota tibia, una gota muy caliente quema.", 0],
+ [7, "¿Qué pasa con lo que cae?", "El colapso gravitatorio no es tan definitivo como se creía: si el agujero se evapora, queda abierta la cuestión de qué ocurre con lo que cayó.", "Hawking deja el problema planteado.", "Una carta que se quema: queda humo y ceniza, pero el texto parece perderse.", 0],
+ [8, "Un universo caliente", "Al principio estaba muy caliente y denso; al expandirse se enfrió y se formaron núcleos, átomos, galaxias y estrellas.", "Gamow y Alpher propusieron esta imagen en 1948.", "Una olla en la que se enfría lo que antes hervía todo revuelto.", 0],
+ [8, "Preguntas abiertas", "El big bang caliente no explica por qué el universo es tan uniforme, por qué su expansión está tan ajustada ni cómo nacieron las galaxias.", "Son los problemas que busca resolver la inflación.", "Un grupo que llega a la misma hora sin haberse puesto de acuerdo.", 0],
+ [8, "Principio antrópico", "El universo es como es porque solo así hay observadores que lo vean. No lo explica del todo, pero limita lo que cabe esperar.", "Hawking distingue una versión débil, que respalda, de una fuerte.", "Si la Tierra no estuviera a la distancia justa del Sol, nadie preguntaría por qué lo está.", 0],
+ [8, "Inflación", "Una expansión exponencial en los primeros instantes explicaría la uniformidad y la tasa casi crítica de expansión.", "Propuesta por Guth en 1981 y corregida después.", "Un globo que se infla tan rápido que se le borran las arrugas.", 0],
+ [8, "Sin frontera", "Con tiempo imaginario, el universo sería finito pero sin borde ni singularidad inicial, y se bastaría a sí mismo.", "Es la propuesta de Hartle y Hawking.", "En el polo sur no hay un «sur más allá»: simplemente no existe un borde.", 0],
+ [8, "¿Qué papel queda para Dios?", "Si el universo no tiene principio ni frontera, no hace falta un creador que lo ponga en marcha, aunque la propuesta no lo excluye.", "Hawking lo presenta como consecuencia posible, no como prueba.", "Si un camino es circular, no hay un punto de partida que explicar.", 0],
+ [9, "Las leyes no distinguen", "Las leyes de la física no cambian al invertir el tiempo, pero la vida cotidiana sí tiene una dirección.", "Hay que explicar de dónde sale esa dirección.", "Una película pasada al revés se ve rara.", 0],
+ [9, "Flecha termodinámica", "El desorden (entropía) aumenta con el tiempo, porque hay muchos más estados desordenados que ordenados.", "Es la segunda ley de la termodinámica.", "Un rompecabezas armado se desordena al sacudir la caja, pero no se ordena solo.", 0],
+ [9, "Flecha psicológica", "Recordamos el pasado y no el futuro porque nuestro cerebro, como una memoria de ordenador, aumenta el desorden al registrar.", "Queda determinada por la flecha termodinámica.", "Puedes recordar un examen pasado, no uno futuro.", 0],
+ [9, "Flecha cosmológica", "El universo se expande, y las tres flechas apuntan igual por las condiciones sin frontera. En una fase de contracción no podría haber seres inteligentes.", "Hawking corrigió su idea de que el tiempo se invertiría al contraerse el universo.", "Todos los relojes de la casa avanzan en el mismo sentido.", 0],
+ [9, "Causa y efecto", "Que las flechas coincidan hace que la causa preceda siempre al efecto, y eso permite hablar de hechos pasados y de sus consecuencias.", "Hawking explica por qué observamos que el pasado precede al futuro.", "El vaso se rompe después de caer, nunca antes.", 1],
+ [10, "Viajes al pasado", "La relatividad general admite espacio-tiempos tan curvados que se podría volver al pasado, como en la solución de Gödel o con cuerdas cósmicas.", "Para Hawking son curvaturas extremas que no vemos en el universo real.", "Una línea de tren con bucles que vuelve a una estación ya pasada.", 0],
+ [10, "Agujeros de gusano", "Podrían unir regiones lejanas del espacio-tiempo, pero necesitarían energía negativa, algo que aparece en mínima cantidad en el efecto Casimir.", "Son atajos teóricos que nadie ha visto.", "Un túnel bajo una montaña que ahorra el rodeo.", 0],
+ [10, "Paradojas e historias", "Si se pudiera viajar al pasado aparecerían paradojas como la del abuelo. Hawking considera dos salidas: historias consistentes o historias alternativas.", "Las historias consistentes impiden cambiar lo ocurrido.", "Si matas a tu abuelo antes de que nazca tu padre, ¿quién lo hizo?", 1],
+ [10, "Protección cronológica", "Las leyes de la física parecen impedir los viajes al pasado a escala macroscópica; que no hayamos recibido visitantes del futuro es un indicio.", "Es una conjetura de Hawking, no un teorema.", "Nadie ha recibido nunca una visita de turistas del año 3000.", 0],
+ [10, "Cuerdas y dimensiones extra", "La teoría de cuerdas sustituye las partículas por cuerdas que vibran y necesita más dimensiones, enrolladas a un tamaño diminuto.", "Es la candidata más prometedora, pero no está confirmada.", "Una manguera vista de lejos parece una línea; de cerca tiene grosor.", 0],
+ [10, "¿Una teoría final?", "Hawking considera tres posibilidades: una teoría completa, una sucesión infinita de teorías o ninguna. Se inclina por la primera.", "Un posible límite sería la energía de Planck.", "Muñecas rusas: ¿hay una última o siempre hay otra dentro?", 0],
+ [10, "Conocer la mente de Dios", "Si se halla una teoría completa, todos podrían discutir por qué existimos; sería el triunfo de la razón humana.", "Hawking cierra con la pregunta de qué da vida a las ecuaciones.", "Pasar de usar el celular a entender cómo funciona por dentro.", 0]
+];
+
+var CHAIN=[
+ [1, "Método", "Una teoría vale si puede ser refutada; falta unir lo grande y lo pequeño."],
+ [2, "Relatividad", "El tiempo es relativo y la gravedad es curvatura del espacio-tiempo."],
+ [3, "Expansión", "Las galaxias se alejan: hubo un big bang."],
+ [4, "Cuántica", "Todo es probabilidad: no hay determinismo."],
+ [5, "Partículas", "Quarks, cuatro fuerzas y la búsqueda de unirlas."],
+ [6, "Colapso", "Las estrellas muy masivas forman agujeros negros."],
+ [7, "Radiación", "Los agujeros negros emiten y se evaporan."],
+ [8, "Origen", "Inflación y un universo finito sin frontera."],
+ [9, "Flecha", "El desorden marca el sentido del tiempo."],
+ [10, "Meta", "Viajar al pasado es improbable; la teoría final quizá exista."]
+];
+
+var TABLE=[
+ [1, "Imagen del universo", "Una teoría vale si es refutable", "Popper, Newton, Galileo", "Hay dos teorías parciales incompatibles"],
+ [2, "Espacio y tiempo", "Luz constante y tiempo relativo", "Einstein (1905 y 1915)", "La gravedad es curvatura"],
+ [3, "Expansión", "Las galaxias se alejan", "Hubble, Friedmann, Penzias y Wilson", "El universo tuvo un principio"],
+ [4, "Incertidumbre", "No se mide a la vez posición y velocidad", "Planck, Heisenberg, Feynman", "El futuro solo se predice en probabilidades"],
+ [5, "Partículas y fuerzas", "Quarks y cuatro fuerzas", "Pauli, Dirac, Weinberg y Salam", "La gravedad es la más difícil de unir"],
+ [6, "Agujeros negros", "El colapso forma un horizonte de sucesos", "Chandrasekhar, Penrose, Jocelyn Bell", "La teoría precedió a las pruebas"],
+ [7, "No tan negros", "Los efectos cuánticos dan radiación", "Bekenstein, Hawking (1974)", "El agujero se evapora"],
+ [8, "Origen", "Inflación y universo sin frontera", "Guth, Hartle y Hawking", "Es una propuesta, no una prueba"],
+ [9, "Flecha del tiempo", "Tres flechas que apuntan igual", "Segunda ley de la termodinámica", "El desorden da dirección al tiempo"],
+ [10, "Viajes y teoría final", "Cuerdas, agujeros de gusano y protección cronológica", "Gödel, Casimir, teoría de cuerdas", "Una teoría completa sería conocer la mente de Dios"]
+];
+
+var LESSONS=[
+ ["Una buena teoría puede ser refutada.", "Ninguna teoría se prueba del todo, pero una observación contraria basta para descartarla."],
+ ["El tiempo no es absoluto.", "Cada observador tiene su reloj y la gravedad curva el espacio-tiempo."],
+ ["El universo tuvo un principio.", "La expansión de las galaxias y el fondo de microondas apuntan a un big bang."],
+ ["La naturaleza es probabilística.", "El principio de incertidumbre acaba con el determinismo de Laplace."],
+ ["La física busca una teoría de todo.", "Unir relatividad general y mecánica cuántica es la gran tarea pendiente."]
+];
+
+var QUIZ=[
+ ["¿Qué descubrió Hubble en 1929?", ["Que el universo es estático", "Que las galaxias se alejan y más rápido cuanto más lejos están", "Que la Tierra es el centro del universo", "Que la luz viaja en el éter"], 1, "El corrimiento al rojo mostró que el universo se expande."],
+ ["¿Qué es la gravedad según la relatividad general?", ["Una fuerza instantánea a distancia", "Una partícula portadora", "Una consecuencia de la luz", "La curvatura del espacio-tiempo causada por la masa y la energía"], 3, "Los cuerpos siguen trayectorias lo más rectas posible en un espacio-tiempo curvado."],
+ ["¿Qué afirma el principio de incertidumbre?", ["No se pueden medir con precisión a la vez la posición y la velocidad", "La luz no tiene masa", "El universo es infinito", "Los electrones no existen"], 0, "Es un límite fundamental, no un fallo de los instrumentos."],
+ ["¿Qué probaron Penrose y Hawking en 1970?", ["Que los agujeros negros no existen", "Que el universo es eterno", "Que, si la relatividad general es correcta, el universo comenzó en una singularidad", "Que el tiempo se invierte"], 2, "El universo habría tenido un principio con densidad infinita."],
+ ["¿Qué es el horizonte de sucesos?", ["El centro del agujero negro", "La frontera de la que nada, ni la luz, puede escapar", "La estrella que lo formó", "Una onda gravitatoria"], 1, "Es el límite del que no hay retorno."],
+ ["¿Cómo emite radiación un agujero negro, según Hawking?", ["Por la fricción con el gas", "Por explosiones internas", "Por efectos cuánticos de pares de partículas cerca del horizonte", "Porque brilla por sí mismo"], 2, "Una partícula del par cae dentro y la otra escapa."],
+ ["¿Qué explica la inflación?", ["La uniformidad del universo y su expansión casi crítica", "El origen de los agujeros negros", "Por qué hay cuatro fuerzas", "El principio de incertidumbre"], 0, "Propuesta por Guth en 1981."],
+ ["¿Qué propone la hipótesis sin frontera?", ["Un universo infinito", "Un universo finito, sin borde ni singularidad inicial", "Un universo cíclico", "Un universo estacionario"], 1, "Se formula con tiempo imaginario, de Hartle y Hawking."],
+ ["¿Cuáles son las tres flechas del tiempo?", ["Termodinámica, psicológica y cosmológica", "Gravitatoria, eléctrica y nuclear", "Pasado, presente y futuro", "Cuántica, relativista y clásica"], 0, "Las tres apuntan en el mismo sentido."],
+ ["¿Qué plantea la conjetura de protección cronológica?", ["Que el pasado puede cambiarse", "Que existen agujeros de gusano estables", "Que el tiempo es una ilusión", "Que las leyes de la física impiden los viajes al pasado macroscópicos"], 3, "La ausencia de visitantes del futuro sería un indicio a favor."]
+];
+
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las 10 secciones</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>En el libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Sección</th><th>Idea clave</th><th>Quién o qué la apoya</th><th>Para recordar</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las secciones y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
