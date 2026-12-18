@@ -17,6 +17,7 @@ Estructura:
   sartre-camus/index.html -> guía de "Entre Sartre y Camus" (Vargas Llosa)
   lexicografia/index.html -> guía de "Lexicografía" (Marco Aurelio Denegri)
   rebelion/index.html   -> guía de "Rebelión en la granja" (George Orwell)
+  poder/index.html      -> guía de "El poder" (Bertrand Russell)
 
 Para añadir un libro nuevo: crea una carpeta (por ejemplo "economia") con su index.html
 y agrega una tarjeta <a class="book" ...> en la portada.

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de El poder · Biblioteca de Alvaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: mismo estilo que la guía de Rebelión en la granja. Diez secciones temáticas, cada una con su color; tarjetas con idea, argumento del libro y ejemplo cotidiano; repaso con tarjetas y quiz. */
+:root{
+  --paper:#f6f5f1; --card:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9d6cc; --accent:#1f4e79; --accent-ink:#ffffff; --law:#8a3b12; --law-bg:#fbe9dc; --ok:#1d6b3a; --bad:#9b2c2c;
+  --p1:#1f4e79; --p2:#8a5a00; --p3:#2f6b3a; --p4:#8e2f5c; --p5:#a2431a; --p6:#5a3d9a; --p7:#0e6b6b; --p8:#6b5b00; --p9:#7a2e2e; --p10:#3d4f66;
+  --disp:"Newsreader", Georgia, "Times New Roman", serif; --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14181f; --card:#1d232d; --ink:#e8ebf0; --muted:#a3adbb; --line:#323b49; --accent:#7fb2e5; --accent-ink:#10161e; --law:#f0b48a; --law-bg:#3a2619; --ok:#79c488; --bad:#ee9a9a;
+    --p1:#7fb2e5; --p2:#e0b24a; --p3:#79c488; --p4:#e48ab4; --p5:#ee9a73; --p6:#b9a3ef; --p7:#6fd0d0; --p8:#cfc15a; --p9:#e88f8f; --p10:#a9bbd6;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.back{font-weight:600;text-decoration:none;color:var(--accent)}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Resumen en 1 minuto */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:22px 0 0}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.mini b{display:block;font-family:var(--disp);font-size:1.05rem;margin-bottom:2px}
+
+/* Línea de capítulos */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:26px 0 8px}
+.tl{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 10px 11px;border-radius:10px;cursor:pointer;border-top:5px solid var(--c);min-width:0}
+.tl:hover{border-color:var(--c)}
+.tl[aria-pressed="true"]{background:var(--c);color:var(--paper);border-color:var(--c)}
+.tl .n{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:1rem;line-height:1.15;display:block;margin-top:2px}
+.tlnote{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+
+/* Controles */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:.95rem;user-select:none}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.toggle.law input{accent-color:var(--law)}
+
+/* Capítulo */
+.part{margin:0 0 44px;scroll-margin-top:12px}
+.part-head{border-left:6px solid var(--c);padding:2px 0 2px 14px;margin-bottom:14px}
+.part-head .k{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.part-head h2{font-size:1.75rem;margin-top:2px}
+.part-head p{margin:6px 0 0;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fact b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+
+/* Tarjetas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.2rem}
+.card .who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .tag{font-size:.72rem;font-weight:700;color:var(--law);background:var(--law-bg);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.idea{margin:0;font-size:1rem}
+.case,.ex{margin:0;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.case b,.ex b{color:var(--ink)}
+.card.recall .idea{filter:blur(7px);cursor:pointer;user-select:none}
+.card.recall .idea.shown{filter:none;user-select:auto}
+.card.recall .hint{display:block}
+.hint{display:none;font-size:.8rem;color:var(--muted)}
+.card.recall .case,.card.recall .ex{display:none}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+/* Bandas */
+.band{margin:10px 0 40px}
+.band h2{font-size:1.6rem;margin-bottom:6px}
+.chain{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.chain li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chain .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:6px}
+.lessons{counter-reset:l;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.lessons li{counter-increment:l;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:10px 12px 10px 48px;position:relative}
+.lessons li::before{content:counter(l);position:absolute;left:14px;top:8px;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;border-left:5px solid var(--c)}
+
+/* Repaso: tarjetas y quiz */
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+.deck{max-width:640px}
+.flip{display:block;width:100%;min-height:190px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:14px;padding:18px 20px;cursor:pointer}
+.flip small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.flip .big{font-family:var(--disp);font-size:1.45rem;line-height:1.2}
+.flip .back-t{font-size:1.05rem}
+.deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.count{color:var(--muted);font-size:.9rem}
+.quiz{max-width:680px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qbox h3{font-size:1.3rem;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--ok);border-width:2px}
+.opt.bad{border-color:var(--bad);border-width:2px}
+.fb{min-height:1.4em;margin:6px 0 10px}
+.foot{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){ .card{transition:box-shadow .15s} .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../index.html">← Biblioteca de Alvaro</a>
+    <h1>Guía de El poder</h1>
+    <p class="lede">El ensayo de Bertrand Russell (1938) en diez secciones temáticas, explicado con una pregunta, una idea por tema, el argumento del libro y un ejemplo cotidiano.</p>
+    <div class="how">
+      <span><b>1.</b> Elige una sección en la línea de secciones.</span>
+      <span><b>2.</b> Lee la idea, el argumento y el ejemplo de cada tarjeta.</span>
+      <span><b>3.</b> Activa <b>Modo repaso</b> para taparlas y recordarlas tú.</span>
+      <span><b>4.</b> Al final, repasa con tarjetas y un quiz.</span>
+    </div>
+  </header>
+
+  <section class="mini" aria-label="El libro en 1 minuto">
+    <div><b>El problema</b>Los seres humanos desean poder sin límite, y ese deseo mueve la política y la historia.</div>
+    <div><b>El mecanismo</b>Fuerza, riqueza, tradición, credos y propaganda: formas en que el poder se gana y se conserva.</div>
+    <div><b>La advertencia</b>El poder no se elimina, pero puede y debe domesticarse con responsabilidad, ley y pluralismo.</div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Secciones de la guía"></nav>
+  <p class="tlnote">Las secciones 1 a 3 presentan el concepto; 4 a 8, los tipos de poder; 9 y 10, la organización y los límites. Es una división temática de esta guía, no la numeración de capítulos de tu edición.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar tema o palabra (por ejemplo: miedo, ejército, propaganda)" aria-label="Buscar">
+    <label class="toggle" for="recall"><input type="checkbox" id="recall"> Modo repaso</label>
+    <label class="toggle law" for="law"><input type="checkbox" id="law"> Solo lo útil para derecho</label>
+  </div>
+
+  <main id="parts"></main>
+
+  <section class="band" id="hilo">
+    <h2>El hilo: cómo se conectan las secciones</h2>
+    <p class="lede">Si recuerdas esta cadena, recuerdas el argumento del libro.</p>
+    <ol class="chain" id="chain"></ol>
+  </section>
+
+  <section class="band" id="comparar">
+    <h2>Cada sección, lado a lado</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </section>
+
+  <section class="band" id="lecciones">
+    <h2>Cinco ideas para llevarte</h2>
+    <p class="lede">Si solo recuerdas esto, ya tienes lo esencial.</p>
+    <ol class="lessons" id="lessons"></ol>
+  </section>
+
+  <section class="band" id="tarjetas">
+    <h2>Tarjetas de repaso</h2>
+    <p class="lede">Lee el tema, intenta recordar la idea y toca la tarjeta para comprobarlo.</p>
+    <div class="deck">
+      <button class="flip" id="flip" aria-live="polite"></button>
+      <div class="deckrow">
+        <button class="btn" id="prev">Anterior</button>
+        <span class="count" id="fcount"></span>
+        <button class="btn" id="next">Siguiente</button>
+        <button class="btn pri" id="shuf">Mezclar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="quiz">
+    <h2>Quiz de 10 preguntas</h2>
+    <div class="quiz"><div class="qbox" id="qbox"></div></div>
+  </section>
+
+  <p class="foot">Guía hecha a partir de <i>El poder</i> (Bertrand Russell, <i>Power: A New Social Analysis</i>, 1938). Está elaborada desde un conocimiento general del libro, sin el texto delante: las secciones son temáticas y las explicaciones están parafraseadas, no citadas. Contrasta capítulos y pasajes con tu edición antes de citar. Los ejemplos cotidianos son ilustraciones para entender la idea; no son del libro. La etiqueta «derecho» marca temas ligados a ley, garantías y límites al poder.</p>
+</div>
+
+<script>
+var PARTS=[
+ {id:1,t:"El poder y su impulso",s:"El concepto central de las ciencias sociales",g:"Parte I · El concepto",c:"var(--p1)",
+  q:"¿Qué es el poder y por qué lo desean tanto algunos seres humanos?",
+  r:"Russell propone que el poder es a las ciencias sociales lo que la energía es a la física: un concepto fundamental del que las demás fuerzas son formas o transformaciones. Lo define como la producción de los efectos deseados y se interesa por el poder sobre los seres humanos.",
+  f:[["Qué plantea","El poder es el concepto básico de la ciencia social."],["Por qué importa","Explica la historia mejor que reducirlo todo a la economía."],["Para recordar","Los deseos humanos son insaciables, y el de poder es de los más fuertes."]]},
+ {id:2,t:"Líderes y seguidores",s:"Por qué la gente obedece",g:"Parte I · El concepto",c:"var(--p2)",
+  q:"¿Qué lleva a la mayoría a seguir a unos pocos?",
+  r:"El poder necesita obediencia. Russell explica que la gente tiende a agruparse y a seguir a un líder sobre todo cuando siente miedo o incertidumbre, y que la minoría con ansias de poder acaba dirigiendo a la mayoría que prefiere una vida tranquila.",
+  f:[["Qué plantea","El miedo y la necesidad de seguridad empujan a seguir a un líder."],["Por qué importa","Explica el auge de líderes fuertes en tiempos de crisis."],["Para recordar","Sin seguidores no hay poder."]]},
+ {id:3,t:"Las formas de poder",s:"Cuerpo, recompensa y opinión",g:"Parte I · El concepto",c:"var(--p3)",
+  q:"¿De qué maneras se influye sobre los seres humanos?",
+  r:"Russell clasifica el poder según el modo de influir: por la fuerza física sobre el cuerpo, por premios y castigos que mueven a actuar, y por la influencia sobre la opinión mediante hábito, educación y propaganda. Después distingue además por el tipo de organización: tradicional, desnudo y revolucionario.",
+  f:[["Qué plantea","Tres vías de influencia: coerción, incentivos y persuasión."],["Por qué importa","Es el mapa para entender el resto del libro."],["Para recordar","La persuasión suele ser la más duradera."]]},
+ {id:4,t:"Poder sacerdotal y real",s:"El poder tradicional",g:"Parte II · Los tipos de poder",c:"var(--p4)",
+  q:"¿Por qué el poder de reyes y sacerdotes duró tanto?",
+  r:"El poder tradicional se sostiene en el hábito y la creencia de que las cosas son como deben ser. Sacerdotes y reyes son sus formas más antiguas, a veces aliadas y a veces rivales. Cuando la tradición se debilita, estos poderes se vuelven frágiles.",
+  f:[["Qué plantea","El hábito y la creencia estabilizan el poder."],["Por qué importa","Un poder aceptado por costumbre necesita poca fuerza."],["Para recordar","Reyes y sacerdotes compiten por la obediencia."]]},
+ {id:5,t:"El poder desnudo",s:"Fuerza sin legitimidad",g:"Parte II · Los tipos de poder",c:"var(--p5)",
+  q:"¿Qué ocurre cuando el poder se apoya solo en la fuerza?",
+  r:"El poder desnudo es el que se impone por la fuerza militar, sin consentimiento ni tradición. Russell sostiene que es inestable: depende de que quienes portan las armas obedezcan, y por eso los usurpadores buscan convertirlo cuanto antes en poder tradicional o apoyado en una doctrina.",
+  f:[["Qué plantea","Sin creencia compartida, el poder depende del ejército."],["Por qué importa","Muestra la fragilidad de las dictaduras militares."],["Para recordar","Quien manda a los soldados puede ser derribado por ellos."]]},
+ {id:6,t:"El poder revolucionario",s:"Cuando una doctrina derriba un orden",g:"Parte II · Los tipos de poder",c:"var(--p6)",
+  q:"¿Cómo se derriba un poder tradicional y qué viene después?",
+  r:"Las revoluciones triunfan cuando una doctrina atrae a muchos descontentos y debilita la fe en el orden vigente. Russell advierte que el poder revolucionario, una vez en el gobierno, tiende a reproducir los rasgos del poder que derrocó y a usar la fuerza para sostenerse.",
+  f:[["Qué plantea","El triunfo depende de la opinión de los descontentos."],["Por qué importa","Explica por qué muchas revoluciones acaban en nuevas tiranías."],["Para recordar","La doctrina es el motor; la fuerza, el sostén."]]},
+ {id:7,t:"El poder económico",s:"Riqueza, propiedad y control",g:"Parte II · Los tipos de poder",c:"var(--p7)",
+  q:"¿Cómo se convierte el dinero en mando sobre otros?",
+  r:"Russell sostiene que el control de la propiedad y de los medios de vida permite premiar y castigar, comprar influencia y moldear la opinión. Advierte que si el Estado concentra la economía, el poder político y económico se funden y el peligro para la libertad aumenta.",
+  f:[["Qué plantea","La propiedad da poder de premiar y castigar."],["Por qué importa","Une economía y política sin reducir una a la otra."],["Para recordar","Concentrar todo el poder económico en el Estado multiplica el riesgo."]]},
+ {id:8,t:"Opinión y credos",s:"Persuadir para mandar",g:"Parte II · Los tipos de poder",c:"var(--p8)",
+  q:"¿Cómo se controla lo que la gente cree?",
+  r:"Russell sostiene que en el mundo moderno el poder sobre la opinión es cada vez mayor, gracias a la prensa, la escuela y las técnicas de propaganda. Los credos, religiosos o políticos, dan a los seguidores una causa y una identidad, y se vuelven fuentes de poder muy fuertes cuando cuentan con una organización.",
+  f:[["Qué plantea","La propaganda y la educación moldean los deseos y creencias."],["Por qué importa","Es la forma de poder más difícil de ver."],["Para recordar","Un credo con organización es una fuerza política."]]},
+ {id:9,t:"Organizaciones y el individuo",s:"El Estado frente a la persona",g:"Parte III · Organización y límites",c:"var(--p9)",
+  q:"¿Qué pasa con la libertad individual cuando las organizaciones crecen?",
+  r:"Russell compara las organizaciones con seres vivos que compiten, crecen y absorben a otras. El Estado moderno, y sobre todo en guerra, concentra cada vez más poder. Advierte que la centralización amenaza la libertad del individuo y defiende la pluralidad de organizaciones como contrapeso.",
+  f:[["Qué plantea","Las organizaciones compiten y tienden a crecer."],["Por qué importa","La guerra y la técnica refuerzan al Estado."],["Para recordar","Una sola organización omnipotente deja sin defensa al individuo."]]},
+ {id:10,t:"Ética y domesticación del poder",s:"Cómo limitar lo que no se puede eliminar",g:"Parte III · Organización y límites",c:"var(--p10)",
+  q:"Si el poder es inevitable, ¿cómo evitar que se abuse de él?",
+  r:"Russell no pide suprimir el poder, sino domesticarlo. Propone que quienes lo ejercen sean responsables ante quienes lo sufren, mediante la democracia, la división del poder, el imperio de la ley, la tolerancia y la defensa de la libertad de pensamiento. El poder buscado por sí mismo es, para él, una mala meta.",
+  f:[["Qué plantea","El remedio es la responsabilidad del gobernante ante el gobernado."],["Por qué importa","Es la parte más actual y más jurídica del libro."],["Para recordar","Repartir y limitar el poder es la mejor defensa de la libertad."]]}
+];
+
+/* [sección, tema, idea, en el libro, ejemplo cotidiano, 1 = útil para derecho] */
+var E=[
+ [1,"El poder como energía","El poder es el concepto fundamental de la ciencia social, como la energía lo es en la física: la riqueza, la ley o la propaganda son formas en que se transforma.","Russell propone ordenar el análisis social alrededor del poder y estudiar cómo pasa de una forma a otra.","Un alcalde convierte su cargo en contratos, los contratos en dinero y el dinero en votos.",0],
+ [1,"Definición: efectos deseados","El poder es la producción de los efectos deseados. Puede ser sobre la naturaleza o sobre los seres humanos, y el libro se ocupa del segundo.","Russell centra el estudio en el poder sobre los hombres, por ser el que decide la historia social.","Un jefe logra que todo el equipo cambie de horario con una sola orden.",0],
+ [1,"Deseos insaciables","Los deseos humanos no tienen fin: cuando se satisface uno, aparece otro. Entre los más fuertes están el de poder y el de gloria.","Russell retoma una idea cercana a Hobbes: la ambición no se calma con lo conseguido.","Quien ya es gerente quiere ser director, y luego presidente.",0],
+ [1,"Contra el reduccionismo económico","No todo se explica por el interés económico. El afán de poder es un motor propio y a veces más fuerte que el afán de riqueza.","Russell discute con el marxismo, al que reconoce una parte de verdad, pero no la explicación total.","Alguien renuncia a un mejor sueldo para mandar en otra oficina.",1],
+ [1,"Quienes buscan el poder lo consiguen","La minoría más ambiciosa tiende a llegar a los puestos de mando, porque la mayoría prefiere una vida tranquila.","Para Russell, esto explica quiénes gobiernan y por qué importa controlarlos.","En un club, el que más quiere ser presidente casi siempre lo es.",1],
+
+ [2,"Miedo y rebaño","Ante el peligro, la gente se agrupa y busca un líder. El miedo es una de las fuentes principales de obediencia.","Russell vincula la gregariedad humana con la aparición de líderes en tiempos de amenaza.","En un incendio, todos siguen al que grita qué hacer.",0],
+ [2,"El líder da seguridad","El líder que parece saber qué hacer calma la ansiedad de los seguidores y gana su lealtad.","Los líderes prosperan en épocas de crisis, cuando la gente quiere certezas.","Un candidato que promete «mano firme» tras una ola de delitos.",0],
+ [2,"Sin seguidores no hay poder","El poder depende del consentimiento, activo o pasivo, de quienes obedecen: ningún gobernante puede hacerlo todo solo.","Hasta el más fuerte necesita colaboradores que cumplan sus órdenes.","Una orden que nadie ejecuta no manda nada.",1],
+ [2,"Lo que quiere la mayoría","El líder más exitoso suele expresar sentimientos que ya estaban en sus seguidores, más que inventarlos.","Russell advierte que los demagogos se apoyan en pasiones colectivas ya existentes.","Un orador que dice lo que su público ya pensaba y recibe aplausos.",0],
+
+ [3,"Poder sobre el cuerpo","La forma más directa de poder es físico: encarcelar, matar, golpear. Se ejerce con soldados y policías.","Russell la ubica como la base última, aunque rara vez la más eficaz por sí sola.","La policía detiene a una persona y la lleva a una celda.",1],
+ [3,"Premios y castigos","Se influye también dando o quitando algo que la gente desea: empleo, dinero, honores, seguridad.","El poder económico opera sobre todo por esta vía.","«Si votas por mí, tu hijo tendrá trabajo».",0],
+ [3,"Influencia sobre la opinión","Se puede mandar sin amenazar: moldeando lo que la gente cree y desea, con propaganda, educación y hábito.","Russell destaca que esta forma gana peso en las sociedades modernas.","Una campaña publicitaria hace que todos quieran lo mismo.",0],
+ [3,"Tradicional, desnudo y revolucionario","Según su base, el poder puede apoyarse en la costumbre, en la fuerza o en una doctrina que mueve a la acción.","Russell usa esta triple distinción como esquema para las secciones siguientes.","Un rey por herencia, un golpe militar y un partido revolucionario.",0],
+
+ [4,"El hábito como base","El poder tradicional se acepta porque siempre fue así. Cuanto más antiguo, menos fuerza necesita.","Russell señala que el hábito es una de las fuerzas más grandes en política.","Nadie cuestiona quién preside una fiesta que siempre presidió la misma persona.",0],
+ [4,"Sacerdotes","El poder sacerdotal se apoya en el miedo a lo sobrenatural y en un saber que otros no tienen.","Los sacerdotes aparecen como una casta que controla creencias y rituales y obtiene riqueza y prestigio.","Un curandero cobra porque solo él conoce el remedio.",0],
+ [4,"Reyes y derecho divino","El poder real se apoya en la herencia y, a menudo, en la idea de que el rey recibe su autoridad de los dioses.","Russell muestra cómo la creencia en el derecho divino reforzó a las monarquías.","«Mando porque Dios me puso aquí».",1],
+ [4,"Rivalidad entre Iglesia y rey","Sacerdotes y reyes se alían o se enfrentan: la lucha por la supremacía recorre la historia europea.","Russell recuerda disputas entre papas y emperadores como la querella de las investiduras.","Dos jefes de un mismo barrio que se disputan quién tiene la última palabra.",1],
+
+ [5,"Fuerza sin consentimiento","El poder desnudo se apoya en el ejército y en el miedo. No pide adhesión, solo obediencia.","Russell lo ejemplifica con conquistadores y golpistas que toman el mando por las armas.","Un grupo armado toma una radio y dicta órdenes.",1],
+ [5,"Inestable por naturaleza","Depende de que los soldados obedezcan; si ellos cambian de bando, el régimen cae.","Russell recuerda la historia romana, donde las legiones hacían y deshacían emperadores.","Un jefe sin respaldo de su gente cae con el primer motín.",0],
+ [5,"Busca legitimarse","El usurpador necesita convertir su poder en tradicional o respaldarlo con una doctrina, para no vivir bajo amenaza.","Por eso los dictadores recurren a la propaganda, a rituales y a la sucesión hereditaria.","Un golpista convoca elecciones controladas para parecer legal.",1],
+ [5,"Dictaduras modernas","Las dictaduras del siglo XX combinan fuerza, partido único y propaganda total, lo que las hace más difíciles de derribar.","Russell escribe en el contexto de Hitler, Mussolini y Stalin y advierte sobre su eficacia.","Un régimen que controla policía, prensa y escuela a la vez.",1],
+
+ [6,"La doctrina como motor","Una revolución triunfa cuando una creencia nueva une a muchos descontentos y debilita la fe en el poder vigente.","Russell muestra que no basta la fuerza; hace falta un credo que mueva a la acción.","Un movimiento crece porque ofrece una explicación y una esperanza.",0],
+ [6,"El poder cae cuando pierde la fe","Los poderes tradicionales caen cuando sus propios soldados y funcionarios dejan de creer en ellos.","El derrumbe suele llegar cuando una parte de la fuerza armada se pasa al otro bando.","Los guardias dejan de custodiar al jefe y se suman a la protesta.",0],
+ [6,"La revolución se parece a lo que derriba","Una vez en el poder, el grupo revolucionario tiende a gobernar con fuerza y a reproducir los abusos que condenaba.","Russell lo ve en revoluciones históricas que acabaron en nuevas formas de despotismo.","El opositor que critica a su jefe y, al reemplazarlo, hace lo mismo.",1],
+ [6,"Ejemplos modernos","Las revoluciones rusa y nazi muestran cómo una doctrina y una organización férrea pueden capturar el Estado.","Russell las analiza como casos de poder revolucionario vuelto totalitario.","Un partido que usa elecciones para llegar y luego las elimina.",1],
+
+ [7,"Propiedad y control","Quien controla la tierra, las fábricas o el dinero controla los medios de vida de otros y puede premiar y castigar.","Russell reconoce que el poder económico es una de las grandes fuentes de dominio.","Un empleador que decide quién conserva el trabajo.",0],
+ [7,"Dinero e influencia","La riqueza compra propaganda, políticos y leyes favorables, y así se convierte en poder político.","Russell muestra cómo los intereses económicos influyen en la prensa y en los gobiernos.","Una empresa financia campañas y luego recibe contratos.",1],
+ [7,"Poder económico y político","Aunque se relacionan, no son lo mismo. El Estado puede ser un poder aparte de los ricos y también controlarlos.","Russell critica la tesis de que la economía determina siempre la política.","Un ministro que regula a una gran empresa que lo financió.",0],
+ [7,"Peligro del Estado dueño de todo","Si el Estado controla la economía y la política, nadie tiene un respaldo independiente para resistir; desaparece la libertad.","Russell advierte que el socialismo de Estado requiere controles democráticos fuertes.","Quien se queja del gobierno puede perder también su empleo y su vivienda.",1],
+
+ [8,"Propaganda moderna","La prensa, la radio y la escuela permiten moldear la opinión de millones de personas con técnicas cada vez más eficaces.","Russell observa que el control de la opinión es decisivo en los Estados totalitarios.","Un mismo mensaje repetido en todos los medios hasta parecer verdad.",0],
+ [8,"Educación y hábito","Lo aprendido de niño se acepta casi sin cuestionar, por eso quien controla la escuela controla el futuro.","Russell critica que los Estados usen la educación para fabricar obediencia y no pensamiento crítico.","Un texto escolar que presenta al gobernante como héroe sin matices.",1],
+ [8,"Los credos dan identidad","Una religión o ideología ofrece una causa, una comunidad y un enemigo, y eso la vuelve una gran fuente de poder.","Cristianismo, islam, comunismo y nazismo aparecen como ejemplos de credos con fuerza política.","Una hinchada que se une por una camiseta y un rival.",0],
+ [8,"Credo más organización","Un credo solo no basta: gana poder cuando cuenta con una organización disciplinada que lo difunde.","Russell destaca el papel de la Iglesia y de los partidos como estructuras al servicio de una doctrina.","Una idea se expande solo cuando hay una red de gente que la reparte.",0],
+
+ [9,"Organizaciones como organismos","Las organizaciones nacen, crecen, compiten y a veces se absorben unas a otras, como los seres vivos.","Russell aplica una analogía biológica al estudio de Estados, iglesias y empresas.","Una cadena de tiendas que se come a las pequeñas.",0],
+ [9,"El Estado y la guerra","La guerra y la técnica moderna aumentan el poder del Estado y reducen el margen del individuo.","Russell recuerda que en tiempo de guerra los gobiernos se atribuyen poderes que luego no devuelven del todo.","Una medida de emergencia que queda vigente años después.",1],
+ [9,"Libertad e individuo","Cuanto mayor es la organización, menos puede el individuo resistirla. La libertad exige espacios fuera del control estatal.","Russell defiende los derechos personales frente a la burocracia y la centralización.","Una persona sola frente a una oficina que no atiende reclamos.",1],
+ [9,"Pluralidad de organizaciones","Una sociedad con muchas organizaciones independientes (sindicatos, iglesias, prensa, asociaciones) resiste mejor al abuso.","Russell sostiene que el pluralismo protege porque reparte el poder.","Si el vecino puede acudir a la prensa, a un sindicato o a un juez, el jefe pierde fuerza.",1],
+
+ [10,"El poder no se elimina","Russell no propone suprimir el poder, que considera inevitable, sino domesticarlo.","Rechaza tanto el anarquismo como la idea de un poder sin límites.","Una ciudad necesita policía, pero también reglas para la policía.",0],
+ [10,"Responsabilidad ante los gobernados","El mejor freno es que quienes mandan respondan ante quienes obedecen, mediante elecciones, prensa libre y leyes.","Para Russell, la democracia es el método más seguro, aunque imperfecto, de controlar el poder.","Un alcalde que rinde cuentas en asamblea pública.",1],
+ [10,"Imperio de la ley y tolerancia","Las garantías jurídicas, la separación de poderes y la tolerancia de la disidencia limitan el abuso.","Russell valora la tradición liberal que somete a gobernantes a reglas y protege la libertad de pensamiento.","Un juez independiente puede anular una orden ilegal del gobierno.",1],
+ [10,"Poder como fin, mala meta","Buscar el poder por sí mismo es una mala meta; vale por lo que permite hacer por el bienestar de otros.","Russell cierra con un llamado ético a no convertir el mando en objetivo en sí.","Un líder que usa el cargo para ayudar, y no para mandar por mandar.",0],
+ [10,"Conexión con Ferrajoli (no es del libro)","El garantismo de Ferrajoli desarrolla jurídicamente la idea de limitar los poderes con garantías, incluidos los privados y los desregulados.","Es una conexión mía: Ferrajoli la plantea en Poderes salvajes, no en Russell.","Un derecho fundamental sirve de escudo contra un poder económico o político.",1]
+];
+
+var CHAIN=[
+ [1,"Concepto","El poder es el concepto central; el deseo de dominar es insaciable."],
+ [2,"Obediencia","La gente sigue al líder por miedo y necesidad de seguridad."],
+ [3,"Formas","Se influye por la fuerza, por premios y castigos, y por la opinión."],
+ [4,"Tradición","Reyes y sacerdotes mandan por hábito y creencia."],
+ [5,"Fuerza","El poder desnudo manda por las armas pero es inestable."],
+ [6,"Doctrina","Las revoluciones triunfan con un credo y suelen volverse tiranías."],
+ [7,"Riqueza","La propiedad da poder de premiar y castigar."],
+ [8,"Opinión","La propaganda y los credos moldean lo que la gente cree."],
+ [9,"Organización","Las organizaciones crecen y amenazan al individuo."],
+ [10,"Freno","La democracia, la ley y el pluralismo domestican el poder."]
+];
+
+var TABLE=[
+ [1,"Concepto","Poder como energía social","Deseo insaciable de dominar","Explicar la historia sin reducirla a la economía"],
+ [2,"Líderes y seguidores","Miedo y necesidad de seguridad","Obediencia de la mayoría","Sin seguidores no hay poder"],
+ [3,"Formas","Coerción, incentivos y persuasión","Tres vías de influencia","La persuasión es la más duradera"],
+ [4,"Sacerdotal y real","Hábito y creencia","Tradición y derecho divino","Es estable mientras se crea en él"],
+ [5,"Desnudo","Ejército y miedo","Fuerza sin legitimidad","Es inestable y busca legitimarse"],
+ [6,"Revolucionario","Doctrina y organización","Descontento canalizado","Tiende a reproducir lo que derriba"],
+ [7,"Económico","Propiedad y dinero","Premiar y castigar","El Estado dueño de todo es peligroso"],
+ [8,"Opinión y credos","Propaganda, escuela y credos","Control de lo que se cree","Es la forma más difícil de ver"],
+ [9,"Organizaciones","Competencia y crecimiento","Estado fuerte y guerra","Amenazan al individuo si no hay pluralidad"],
+ [10,"Domesticación","Democracia, ley y tolerancia","Responsabilidad ante los gobernados","El poder se limita, no se elimina"]
+];
+
+var LESSONS=[
+ ["El poder es inevitable, pero se puede limitar.","Russell no busca eliminarlo, sino hacer que responda ante quienes lo sufren."],
+ ["Sin obediencia no hay poder.","Todo mando depende del consentimiento, activo o pasivo, de quienes obedecen."],
+ ["La fuerza sola es inestable.","El poder desnudo busca convertirse en tradición o en doctrina para durar."],
+ ["Quien controla la opinión controla mucho.","La propaganda y la educación moldean lo que la gente quiere y cree."],
+ ["Repartir el poder protege la libertad.","Pluralismo, ley y democracia impiden que una sola organización lo controle todo."]
+];
+
+var QUIZ=[
+ ["¿Con qué compara Russell el papel del poder en las ciencias sociales?",["Con el dinero en la economía","Con la energía en la física","Con el lenguaje en la lingüística","Con la herencia en la biología"],1,"Para Russell, el poder es el concepto fundamental de las ciencias sociales, como la energía lo es en la física."],
+ ["¿Cómo define Russell el poder?",["Como la posesión de riqueza","Como el uso de la fuerza armada","Como el derecho a mandar","Como la producción de los efectos deseados"],3,"Lo define como la producción de los efectos deseados."],
+ ["¿Qué suele llevar a la gente a seguir a un líder?",["El miedo y la necesidad de seguridad","El aburrimiento","La riqueza del líder","El estudio de las leyes"],0,"En el peligro, la gente se agrupa y busca a quien dé seguridad."],
+ ["¿Cuáles son las tres vías de influencia que distingue Russell?",["Ley, religión y dinero","Familia, escuela y Estado","Fuerza física, premios y castigos, y opinión","Ejército, policía y jueces"],2,"Se influye sobre el cuerpo, mediante incentivos y sobre la opinión."],
+ ["¿En qué se apoya el poder tradicional?",["En el hábito y la creencia","En el ejército","En el dinero","En una revolución"],0,"El poder de reyes y sacerdotes se sostiene en la costumbre y la fe."],
+ ["¿Por qué es inestable el poder desnudo?",["Porque nadie lo teme","Porque exige elecciones","Porque cambia de ideología","Porque depende de que las armas obedezcan"],3,"Si los soldados dejan de obedecer, el régimen cae."],
+ ["¿Qué suele ocurrir cuando una revolución llega al poder, según Russell?",["Elimina toda coerción","Tiende a reproducir los rasgos del poder que derribó","Se disuelve de inmediato","Entrega el poder a la Iglesia"],1,"Las revoluciones triunfantes suelen volverse nuevas formas de dominio."],
+ ["¿Qué peligro ve Russell en que el Estado controle toda la economía?",["Que suba la inflación","Que baje la producción","Que se fundan el poder político y el económico y desaparezca la libertad","Que los sacerdotes ganen poder"],2,"Sin respaldo independiente, nadie puede resistir al Estado."],
+ ["¿Qué papel tienen los credos en el poder?",["Ninguno","Dan a los seguidores causa e identidad, y más con una organización","Reemplazan al ejército","Solo sirven a los reyes"],1,"Un credo con organización es una gran fuente de poder."],
+ ["¿Cuál es la propuesta final de Russell frente al poder?",["Domesticarlo mediante responsabilidad, democracia, ley y pluralismo","Eliminarlo","Entregarlo a los sabios","Concentrarlo en un Estado mundial"],0,"No pide suprimir el poder, sino someterlo a control."]
+];
+
+
+var state={part:0,q:"",law:false,recall:false};
+var el=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function colorOf(id){return PARTS[id-1].c}
+
+function buildTimeline(){
+  var h='<button class="tl" style="--c:var(--accent)" data-p="0" aria-pressed="true"><span class="n">Todos</span><span class="t">Ver las 10 secciones</span></button>';
+  PARTS.forEach(function(p){
+    h+='<button class="tl" style="--c:'+p.c+'" data-p="'+p.id+'" aria-pressed="false"><span class="n">Sección '+p.id+'</span><span class="t">'+esc(p.t)+'</span></button>';
+  });
+  el("timeline").innerHTML=h;
+}
+function matches(e){
+  if(state.law && !e[5]) return false;
+  if(state.q){
+    var t=(e[1]+" "+e[2]+" "+e[3]+" "+e[4]).toLowerCase();
+    if(t.indexOf(state.q)<0) return false;
+  }
+  return true;
+}
+function render(){
+  var out="",any=false;
+  PARTS.forEach(function(p){
+    if(state.part && state.part!==p.id) return;
+    var items=E.filter(function(e){return e[0]===p.id && matches(e)});
+    if(!items.length && (state.q||state.law)) return;
+    any=true;
+    out+='<section class="part" id="cap-'+p.id+'" style="--c:'+p.c+'">';
+    out+='<div class="part-head"><div class="k">Sección '+p.id+' · '+esc(p.g)+'</div><h2>'+esc(p.t)+': '+esc(p.s.toLowerCase())+'</h2><p><b>Pregunta guía.</b> '+esc(p.q)+'</p><p>'+esc(p.r)+'</p></div>';
+    out+='<div class="facts">'+p.f.map(function(f){return '<div class="fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>'}).join("")+'</div>';
+    out+='<div class="cards">'+items.map(function(e){
+      return '<article class="card'+(state.recall?' recall':'')+'"><div class="who"><h3>'+esc(e[1])+'</h3>'+(e[5]?'<span class="tag">derecho</span>':'')+'</div>'+
+        '<p class="idea" '+(state.recall?'tabindex="0" role="button" aria-label="Mostrar la idea de '+esc(e[1])+'"':'')+'>'+esc(e[2])+'</p><span class="hint">Intenta recordarla y toca para ver la respuesta.</span>'+
+        '<p class="case"><b>En el libro.</b> '+esc(e[3])+'</p>'+
+        '<p class="ex"><b>Ejemplo cotidiano.</b> '+esc(e[4])+'</p></article>';
+    }).join("")+'</div>';
+    out+='</section>';
+  });
+  if(!any) out='<div class="empty">No hay resultados. Prueba con otra palabra o quita el filtro de derecho.</div>';
+  el("parts").innerHTML=out;
+}
+function setPart(n){
+  state.part=n;
+  Array.prototype.forEach.call(document.querySelectorAll(".tl"),function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-p")===n))});
+  render();
+}
+function buildStatic(){
+  el("chain").innerHTML=CHAIN.map(function(c){return '<li style="--c:'+colorOf(c[0])+'"><span class="dot"></span><div><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</div></li>'}).join("");
+  var h='<thead><tr><th>Sección</th><th>Cómo se sostiene</th><th>Qué mecanismo aparece</th><th>Qué muestra</th></tr></thead><tbody>';
+  TABLE.forEach(function(r){h+='<tr style="--c:'+colorOf(r[0])+'"><td>'+r[0]+'. '+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>'});
+  el("tbl").innerHTML=h+'</tbody>';
+  el("lessons").innerHTML=LESSONS.map(function(l){return '<li><b>'+esc(l[0])+'</b> '+esc(l[1])+'</li>'}).join("");
+}
+
+/* Tarjetas de repaso */
+var deck=E.slice(),di=0,flipped=false;
+function renderFlip(){
+  var e=deck[di],p=PARTS[e[0]-1];
+  var b=el("flip");
+  b.style.setProperty("--c",p.c);
+  b.innerHTML=flipped
+    ? '<small>Respuesta · sección '+e[0]+'</small><span class="back-t">'+esc(e[2])+'</span>'
+    : '<small>Sección '+e[0]+' · '+esc(p.t)+'</small><span class="big">'+esc(e[1])+'</span><p class="count" style="margin:12px 0 0">Piensa la idea y toca para verla.</p>';
+  el("fcount").textContent=(di+1)+" de "+deck.length;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Quiz */
+var qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQ()}
+function showQ(){
+  var box=el("qbox");
+  if(qi>=QUIZ.length){
+    var msg=score>=9?"Dominas lo esencial.":score>=6?"Buen avance. Repasa las tarjetas de lo que fallaste.":"Vuelve a las secciones y prueba de nuevo.";
+    box.innerHTML='<h3>Resultado: '+score+' de '+QUIZ.length+'</h3><p>'+msg+'</p><button class="btn pri" id="again">Repetir quiz</button>';
+    el("again").onclick=startQuiz;return;
+  }
+  var q=QUIZ[qi];
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/QUIZ.length*100)+'%"></i></div><span class="count">Pregunta '+(qi+1)+' de '+QUIZ.length+'</span><h3>'+esc(q[0])+'</h3>'+
+    q[1].map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join("")+
+    '<p class="fb" id="fb" aria-live="polite"></p><button class="btn pri" id="nx" hidden>'+(qi===QUIZ.length-1?"Ver resultado":"Siguiente")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),ok=i===q[2];
+      if(ok)score++;
+      Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x,k){x.disabled=true;if(k===q[2])x.classList.add("good");else if(k===i)x.classList.add("bad")});
+      el("fb").textContent=(ok?"Correcto. ":"No es esa. ")+q[3];
+      el("nx").hidden=false;el("nx").focus();
+    };
+  });
+  el("nx").onclick=function(){qi++;showQ()};
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest(".tl");
+  if(b){setPart(+b.getAttribute("data-p"));return}
+  var idea=ev.target.closest(".card.recall .idea");
+  if(idea){idea.classList.toggle("shown")}
+});
+document.addEventListener("keydown",function(ev){
+  if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches&&ev.target.matches(".card.recall .idea")){ev.preventDefault();ev.target.classList.toggle("shown")}
+});
+el("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+el("law").addEventListener("change",function(e){state.law=e.target.checked;render()});
+el("recall").addEventListener("change",function(e){state.recall=e.target.checked;render()});
+el("flip").onclick=function(){flipped=!flipped;renderFlip()};
+el("prev").onclick=function(){di=(di-1+deck.length)%deck.length;flipped=false;renderFlip()};
+el("next").onclick=function(){di=(di+1)%deck.length;flipped=false;renderFlip()};
+el("shuf").onclick=function(){deck=shuffle(E.slice());di=0;flipped=false;renderFlip()};
+buildTimeline();buildStatic();render();renderFlip();startQuiz();
+</script>
+</body>
+</html>
